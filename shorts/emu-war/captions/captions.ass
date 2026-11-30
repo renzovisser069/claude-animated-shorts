@@ -1,0 +1,98 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter ExtraBold,108,&H00FFFFFF,&H00FFFFFF,&H00261724,&H80000000,-1,0,0,0,100,100,2,0,1,11,4,2,120,120,500,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:01.64,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}IN 1932 AUSTRALIA
+Dialogue: 0,0:00:01.64,0:00:02.67,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}SENT SOLDIERS WITH
+Dialogue: 0,0:00:02.67,0:00:03.59,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}MACHINE GUNS TO
+Dialogue: 0,0:00:03.59,0:00:04.31,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}FIGHT A FLOCK
+Dialogue: 0,0:00:04.31,0:00:05.13,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}OF BIRDS
+Dialogue: 0,0:00:05.13,0:00:06.11,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}THE BIRDS WON
+Dialogue: 0,0:00:06.29,0:00:07.12,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}AFTER THE FIRST
+Dialogue: 0,0:00:07.12,0:00:07.95,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}WORLD WAR VETERANS
+Dialogue: 0,0:00:07.95,0:00:08.69,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}WERE GIVEN FARMS
+Dialogue: 0,0:00:08.69,0:00:09.79,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}IN WESTERN AUSTRALIA
+Dialogue: 0,0:00:09.79,0:00:10.76,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}TO GROW WHEAT
+Dialogue: 0,0:00:10.76,0:00:11.58,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}THEN TWENTY THOUSAND
+Dialogue: 0,0:00:11.58,0:00:12.39,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}EMUS SHOWED UP
+Dialogue: 0,0:00:12.39,0:00:13.15,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}AND STARTED EATING
+Dialogue: 0,0:00:13.15,0:00:13.62,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}IT
+Dialogue: 0,0:00:13.68,0:00:14.39,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}SO THE ARMY
+Dialogue: 0,0:00:14.39,0:00:15.49,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}SENT MAJOR MEREDITH
+Dialogue: 0,0:00:15.49,0:00:16.51,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}TWO SOLDIERS TWO
+Dialogue: 0,0:00:16.51,0:00:17.49,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}MACHINE GUNS AND
+Dialogue: 0,0:00:17.49,0:00:18.75,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}TEN THOUSAND BULLETS
+Dialogue: 0,0:00:18.81,0:00:19.47,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}ON DAY ONE
+Dialogue: 0,0:00:19.47,0:00:20.22,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}THE EMUS WANDERED
+Dialogue: 0,0:00:20.22,0:00:21.07,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}OUT OF RANGE
+Dialogue: 0,0:00:21.07,0:00:21.86,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}WHEN THE GUNS
+Dialogue: 0,0:00:21.86,0:00:22.68,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}FINALLY FIRED THE
+Dialogue: 0,0:00:22.68,0:00:23.51,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}FLOCK SPLIT INTO
+Dialogue: 0,0:00:23.51,0:00:24.18,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}TINY GROUPS AND
+Dialogue: 0,0:00:24.18,0:00:25.02,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}SPRINTED OFF IN
+Dialogue: 0,0:00:25.02,0:00:25.98,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}EVERY DIRECTION
+Dialogue: 0,0:00:26.04,0:00:26.82,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}TWO DAYS LATER
+Dialogue: 0,0:00:26.82,0:00:27.64,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}A THOUSAND EMUS
+Dialogue: 0,0:00:27.64,0:00:28.07,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}WALKED STRAIGHT
+Dialogue: 0,0:00:28.07,0:00:28.80,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}INTO AN AMBUSH
+Dialogue: 0,0:00:28.80,0:00:29.54,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}AT A DAM
+Dialogue: 0,0:00:29.54,0:00:30.27,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}THE GUN JAMMED
+Dialogue: 0,0:00:30.27,0:00:31.05,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}AFTER TWELVE
+Dialogue: 0,0:00:31.15,0:00:31.95,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}SO MEREDITH BOLTED
+Dialogue: 0,0:00:31.95,0:00:32.54,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}A MACHINE GUN
+Dialogue: 0,0:00:32.54,0:00:33.50,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}ONTO A TRUCK
+Dialogue: 0,0:00:33.50,0:00:34.39,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}THE EMUS OUTRAN
+Dialogue: 0,0:00:34.39,0:00:34.96,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}THE TRUCK AND
+Dialogue: 0,0:00:34.96,0:00:35.51,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}THE RIDE WAS
+Dialogue: 0,0:00:35.51,0:00:36.34,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}SO BUMPY THE
+Dialogue: 0,0:00:36.34,0:00:37.27,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}GUNNER COULDN'T AIM
+Dialogue: 0,0:00:37.33,0:00:38.19,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}AFTER SIX DAYS
+Dialogue: 0,0:00:38.19,0:00:38.78,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}AND TWO AND
+Dialogue: 0,0:00:38.78,0:00:39.38,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}A HALF THOUSAND
+Dialogue: 0,0:00:39.38,0:00:40.18,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}BULLETS THE ARMY
+Dialogue: 0,0:00:40.18,0:00:40.90,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}WENT HOME
+Dialogue: 0,0:00:41.08,0:00:41.77,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}LUCKILY NOT A
+Dialogue: 0,0:00:41.77,0:00:42.49,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}SINGLE SOLDIER WAS
+Dialogue: 0,0:00:42.49,0:00:42.96,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}HURT
+Dialogue: 0,0:00:43.02,0:00:43.64,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}UNLUCKILY NEITHER
+Dialogue: 0,0:00:43.64,0:00:44.41,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}WERE MOST OF
+Dialogue: 0,0:00:44.41,0:00:45.25,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}THE EMUS
+Dialogue: 0,0:00:45.43,0:00:45.95,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}YOU SEE A
+Dialogue: 0,0:00:45.95,0:00:46.62,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}MACHINE GUN IS
+Dialogue: 0,0:00:46.62,0:00:47.23,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}BUILT FOR AN
+Dialogue: 0,0:00:47.23,0:00:47.88,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}ENEMY THAT STAYS
+Dialogue: 0,0:00:47.88,0:00:48.50,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}BUNCHED UP
+Dialogue: 0,0:00:48.50,0:00:49.11,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}EVER TRIED TO
+Dialogue: 0,0:00:49.11,0:00:49.58,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}HIT A FLY
+Dialogue: 0,0:00:49.58,0:00:50.10,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}WITH A FRYING
+Dialogue: 0,0:00:50.10,0:00:50.53,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}PAN
+Dialogue: 0,0:00:50.53,0:00:51.38,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}ONE BIG SWING
+Dialogue: 0,0:00:51.38,0:00:52.04,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}AND IT'S ALREADY
+Dialogue: 0,0:00:52.04,0:00:52.92,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}SOMEWHERE ELSE
+Dialogue: 0,0:00:52.94,0:00:53.73,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}THE EMUS EVEN
+Dialogue: 0,0:00:53.73,0:00:54.42,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}POSTED A TALL
+Dialogue: 0,0:00:54.42,0:00:55.04,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}LOOKOUT WHILE THE
+Dialogue: 0,0:00:55.04,0:00:55.66,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}REST OF THE
+Dialogue: 0,0:00:55.66,0:00:56.44,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}FLOCK ATE
+Dialogue: 0,0:00:56.50,0:00:57.29,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}THE ARMY CAME
+Dialogue: 0,0:00:57.29,0:00:57.88,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}BACK ONCE MORE
+Dialogue: 0,0:00:57.88,0:00:58.77,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}AND BY DECEMBER
+Dialogue: 0,0:00:58.77,0:00:59.51,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}THEY HAD FIRED
+Dialogue: 0,0:00:59.51,0:01:00.54,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}NEARLY TEN THOUSAND
+Dialogue: 0,0:01:00.54,0:01:01.37,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}BULLETS FOR ABOUT
+Dialogue: 0,0:01:01.37,0:01:02.49,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}A THOUSAND BIRDS
+Dialogue: 0,0:01:02.49,0:01:03.23,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}THAT'S TEN BULLETS
+Dialogue: 0,0:01:03.23,0:01:04.06,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}PER EMU
+Dialogue: 0,0:01:04.24,0:01:05.02,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}TODAY THE EMU
+Dialogue: 0,0:01:05.02,0:01:05.82,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}IS ON AUSTRALIA'S
+Dialogue: 0,0:01:05.82,0:01:06.68,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}COAT OF ARMS
+Dialogue: 0,0:01:06.68,0:01:07.39,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}THE MACHINE GUN
+Dialogue: 0,0:01:07.39,0:01:08.05,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}IS NOT
