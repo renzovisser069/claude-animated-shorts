@@ -1,0 +1,972 @@
+[
+{
+"word": "In",
+"start": 0.0,
+"end": 0.26
+},
+{
+"word": "1518,",
+"start": 0.26,
+"end": 1.2
+},
+{
+"word": "an",
+"start": 1.56,
+"end": 1.58
+},
+{
+"word": "entire",
+"start": 1.58,
+"end": 1.96
+},
+{
+"word": "city",
+"start": 1.96,
+"end": 2.22
+},
+{
+"word": "started",
+"start": 2.22,
+"end": 2.5
+},
+{
+"word": "dancing",
+"start": 2.5,
+"end": 2.92
+},
+{
+"word": "and",
+"start": 2.92,
+"end": 3.3
+},
+{
+"word": "couldn't",
+"start": 3.3,
+"end": 3.74
+},
+{
+"word": "stop",
+"start": 3.74,
+"end": 4.04
+},
+{
+"word": "the",
+"start": 4.04,
+"end": 4.46
+},
+{
+"word": "doctor's",
+"start": 4.46,
+"end": 4.94
+},
+{
+"word": "cure.",
+"start": 4.94,
+"end": 5.22
+},
+{
+"word": "More",
+"start": 6.16,
+"end": 6.3
+},
+{
+"word": "dancing.",
+"start": 6.3,
+"end": 6.78
+},
+{
+"word": "It's",
+"start": 7.42,
+"end": 7.66
+},
+{
+"word": "July",
+"start": 7.66,
+"end": 7.98
+},
+{
+"word": "in",
+"start": 7.98,
+"end": 8.34
+},
+{
+"word": "Strasbourg.",
+"start": 8.34,
+"end": 8.82
+},
+{
+"word": "A",
+"start": 9.2,
+"end": 9.24
+},
+{
+"word": "woman",
+"start": 9.24,
+"end": 9.38
+},
+{
+"word": "named",
+"start": 9.38,
+"end": 9.68
+},
+{
+"word": "Frau",
+"start": 9.68,
+"end": 9.98
+},
+{
+"word": "Trofea",
+"start": 9.98,
+"end": 10.4
+},
+{
+"word": "steps",
+"start": 10.4,
+"end": 10.62
+},
+{
+"word": "into",
+"start": 10.62,
+"end": 10.82
+},
+{
+"word": "the",
+"start": 10.82,
+"end": 10.96
+},
+{
+"word": "street",
+"start": 10.96,
+"end": 11.18
+},
+{
+"word": "and",
+"start": 11.18,
+"end": 11.44
+},
+{
+"word": "starts",
+"start": 11.44,
+"end": 11.62
+},
+{
+"word": "to",
+"start": 11.62,
+"end": 11.82
+},
+{
+"word": "dance.",
+"start": 11.82,
+"end": 12.06
+},
+{
+"word": "No",
+"start": 12.44,
+"end": 12.6
+},
+{
+"word": "music,",
+"start": 12.6,
+"end": 12.9
+},
+{
+"word": "no",
+"start": 13.12,
+"end": 13.26
+},
+{
+"word": "reason.",
+"start": 13.26,
+"end": 13.6
+},
+{
+"word": "She",
+"start": 13.88,
+"end": 13.98
+},
+{
+"word": "just",
+"start": 13.98,
+"end": 14.22
+},
+{
+"word": "keeps",
+"start": 14.22,
+"end": 14.74
+},
+{
+"word": "going.",
+"start": 14.74,
+"end": 15.48
+},
+{
+"word": "Her",
+"start": 15.8,
+"end": 15.88
+},
+{
+"word": "neighbors",
+"start": 15.88,
+"end": 16.08
+},
+{
+"word": "stare.",
+"start": 16.08,
+"end": 16.4
+},
+{
+"word": "Some",
+"start": 17.04,
+"end": 17.24
+},
+{
+"word": "of",
+"start": 17.24,
+"end": 17.36
+},
+{
+"word": "them",
+"start": 17.36,
+"end": 17.48
+},
+{
+"word": "laugh.",
+"start": 17.48,
+"end": 17.74
+},
+{
+"word": "She",
+"start": 18.2,
+"end": 18.22
+},
+{
+"word": "dances",
+"start": 18.22,
+"end": 18.6
+},
+{
+"word": "for",
+"start": 18.6,
+"end": 18.88
+},
+{
+"word": "days!",
+"start": 18.88,
+"end": 19.38
+},
+{
+"word": "Within",
+"start": 20.06,
+"end": 20.22
+},
+{
+"word": "a",
+"start": 20.22,
+"end": 20.54
+},
+{
+"word": "week,",
+"start": 20.54,
+"end": 20.76
+},
+{
+"word": "34",
+"start": 21.12,
+"end": 21.38
+},
+{
+"word": "people",
+"start": 21.38,
+"end": 21.88
+},
+{
+"word": "had",
+"start": 21.88,
+"end": 22.16
+},
+{
+"word": "joined",
+"start": 22.16,
+"end": 22.5
+},
+{
+"word": "her!",
+"start": 22.5,
+"end": 22.76
+},
+{
+"word": "Within",
+"start": 23.02,
+"end": 23.22
+},
+{
+"word": "a",
+"start": 23.22,
+"end": 23.38
+},
+{
+"word": "month,",
+"start": 23.38,
+"end": 23.62
+},
+{
+"word": "it's",
+"start": 23.86,
+"end": 24.02
+},
+{
+"word": "around",
+"start": 24.02,
+"end": 24.22
+},
+{
+"word": "400.",
+"start": 24.22,
+"end": 24.66
+},
+{
+"word": "So",
+"start": 25.26,
+"end": 25.44
+},
+{
+"word": "the",
+"start": 25.44,
+"end": 25.6
+},
+{
+"word": "city's",
+"start": 25.6,
+"end": 25.88
+},
+{
+"word": "doctors",
+"start": 25.88,
+"end": 26.16
+},
+{
+"word": "make",
+"start": 26.16,
+"end": 26.42
+},
+{
+"word": "their",
+"start": 26.42,
+"end": 26.64
+},
+{
+"word": "diagnosis.",
+"start": 26.64,
+"end": 27.12
+},
+{
+"word": "Hot",
+"start": 27.12,
+"end": 27.76
+},
+{
+"word": "blood.",
+"start": 27.76,
+"end": 28.08
+},
+{
+"word": "And",
+"start": 28.56,
+"end": 28.62
+},
+{
+"word": "the",
+"start": 28.62,
+"end": 28.72
+},
+{
+"word": "only",
+"start": 28.72,
+"end": 28.86
+},
+{
+"word": "cure",
+"start": 28.86,
+"end": 29.08
+},
+{
+"word": "for",
+"start": 29.08,
+"end": 29.28
+},
+{
+"word": "hot",
+"start": 29.28,
+"end": 29.44
+},
+{
+"word": "blood",
+"start": 29.44,
+"end": 29.68
+},
+{
+"word": "is",
+"start": 29.68,
+"end": 29.8
+},
+{
+"word": "to",
+"start": 29.8,
+"end": 29.96
+},
+{
+"word": "dance",
+"start": 29.96,
+"end": 30.18
+},
+{
+"word": "it",
+"start": 30.18,
+"end": 30.3
+},
+{
+"word": "out!",
+"start": 30.3,
+"end": 30.56
+},
+{
+"word": "The",
+"start": 30.94,
+"end": 31.0
+},
+{
+"word": "council",
+"start": 31.0,
+"end": 31.28
+},
+{
+"word": "clears",
+"start": 31.28,
+"end": 31.7
+},
+{
+"word": "two",
+"start": 31.7,
+"end": 32.04
+},
+{
+"word": "guild",
+"start": 32.04,
+"end": 32.34
+},
+{
+"word": "halls,",
+"start": 32.34,
+"end": 32.74
+},
+{
+"word": "builds",
+"start": 33.0,
+"end": 33.28
+},
+{
+"word": "a",
+"start": 33.28,
+"end": 33.46
+},
+{
+"word": "wooden",
+"start": 33.46,
+"end": 33.62
+},
+{
+"word": "stage,",
+"start": 33.62,
+"end": 34.04
+},
+{
+"word": "and",
+"start": 34.22,
+"end": 34.28
+},
+{
+"word": "hires",
+"start": 34.28,
+"end": 34.54
+},
+{
+"word": "a",
+"start": 34.54,
+"end": 34.72
+},
+{
+"word": "band,",
+"start": 34.72,
+"end": 35.0
+},
+{
+"word": "pipers,",
+"start": 35.24,
+"end": 35.68
+},
+{
+"word": "drummers,",
+"start": 36.02,
+"end": 36.32
+},
+{
+"word": "even",
+"start": 36.68,
+"end": 36.86
+},
+{
+"word": "professional",
+"start": 36.86,
+"end": 37.32
+},
+{
+"word": "dancers",
+"start": 37.32,
+"end": 37.72
+},
+{
+"word": "to",
+"start": 37.72,
+"end": 37.94
+},
+{
+"word": "keep",
+"start": 37.94,
+"end": 38.06
+},
+{
+"word": "everyone",
+"start": 38.06,
+"end": 38.36
+},
+{
+"word": "moving.",
+"start": 38.36,
+"end": 38.76
+},
+{
+"word": "Luckily,",
+"start": 39.16,
+"end": 39.36
+},
+{
+"word": "the",
+"start": 39.52,
+"end": 39.56
+},
+{
+"word": "music",
+"start": 39.56,
+"end": 39.78
+},
+{
+"word": "was",
+"start": 39.78,
+"end": 40.0
+},
+{
+"word": "free.",
+"start": 40.0,
+"end": 40.32
+},
+{
+"word": "Unluckily,",
+"start": 42.6,
+"end": 43.1
+},
+{
+"word": "it",
+"start": 43.3,
+"end": 43.4
+},
+{
+"word": "made",
+"start": 43.4,
+"end": 43.56
+},
+{
+"word": "everything",
+"start": 43.56,
+"end": 43.92
+},
+{
+"word": "worse.",
+"start": 43.92,
+"end": 44.24
+},
+{
+"word": "More",
+"start": 44.74,
+"end": 44.94
+},
+{
+"word": "people",
+"start": 44.94,
+"end": 45.26
+},
+{
+"word": "joined",
+"start": 45.26,
+"end": 45.6
+},
+{
+"word": "in,",
+"start": 45.6,
+"end": 45.88
+},
+{
+"word": "until",
+"start": 45.98,
+"end": 46.34
+},
+{
+"word": "the",
+"start": 46.34,
+"end": 46.54
+},
+{
+"word": "city",
+"start": 46.54,
+"end": 46.74
+},
+{
+"word": "panicked",
+"start": 46.74,
+"end": 47.12
+},
+{
+"word": "and",
+"start": 47.12,
+"end": 47.58
+},
+{
+"word": "banned",
+"start": 47.58,
+"end": 47.8
+},
+{
+"word": "music",
+"start": 47.8,
+"end": 48.2
+},
+{
+"word": "and",
+"start": 48.2,
+"end": 48.38
+},
+{
+"word": "public",
+"start": 48.38,
+"end": 48.64
+},
+{
+"word": "dancing",
+"start": 48.64,
+"end": 49.1
+},
+{
+"word": "completely.",
+"start": 49.1,
+"end": 49.64
+},
+{
+"word": "Historians",
+"start": 50.78,
+"end": 51.06
+},
+{
+"word": "think",
+"start": 51.06,
+"end": 51.3
+},
+{
+"word": "it",
+"start": 51.3,
+"end": 51.44
+},
+{
+"word": "was",
+"start": 51.44,
+"end": 51.58
+},
+{
+"word": "stress.",
+"start": 51.58,
+"end": 51.86
+},
+{
+"word": "A",
+"start": 52.28,
+"end": 52.4
+},
+{
+"word": "year",
+"start": 52.4,
+"end": 52.52
+},
+{
+"word": "of",
+"start": 52.52,
+"end": 52.66
+},
+{
+"word": "famine,",
+"start": 52.66,
+"end": 52.9
+},
+{
+"word": "disease,",
+"start": 53.14,
+"end": 53.42
+},
+{
+"word": "and",
+"start": 53.6,
+"end": 53.7
+},
+{
+"word": "fear,",
+"start": 53.7,
+"end": 53.96
+},
+{
+"word": "spreading",
+"start": 53.96,
+"end": 54.36
+},
+{
+"word": "from",
+"start": 54.36,
+"end": 54.62
+},
+{
+"word": "person",
+"start": 54.62,
+"end": 54.86
+},
+{
+"word": "to",
+"start": 54.86,
+"end": 54.98
+},
+{
+"word": "person,",
+"start": 54.98,
+"end": 55.3
+},
+{
+"word": "like",
+"start": 55.52,
+"end": 55.66
+},
+{
+"word": "a",
+"start": 55.66,
+"end": 55.8
+},
+{
+"word": "yawn",
+"start": 55.8,
+"end": 56.0
+},
+{
+"word": "across",
+"start": 56.0,
+"end": 56.26
+},
+{
+"word": "a",
+"start": 56.26,
+"end": 56.48
+},
+{
+"word": "room.",
+"start": 56.48,
+"end": 56.72
+},
+{
+"word": "In",
+"start": 57.14,
+"end": 57.22
+},
+{
+"word": "the",
+"start": 57.22,
+"end": 57.34
+},
+{
+"word": "end,",
+"start": 57.34,
+"end": 57.66
+},
+{
+"word": "the",
+"start": 57.96,
+"end": 58.06
+},
+{
+"word": "dancers",
+"start": 58.06,
+"end": 58.28
+},
+{
+"word": "were",
+"start": 58.28,
+"end": 58.58
+},
+{
+"word": "taken",
+"start": 58.58,
+"end": 58.8
+},
+{
+"word": "to",
+"start": 58.8,
+"end": 59.04
+},
+{
+"word": "a",
+"start": 59.04,
+"end": 59.18
+},
+{
+"word": "shrine",
+"start": 59.18,
+"end": 59.48
+},
+{
+"word": "in",
+"start": 59.48,
+"end": 59.66
+},
+{
+"word": "the",
+"start": 59.66,
+"end": 59.76
+},
+{
+"word": "hills.",
+"start": 59.76,
+"end": 60.04
+},
+{
+"word": "Given",
+"start": 60.4,
+"end": 60.56
+},
+{
+"word": "little",
+"start": 60.56,
+"end": 60.76
+},
+{
+"word": "red",
+"start": 60.76,
+"end": 61.02
+},
+{
+"word": "shoes,",
+"start": 61.02,
+"end": 61.42
+},
+{
+"word": "and",
+"start": 61.68,
+"end": 61.82
+},
+{
+"word": "slowly,",
+"start": 61.82,
+"end": 62.2
+},
+{
+"word": "the",
+"start": 62.58,
+"end": 62.68
+},
+{
+"word": "dancing",
+"start": 62.68,
+"end": 62.98
+},
+{
+"word": "stopped.",
+"start": 62.98,
+"end": 63.44
+},
+{
+"word": "Which",
+"start": 64.5,
+"end": 64.5
+},
+{
+"word": "makes",
+"start": 64.5,
+"end": 64.72
+},
+{
+"word": "it",
+"start": 64.72,
+"end": 64.86
+},
+{
+"word": "the",
+"start": 64.86,
+"end": 64.96
+},
+{
+"word": "only",
+"start": 64.96,
+"end": 65.14
+},
+{
+"word": "plague",
+"start": 65.14,
+"end": 65.36
+},
+{
+"word": "in",
+"start": 65.36,
+"end": 65.52
+},
+{
+"word": "history",
+"start": 65.52,
+"end": 65.8
+},
+{
+"word": "that",
+"start": 65.8,
+"end": 66.02
+},
+{
+"word": "came",
+"start": 66.02,
+"end": 66.18
+},
+{
+"word": "with",
+"start": 66.18,
+"end": 66.34
+},
+{
+"word": "its",
+"start": 66.34,
+"end": 66.44
+},
+{
+"word": "own",
+"start": 66.44,
+"end": 66.66
+},
+{
+"word": "live",
+"start": 66.66,
+"end": 66.92
+},
+{
+"word": "band.",
+"start": 66.92,
+"end": 67.32
+}
+]

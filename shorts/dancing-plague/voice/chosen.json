@@ -1,0 +1,262 @@
+{
+ "0": {
+  "take": "L00_turbo0.wav",
+  "target": "surprise",
+  "score": 1.421,
+  "wer": 0.0,
+  "probs": {
+   "ang": 0.954,
+   "hap": 0.027,
+   "neu": 0.014,
+   "sad": 0.005
+  },
+  "hyp": "In 1518, an entire city started dancing and couldn't stop."
+ },
+ "1": {
+  "take": "L01_turbo1.wav",
+  "target": "hap",
+  "score": 1.057,
+  "wer": 0.0,
+  "probs": {
+   "hap": 0.676,
+   "ang": 0.271,
+   "neu": 0.046,
+   "sad": 0.007
+  },
+  "hyp": "The doctor's cure, more dancing."
+ },
+ "2": {
+  "take": "L02_orig1.wav",
+  "target": "calm",
+  "score": 0.052,
+  "wer": 0.0,
+  "probs": {
+   "ang": 0.561,
+   "hap": 0.25,
+   "neu": 0.183,
+   "sad": 0.006
+  },
+  "hyp": "It's July, in Strasbourg. A woman named Frau Trofea steps into the street and starts to dance."
+ },
+ "3": {
+  "take": "L03_turbo0.wav",
+  "target": "fear",
+  "score": 2.092,
+  "wer": 0.0,
+  "probs": {
+   "ang": 0.881,
+   "hap": 0.069,
+   "neu": 0.043,
+   "sad": 0.007
+  },
+  "hyp": "No music, no reason, she just keeps going."
+ },
+ "4": {
+  "take": "L04_turbo0.wav",
+  "target": "hap",
+  "score": 1.56,
+  "wer": 0.0,
+  "probs": {
+   "hap": 0.969,
+   "ang": 0.02,
+   "neu": 0.008,
+   "sad": 0.002
+  },
+  "hyp": "Her neighbors stare, some of them laugh."
+ },
+ "5": {
+  "take": "L05_orig1.wav",
+  "target": "surprise",
+  "score": 1.742,
+  "wer": 0.0,
+  "probs": {
+   "ang": 0.747,
+   "hap": 0.251,
+   "sad": 0.001,
+   "neu": 0.0
+  },
+  "hyp": "She dances for DAYS!"
+ },
+ "6": {
+  "take": "L06_orig0.wav",
+  "target": "surprise",
+  "score": 1.77,
+  "wer": 0.111,
+  "probs": {
+   "ang": 0.992,
+   "hap": 0.008,
+   "sad": 0.0,
+   "neu": 0.0
+  },
+  "hyp": "Within a week, 34 people had joined her!"
+ },
+ "7": {
+  "take": "L07_turbo0.wav",
+  "target": "fear",
+  "score": 1.603,
+  "wer": 0.0,
+  "probs": {
+   "ang": 0.863,
+   "hap": 0.076,
+   "neu": 0.06,
+   "sad": 0.001
+  },
+  "hyp": "Within a month, it's around 400."
+ },
+ "8": {
+  "take": "L08_turbo1.wav",
+  "target": "ang",
+  "score": 1.489,
+  "wer": 0.0,
+  "probs": {
+   "ang": 0.774,
+   "neu": 0.176,
+   "hap": 0.048,
+   "sad": 0.002
+  },
+  "hyp": "so the city's doctors make their diagnosis. Hot blood."
+ },
+ "9": {
+  "take": "L09_orig1.wav",
+  "target": "hap",
+  "score": -1.204,
+  "wer": 0.0,
+  "probs": {
+   "ang": 0.64,
+   "hap": 0.352,
+   "neu": 0.007,
+   "sad": 0.001
+  },
+  "hyp": "And the only cure for hot blood is to dance it out!"
+ },
+ "10": {
+  "take": "L10_turbo1.wav",
+  "target": "hap",
+  "score": 0.473,
+  "wer": 0.0,
+  "probs": {
+   "neu": 0.779,
+   "ang": 0.114,
+   "hap": 0.09,
+   "sad": 0.017
+  },
+  "hyp": "The council clears two guild halls, builds a wooden stage, and hires a band."
+ },
+ "11": {
+  "take": "L11_turbo0.wav",
+  "target": "hap",
+  "score": 0.72,
+  "wer": 0.0,
+  "probs": {
+   "ang": 0.619,
+   "neu": 0.19,
+   "hap": 0.187,
+   "sad": 0.004
+  },
+  "hyp": "pipers, drummers, even professional dancers to keep everyone moving."
+ },
+ "12": {
+  "take": "L12_turbo1.wav",
+  "target": "hap",
+  "score": 1.903,
+  "wer": 0.0,
+  "probs": {
+   "hap": 0.999,
+   "neu": 0.001,
+   "ang": 0.0,
+   "sad": 0.0
+  },
+  "hyp": "Luckily the music was free."
+ },
+ "13": {
+  "take": "L13_turbo1.wav",
+  "target": "sad",
+  "score": 1.006,
+  "wer": 0.0,
+  "probs": {
+   "hap": 0.942,
+   "neu": 0.045,
+   "ang": 0.01,
+   "sad": 0.004
+  },
+  "hyp": "Unluckily, it made everything worse."
+ },
+ "14": {
+  "take": "L14_turbo1.wav",
+  "target": "ang",
+  "score": 1.298,
+  "wer": 0.0,
+  "probs": {
+   "ang": 0.842,
+   "hap": 0.083,
+   "neu": 0.053,
+   "sad": 0.022
+  },
+  "hyp": "More people joined in until the city panicked and banned music and public dancing completely."
+ },
+ "15": {
+  "take": "L15_turbo2.wav",
+  "target": "sad",
+  "score": 0.977,
+  "wer": 0.0,
+  "probs": {
+   "hap": 0.492,
+   "ang": 0.275,
+   "neu": 0.217,
+   "sad": 0.016
+  },
+  "hyp": "Historians think it was stress, a year of famine, disease, and fear."
+ },
+ "16": {
+  "take": "L16_orig1.wav",
+  "target": "calm",
+  "score": 0.032,
+  "wer": 0.0,
+  "probs": {
+   "ang": 0.589,
+   "hap": 0.233,
+   "neu": 0.175,
+   "sad": 0.003
+  },
+  "hyp": "Spreading from person to person, like a yawn across a room."
+ },
+ "17": {
+  "take": "L17_turbo0.wav",
+  "target": "sad",
+  "score": 1.121,
+  "wer": 0.0,
+  "probs": {
+   "hap": 0.53,
+   "ang": 0.217,
+   "sad": 0.163,
+   "neu": 0.09
+  },
+  "hyp": "In the end, the dancers were taken to a shrine in the hills, given little red shoes."
+ },
+ "18": {
+  "take": "L18_turbo0.wav",
+  "target": "sad",
+  "score": 0.874,
+  "wer": 0.0,
+  "probs": {
+   "hap": 0.613,
+   "ang": 0.371,
+   "neu": 0.012,
+   "sad": 0.004
+  },
+  "hyp": "and slowly, the dancing stopped."
+ },
+ "19": {
+  "take": "L19_turbo1.wav",
+  "target": "hap",
+  "score": 0.989,
+  "wer": 0.0,
+  "probs": {
+   "hap": 0.522,
+   "neu": 0.239,
+   "ang": 0.228,
+   "sad": 0.012
+  },
+  "hyp": "which makes it the only plague in history that came with its own live band."
+ }
+}
