@@ -113,7 +113,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       });
       // more crew among the rows
       for (let i = 0; i < 6; i++) { const x = 46 + i * 8 + hh(i, 3) * 3, z = 17 + (i % 2) * 9; guy(out, cam, t, 50 + i, GI(i), `row${i % 4}`, x, 0, z, ...toCam(x, z), { mode: "stand", expr: secret ? "nervous" : i % 2 ? "smile" : "neutral" }); }
-      if (secret && f >= C("secret")) { const k = q(ramp(f, C("secret"), 6), 12); hud(out, cam, `stamp${k}${f >= C("until") ? "y" : ""}`, 1024, 560, (p) => stamp(p, k, f >= C("until")), 4, 2.4, 1.31, -0.25); }
+      if (secret && f >= C("secret")) { const k = q(ramp(f, C("secret"), 6), 12); hud(out, cam, `stamp${k}${f >= C("until") ? "y" : ""}`, 1024, 560, (p) => stamp(p, k, f >= C("until")), 1.6, 0.62, 0.34, 0.1); }
     }
   }
 
