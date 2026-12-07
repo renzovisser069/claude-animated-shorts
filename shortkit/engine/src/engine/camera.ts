@@ -9,7 +9,9 @@ export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 export type Rig = (f: number, u: number) => Partial<Cam> & { pos: V3; look: V3 };
 export type Light = "day" | "golden";
 export type ShotBase = { id: number; a: number; b: number; light: Light; scene: string; rig: Rig; dof: { cInf: number; focus?: (f: number) => V3 };
-  sunAz?: number; sunEl?: number; whipIn?: number; punch?: number; [k: string]: unknown };
+  sunAz?: number; sunEl?: number; whipIn?: number; punch?: number;
+  /** who must be in frame (world points, usually heads / bodies): checked by pipeline/render/framecheck.sh without rendering */
+  subjects?: (f: number) => V3[]; [k: string]: unknown };
 
 export const lerp3 = (a: V3, b: V3, u: number): V3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
 export const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];

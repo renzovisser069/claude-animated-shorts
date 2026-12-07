@@ -7,7 +7,7 @@ hervatbare render met glitch-controle. Voor een nieuwe video ontbreekt alleen no
 
 **EN (for Claude):** start with `docs/WORKFLOW.md`. It is the checklist for every short. `docs/STYLE_REAL.md` and
 `docs/STYLE_TOON.md` hold the two looks, `docs/SCRIPT_GUIDE.md` the writing + emotion rules, `docs/LESSONS.md` every
-trap we already fell into (read it before the first render).
+trap we already fell into (read it before the first render), `docs/EFFICIENCY.md` how to spend the fewest credits.
 
 ## Layout
 | Path | What |
@@ -27,12 +27,13 @@ trap we already fell into (read it before the first render).
 | `examples/` | the full source of our two finished shorts (emu war: toon look; dancing plague: toon + emotion) |
 | `docs/reference/` | the measured style references (private study material: never publish or upload them) |
 
-## The 9 commands of a short (details in docs/WORKFLOW.md)
+## The 10 commands of a short (details in docs/WORKFLOW.md)
 ```bash
 bash setup.sh                                              # once per fresh session
 cp -r engine/src/shorts/demo-meadow engine/src/shorts/<name>  # new short; edit script.json first
 python pipeline/voice/make_voice.py   engine/src/shorts/<name>     # (venv python) all takes, scored
 python pipeline/voice/assemble_voice.py engine/src/shorts/<name> 1.05   # best takes -> voice.wav + word cues
+pipeline/render/framecheck.sh engine/src/shorts/<name>             # every subject in frame? (no rendering)
 pipeline/render/stills.sh  engine/src/shorts/<name>                 # one still per shot -> sheet.jpg (look at it!)
 python pipeline/audio/mix.py engine/src/shorts/<name>               # music + sfx + voice -> build/audio/mix.wav
 pipeline/render/run.sh     engine/src/shorts/<name>                 # 4 resumable render workers

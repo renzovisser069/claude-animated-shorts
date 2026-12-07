@@ -15,9 +15,9 @@ const PRE: Omit<Shot, "id" | "b">[] = [
   // drone flight: high over the far meadow, sweeping down to the kid under the tree
   { a: 0, light: "day", scene: "meadow", rig: drone([-34, 16, -36], [-24, 9, -14], [-10, 3.2, 2], [-3.4, 1.55, 11.8], [0, 3, 20], [-2.2, 1.3, 16.6], 46, 40, 0.06), dof: { cInf: 0 } },
   // "farmer": a close look, slow push
-  { a: C("farmer"), light: "day", scene: "meadow", punch: 1, rig: move([-1.4, 1.25, 14.3], [-2.2, 1.3, 16.6], [-1.6, 1.25, 14.9], [-2.2, 1.32, 16.6], 38, 34), dof: { cInf: 12, focus: () => [-2.2, 1.35, 16.6] } },
+  { a: C("farmer"), light: "day", scene: "meadow", punch: 1, rig: move([-1.4, 1.25, 14.3], [-2.2, 1.3, 16.6], [-1.6, 1.25, 14.9], [-2.2, 1.32, 16.6], 38, 34), dof: { cInf: 12, focus: () => [-2.2, 1.35, 16.6] }, subjects: () => [[-2.2, 1.3, 16.6]] },
   // "And he is about to lose his hat": whip in, low orbit, the wind picks up
-  { a: L(1), light: "day", scene: "meadow", whipIn: 1, gust: L(1), rig: orbit(KID, 3.6, 0.9, -40, 25, 1.2, 40, 0.05), dof: { cInf: 9, focus: () => [-2.2, 1.3, 16.6] } },
+  { a: L(1), light: "day", scene: "meadow", whipIn: 1, gust: L(1), rig: orbit(KID, 3.6, 0.9, -40, 25, 1.2, 40, 0.05), dof: { cInf: 9, focus: () => [-2.2, 1.3, 16.6] }, subjects: () => [[-2.2, 1.3, 16.6]] },
 ];
 export const SHOTS = finishShots(PRE, TOTAL) as Shot[];
 export const { camAt, dofAt, layersAt } = makeCamera(SHOTS);

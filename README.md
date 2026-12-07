@@ -6,7 +6,11 @@ It makes 55-70 s vertical animated story shorts: 2D characters in a colourful 3D
 
 Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broughton bridge.
 
-## What's inside
+## Start here
+The skill is `SKILL.md`; the kit is `shortkit/` (read `shortkit/README.md`). Two looks: realistic countryside and
+storybook toon; emotional voice; captions; resumable 2K render.
+
+## What's inside (original bridge release)
 | Path | What it is |
 |---|---|
 | `SKILL.md` | The skill: the full pipeline, every rule, every fix, and the final look values |

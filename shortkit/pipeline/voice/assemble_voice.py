@@ -7,24 +7,7 @@ SHORT = os.path.abspath(sys.argv[1])
 TEMPO = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0
 sys.argv = [sys.argv[0], SHORT]
 from make_voice import LINES, score, NUM, OUT  # noqa: E402
-words = lambda s: re.findall(r"[a-z0-9]+", s.lower().replace("’", "").replace("'", ""))
-SAME = {"neighbors": "neighbours", "strasburg": "strasbourg", "trofea": "troffea", "trafea": "troffea", "trofia": "troffea", "troffia": "troffea",
-        "guildhalls": "guild halls", "fifes": "pipers"}
-INTERJ = {"uh", "um", "ha", "haha", "hahaha", "ah", "oh", "hm", "hmm", "huh", "mm"}
-def norm(ws):
-    out = []
-    for w in ws:
-        w = SAME.get(w, w)
-        out += NUM.get(w, w.split())
-    return [w for w in out if w not in INTERJ]
-def wer(ref, hyp):
-    r, h = norm(words(ref)), norm(words(hyp))
-    d = np.arange(len(h) + 1, dtype=float)
-    for i in range(1, len(r) + 1):
-        prev, d[0] = d.copy(), i
-        for j in range(1, len(h) + 1):
-            d[j] = min(prev[j] + 1, d[j - 1] + 1, prev[j - 1] + (r[i - 1] != h[j - 1]))
-    return d[-1] / max(1, len(r))
+from make_voice import words, norm, wer  # noqa: E402  (shared matching rules)
 
 def squeeze(y, sr, thr=0.015, keep=0.28):
     """shorten every silent run inside a take to `keep` seconds (breaths, sighs and laughs are not silent, so they stay)"""

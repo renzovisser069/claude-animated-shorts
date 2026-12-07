@@ -21,15 +21,21 @@ if not os.path.exists(REF): REF = os.path.join(os.path.dirname(os.path.abspath(_
 # script.json lines: {text, emotion (surprise|fear|ang|hap|sad|calm), tagged (Turbo text with [tags]), pause (s after), orig (also try the original engine)}
 LINES = [(l["text"], l["emotion"], l.get("tagged", l["text"]), l.get("pause", 0.35), l.get("orig", True)) for l in SCRIPT["lines"]]
 SEEDS_T, SEEDS_O = int(os.environ.get("SEEDS_T", 3)), int(os.environ.get("SEEDS_O", 2))
+# early stop: a correct take scoring at least this ends the line (saves ~half the generation time, same pick quality)
+GOOD = {"surprise": 1.35, "fear": 1.35, "ang": 1.2, "hap": 1.25, "sad": 0.75, "calm": -0.05}
 ORIG_EX = {"surprise": (1.8, 0.25), "fear": (1.6, 0.25), "ang": (2.0, 0.2), "hap": (1.8, 0.25), "sad": (0.6, 0.5), "calm": (0.35, 0.5)}
 
-words = lambda s: re.findall(r"[a-z0-9']+", s.lower().replace("’", "'"))
+words = lambda s: re.findall(r"[a-z0-9]+", s.lower().replace("’", "").replace("'", ""))
 NUM = {"1518": ["fifteen", "eighteen"], "400": ["four", "hundred"], "34": ["thirty", "four"]}
+# Whisper spelling variants are not errors; interjections come from [laugh] / [gasp] tags
+SAME = {"neighbors": "neighbours", "strasburg": "strasbourg", "trofea": "troffea", "trafea": "troffea", "trofia": "troffea", "troffia": "troffea",
+        "guildhalls": "guild halls", "color": "colour", "favorite": "favourite", "gray": "grey"}
+INTERJ = {"uh", "um", "ha", "haha", "hahaha", "ah", "oh", "hm", "hmm", "huh", "mm"}
 def norm(ws):
     out = []
     for w in ws:
-        out += NUM.get(w, [w.replace("thirtyfour", "thirty four")])
-    return [w for w in out if w not in ("uh", "um")]
+        w = SAME.get(w, w); out += NUM.get(w, w.split())
+    return [w for w in out if w not in INTERJ]
 def wer(ref, hyp):
     r, h = norm(words(ref)), norm(words(hyp))
     d = np.arange(len(h) + 1, dtype=float)
@@ -40,12 +46,21 @@ def wer(ref, hyp):
     return d[-1] / max(1, len(r))
 
 def swing(y, sr):
-    f0, vf, _ = librosa.pyin(y, fmin=60, fmax=500, sr=sr, frame_length=1024)
-    f0 = f0[vf & np.isfinite(f0)]
-    st = float(np.std(12 * np.log2(f0 / np.median(f0)))) if len(f0) > 10 else 0.0
-    rms = librosa.feature.rms(y=y)[0]; rms = rms[rms > 0.02 * rms.max()]
-    loud = float(np.std(20 * np.log10(rms + 1e-6))) if len(rms) else 0.0
-    return st, loud
+    """pitch swing (semitones std over voiced frames) + loudness swing (dB std): yin + an energy gate (fast)"""
+    rms = librosa.feature.rms(y=y, frame_length=1024, hop_length=256)[0]
+    f0 = librosa.yin(y, fmin=60, fmax=500, sr=sr, frame_length=1024, hop_length=256)
+    n = min(len(f0), len(rms)); f0, rr = f0[:n], rms[:n]
+    voiced = (rr > 0.08 * rr.max()) & np.isfinite(f0) & (f0 > 65) & (f0 < 480)
+    from scipy.signal import medfilt
+    f = medfilt(f0, 7)[voiced]                        # yin jitters; a median filter keeps the melody, drops octave blips
+    if len(f) > 10:
+        s12 = 12 * np.log2(f / np.median(f))
+        st = float((np.percentile(s12, 90) - np.percentile(s12, 10)) / 2.56)   # robust std (10-90 % range)
+    else:
+        st = 0.0
+    r2 = rr[rr > 0.02 * rr.max()]
+    loud = float(np.std(20 * np.log10(r2 + 1e-6))) if len(r2) else 0.0
+    return min(st, 6.0), loud
 
 def score(target, probs, st, loud):
     p = {k: probs.get(k, 0.0) for k in ("ang", "hap", "sad", "neu")}
@@ -97,6 +112,8 @@ def main():
             rows.append({"file": f, "eng": eng, "seed": seed, "wer": round(e, 3), "hyp": hyp, "probs": {k: round(v, 3) for k, v in probs.items()},
                          "pitch_st": round(st, 2), "loud_db": round(loud, 2), "dur": round(dur, 2), "score": round(sc, 3), "secs": round(time.time() - t0)})
             print(f"L{li:02d} {eng}{seed} wer={e:.2f} {target} score={sc:.2f} {rows[-1]['probs']} st={st:.1f} | {hyp}", flush=True)
+            if e <= 0.05 and sc >= GOOD.get(target, 9) and len(rows) >= (2 if target in ("calm", "sad") else 1):
+                break
         best = max(rows, key=lambda r: r["score"])
         report[str(li)] = {"target": target, "best": best, "takes": rows}
         json.dump(report, open(os.path.join(OUT, "takes.json"), "w"), indent=1)

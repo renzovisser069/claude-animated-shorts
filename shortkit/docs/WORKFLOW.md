@@ -1,6 +1,7 @@
 # WORKFLOW — every short, step by step (Claude's checklist)
 
-The user supplies an **idea** (or a topic). Everything else follows this list. Talk to the user in Dutch; the video
+The user supplies an **idea** (or a topic). Everything else follows this list. Read docs/EFFICIENCY.md once:
+the same quality at a fraction of the credits. Talk to the user in Dutch; the video
 itself is English. Save + commit after every step (sessions get restarted; the container can be replaced).
 
 ## 0. Session setup (once per fresh session)
@@ -55,6 +56,11 @@ itself is English. Save + commit after every step (sessions get restarted; the c
 - Keep scenery out of the lens: rays from every camera position (cap 14 m and 0.7 x the look distance) remove houses
   in the way; grass is skipped within 0.45 m of a low lens.
 
+## 6b. Framecheck (no rendering, no images)
+- Give every shot `subjects: (f) => [[x, y, z], ...]` (heads of who must be seen).
+- `pipeline/render/framecheck.sh <short>` — every subject in frame, in front of the lens, not too close; long shots
+  and lenses under the ground flagged. Fix until "all shots OK". Cheapest check there is: always first.
+
 ## 7. Stills (look before you render!)
 - `pipeline/render/stills.sh <short>` — one still per shot (mid frame) at 0.5 scale -> `build/stills/sheet.jpg`.
   Read the sheet: empty frames, characters out of frame, things blocking the lens, wrong mirroring, purple shadows.
@@ -70,6 +76,7 @@ itself is English. Save + commit after every step (sessions get restarted; the c
   `setsid nohup pipeline/render/finish.sh <short> word > <short>/build/finish.log &` (waits, restarts dead workers,
   checks every frame, burns in captions, writes `build/final.mp4`, compact: ~80-100 MB for 60-70 s at 1440x2560).
 - 2K render speed: ~2-4 min per chunk per worker on a free machine (~7 s per frame overall) -> ~1-3 h.
-- Watch with a Monitor on the chunk count; after a session restart just run `run.sh` + `finish.sh` again.
+- Wait with ONE monitor that reports only FINISHED / failure (see EFFICIENCY.md: progress events cost a turn each).
+  After a session restart just run `run.sh` + `finish.sh` again.
 - Deliver: SendUserFile `final.mp4` as attach (downloadable). Then title / description / hashtags / tags (English).
 - Commit the short's folder (not the mp4s) to the repo branch.

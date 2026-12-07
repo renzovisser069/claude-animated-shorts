@@ -11,7 +11,8 @@ const K = Number(k), Nw = Number(n), S = Number(size);
 fs.mkdirSync(dir, { recursive: true });
 const browserExecutable = process.env.CHROME || "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome";
 const chromiumOptions = { gl: "angle", enableMultiProcessOnLinux: true };
-const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public"), outDir: path.resolve(`out/bundle_${comp}_${K}`) });
+// BUNDLE=<dir from bundle.mjs> reuses one shared bundle (run.sh does this); otherwise bundle privately
+const serveUrl = process.env.BUNDLE ? path.resolve(process.env.BUNDLE) : await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public"), outDir: path.resolve(`out/bundle_${comp}_${K}`) });
 const composition = await selectComposition({ serveUrl, id: comp, browserExecutable, chromiumOptions });
 const total = composition.durationInFrames;
 for (let c = K * S; c < total; c += Nw * S) {
