@@ -1,0 +1,13 @@
+{
+  "palette": "pastoral",
+  "music": [{ "from": "t:0", "to": "lineend:0", "style": "light" }, { "from": "line:1", "to": "end", "style": "tense" }],
+  "stings": [{ "at": "word:hat", "kind": "ding" }],
+  "sfx": [
+    { "at": "shots:whip", "kind": "whoosh" },
+    { "at": "shots:punch", "kind": "thump", "gain": 0.6 },
+    { "at": "word:farmer", "kind": "pop" },
+    { "from": "line:1", "to": "end", "kind": "stampede", "gain": 0.0 }
+  ],
+  "ambience": "countryside",
+  "levels": { "music_lu": -10, "sfx_lu": -13 }
+}
