@@ -4,7 +4,20 @@ Credits are spent mostly on **turns** (every turn re-reads the whole conversatio
 reads** inside them. Machine hours matter because long renders get killed by session restarts. Rules, in order of
 how much they saved on the first three shorts:
 
-## Turns (the biggest cost)
+## #1 lever: ONE FRESH SESSION PER SHORT (measured with pipeline/cost/cost.sh)
+The first three shorts + the kit were made in one conversation: $84.6 at list price over 419 turns. 98 % of the
+tokens were **cache reads of the whole conversation on every turn** (~536 k tokens per turn -> ~$0.14-0.20 a turn).
+The 5 most expensive messages (~$25, 30 % of everything) were **cache rewrites of that whole context** after a break
+or a session restart (the prompt cache lives ~1 h): 400-770 k tokens written each time, ~$5 per wake-up.
+- Start every short in a NEW session: it loads SKILL.md + the docs it needs (~30-50 k tokens) -> ~10x cheaper per
+  turn and ~$0.3 instead of ~$5 per wake-up after a long render.
+- Finish the short, deliver, write what you learned into KNOWLEDGE.md / LESSONS.md, commit — then the user starts a
+  new session for the next idea. Use /compact at a natural break if a session must continue.
+- Long renders (1-3 h) outlive the 1 h cache: don't wake up in between "to check". One wake-up at the expected end.
+- `pipeline/cost/cost.sh start <short>` at the script approval, `cost.sh short <short>` at delivery: report the
+  short's cost to the user and add it to KNOWLEDGE.md (so we see the trend).
+
+## Turns
 - **Monitors report only the end** (FINISHED / failure / worker died). Never per-100-frames or per-chunk progress:
   each event is a full turn. One long `until ... done` wait in the foreground (up to 10 min) beats 5 events.
 - When the user asks "how long?", answer from one `grep` of the logs; don't start new monitors for it.

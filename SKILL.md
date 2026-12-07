@@ -12,6 +12,11 @@ Everything lives in `shortkit/` (also distributed as a zip). **Start every sessi
 Then as needed: `NEW_SHORT.md` (folder anatomy + API cheat sheet), `SCRIPT_GUIDE.md` (beats, emotion tags),
 `STYLE_REAL.md` / `STYLE_TOON.md` (the two looks, measured), `LESSONS.md` (every trap already hit).
 
+## Cost rule #1 (measured): one fresh session per short
+A long conversation re-reads its whole context every turn (~536 k tokens/turn on the first three shorts, $84.6) and
+rewrites it (~$5) after every break. Make each short in a NEW session that loads only this skill + the docs it needs;
+`shortkit/pipeline/cost/cost.sh start|short <short>` measures each short (vendored from ruflo's cost tracker, MIT).
+
 ## The 60-second version
 - The user gives an idea -> facts with sources -> script (180-240 words, beat formula) -> **user approves** -> then
   just do it, no more stops (except sending the voice-over early).

@@ -4,7 +4,7 @@ The user supplies an **idea** (or a topic). Everything else follows this list. R
 the same quality at a fraction of the credits. Talk to the user in Dutch; the video
 itself is English. Save + commit after every step (sessions get restarted; the container can be replaced).
 
-## 0. Session setup (once per fresh session)
+## 0. Session setup (once per fresh session — one session per short, see EFFICIENCY #1)
 - `bash setup.sh` — links/installs node deps, creates the Python venv `~/cbenv` (Chatterbox TTS + faster-whisper +
   scipy), checks fonts (Inter ExtraBold) and the Chromium path. Takes ~5 min.
 - Network: Chatterbox / Whisper / emotion models download from Hugging Face. The environment needs
@@ -22,7 +22,7 @@ itself is English. Save + commit after every step (sessions get restarted; the c
 ## 2. Script (docs/SCRIPT_GUIDE.md) -> user approval
 - 180-240 words (55-70 s), beat formula: hook / setting / escalation x3 / snap / "Luckily... Unluckily..." /
   analogy / consequence / callback twist. Never describe what the viewer already sees.
-- Show the script, ask for approval. After approval: **"just do it"** — no more stops until the final video,
+- Show the script, ask for approval. On approval: `pipeline/cost/cost.sh start <short>`. After approval: **"just do it"** — no more stops until the final video,
   except to show the voice-over early (cheap to change, expensive after the render).
 
 ## 3. The short's folder
@@ -79,4 +79,6 @@ itself is English. Save + commit after every step (sessions get restarted; the c
 - Wait with ONE monitor that reports only FINISHED / failure (see EFFICIENCY.md: progress events cost a turn each).
   After a session restart just run `run.sh` + `finish.sh` again.
 - Deliver: SendUserFile `final.mp4` as attach (downloadable). Then title / description / hashtags / tags (English).
+- `pipeline/cost/cost.sh short <short>`: tell the user what the short cost (list-price estimate) and log it in
+  KNOWLEDGE.md. Then suggest a fresh session for the next idea (EFFICIENCY #1).
 - Commit the short's folder (not the mp4s) to the repo branch.

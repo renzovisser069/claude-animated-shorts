@@ -43,6 +43,14 @@
   68 s toon short with 400 dancers: ~2.5-3 h; realistic demo: ~4 s/frame/worker.
 - Final encode (crf 22 slow): ~5-10 min for 68 s.
 
+## Cost so far (list-price estimate, pipeline/cost/cost.sh)
+- Bridge + emu + plague + kit in ONE conversation: $84.6, 419 turns, ~536 k context tokens per turn. Lesson: one
+  fresh session per short (docs/EFFICIENCY.md #1). Log each new short's cost here: | short | turns | $ |.
+
+## Tools evaluated
+- ruflo (github.com/renzovisser069/ruflo, fork of ruvnet/ruflo, MIT): agent meta-harness. Adopted: the cost
+  tracker (vendored in pipeline/cost). Not adopted (see docs/RUFLO.md): swarms, memory DB, music plugin, routing.
+
 ## Ideas list (to discuss with the user)
 - Realistic look upgrades: cars on roads, water, houses in the realistic style, grass parting under feet.
 - More animals (cows, sheep, birds in flight), weather (rain, wind gusts with flying leaves), night look.
