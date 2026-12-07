@@ -34,6 +34,7 @@
 | The Bridge That Fell for a Song (1831 Broughton) | toon | 67 s | the original skill's proof (templates/bridge) |
 | The War Australia Lost to Birds (Emu War 1932) | toon outback | 68 s | Kokoro voice (no emotion), 24 shots, truck, Lewis guns, emus |
 | The City That Couldn't Stop Dancing (1518) | toon medieval | 68 s | emotional Chatterbox voice, 43 shots, 400 dancers, karaoke captions |
+| Why 4 Soldiers Could Lift a 40-Ton Tank (Ghost Army) | real | 68 s | vidIQ-picked idea; Sherman/truck/gun/bike/boat models, café, Rhine; 35 shots |
 | demo-meadow | real | 7 s | the kit's template; framecheck / early-stop voice / shared bundle tested |
 
 ## Timings measured
@@ -46,6 +47,7 @@
 ## Cost so far (list-price estimate, pipeline/cost/cost.sh)
 - Bridge + emu + plague + kit in ONE conversation: $84.6, 419 turns, ~536 k context tokens per turn. Lesson: one
   fresh session per short (docs/EFFICIENCY.md #1). Log each new short's cost here: | short | turns | $ |.
+- | ghost-army | 66 msgs | $9.0 | (render ~45 min with 4 workers, 2043 frames)
 
 ## Tools evaluated
 - ruflo (github.com/renzovisser069/ruflo, fork of ruvnet/ruflo, MIT): agent meta-harness. Adopted: the cost

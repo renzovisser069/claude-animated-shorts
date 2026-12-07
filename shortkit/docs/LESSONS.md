@@ -42,6 +42,11 @@
   pitch / loudness swing. `ehcalabres/...` model returns flat 0.13s with transformers 5: use `superb/hubert-large-superb-er`.
 - Emotional takes ran 72 -> 80 s for a 195-word script: squeeze silences, pauses x0.7, tempo 1.05-1.07.
 
+- ALL-CAPS words in `tagged` ("LOUDLY") get garbled by Chatterbox Turbo ("luddly"): keep tags lowercase.
+- Card people are ~1.6 m tall: a lifted prop at 1.05 m reads as 'held overhead'; 2 m floats far above them.
+- A camera-fixed fx card: forward = (right.z, -right.x) — the other sign puts it behind the lens.
+- finish.sh's compact encode came out 137 MB for 68 s real-look grass: re-encode crf 23, maxrate 10.5M -> 87 MB.
+
 ## Sound
 - Loud shouted lines vs whispers spread ~9 dB: the voice rider halves it (+-6 dB max). Use cumulative sums for
   moving averages (np.convolve with a 19 200-sample window over 3 M samples took > 30 min).
