@@ -16,7 +16,7 @@ const FRA: Outfit = { ...farmer(1), moustache: "#4a3426" };
 const FRB: Outfit = { jacket: "#3f5f8a", pants: "#5b4a3a", boots: "#4a3426", hat: "flatcap", cap: "#2e2a36", skin: SKINS[2] };
 const GENL: Outfit = { jacket: "#7a6a48", pants: "#5e5034", boots: "#2a1e1a", hat: "cap", cap: "#5e5034", buttons: "#e8c45a", moustache: "#4a3020", build: "stout", skin: SKINS[0], belt: "#3a2a1e" };
 const SPYO: Outfit = { jacket: "#3b3f52", pants: "#2e2a36", boots: INK, hat: "flatcap", cap: "#1d1b22", moustache: "#2a201a", skin: SKINS[3] };
-const GER = (v: number): Outfit => ({ jacket: "#6a6f5e", pants: "#5a5e50", boots: "#2a2420", hat: "cap", cap: "#565b4c", belt: "#2a2420", skin: SKINS[(v + 1) % 4] });
+const GER = (v: number): Outfit => ({ jacket: "#7e8784", pants: "#4a4e54", boots: "#1e1c1c", hat: "cap", cap: "#5a6266", belt: "#2a2420", skin: SKINS[(v + 1) % 4] });
 
 // ---- 2D effects ----
 const rings = (p: Pen, u: number) => {
@@ -54,7 +54,7 @@ const puffs = (out: Stage, t: number, c: V3, n: number, size: number, rate = 2.5
 };
 /** a 2D fx card fixed relative to the camera (d metres ahead, ox right, oy up) */
 const hud = (out: Stage, cam: CamInfo, key: string, cw: number, ch: number, draw: (p: Pen) => void, d: number, w: number, h: number, oy = 0) => {
-  const fwd = { x: -cam.right.z, z: cam.right.x }; // horizontal forward from the right vector
+  const fwd = { x: cam.right.z, z: -cam.right.x }; // horizontal forward from the right vector
   fxAt(out, key, cw, ch, draw, [cam.pos.x + fwd.x * d, cam.pos.y + oy, cam.pos.z + fwd.z * d], w, h);
 };
 
@@ -120,7 +120,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   if (zone === "C") {
     // the speaker truck: rings out of the horns; the radio man at his set
     if (f < L(8)) for (const [x, y] of [[-72, 2.45], [-70.9, 2.45], [-71.45, 3.35]]) { const u = q((t * 1.4) % 1, 16); fxAt(out, `ring${u}`, 512, 512, (p) => rings(p, u), [x + 2 + 0, y, -10 + 1.6], 1.6, 1.6); }
-    if (f >= C("speakers") && f < L(8)) for (let k = 0; k < 2; k++) { const x = -74 + k * 7.5, z = -3 - k; guy(out, cam, t, 60 + k, GI(k + 2), `night${k}`, x, 0, z, ...toCam(x, z), { mode: "stand", expr: k ? "grin" : "laugh" }); }
+    if (f >= C("speakers") && f < L(8)) for (let k = 0; k < 2; k++) { const x = -66.5 - k * 6.5, z = -5.5 - k; guy(out, cam, t, 60 + k, GI(k + 2), `night${k}`, x, 0, z, ...toCam(x, z), { mode: "stand", expr: k ? "grin" : "laugh" }); }
     const talk = f >= L(8);
     guy(out, cam, t, 63, GI(3), "radio", RADIO[0], 0, RADIO[2] - 0.05, ...toCam(RADIO[0], RADIO[2]), { mode: "sit", expr: talk ? (f >= C("orders") ? "grin" : "stern") : "neutral", prop: talk ? "scroll" : null, headTilt: talk ? 4 * Math.sin(t * 7) : 0 });
     if (talk) pop(out, f, C("exist"), "?", [RADIO[0] + 0.3, 2.0, RADIO[2]], 0.45);

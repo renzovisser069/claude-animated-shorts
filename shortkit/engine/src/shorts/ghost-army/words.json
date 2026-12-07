@@ -1,977 +1,982 @@
 [
 {
 "word": "In",
-"start": 0.15,
-"end": 0.31
+"start": 0.0,
+"end": 0.36
 },
 {
 "word": "1944,",
-"start": 0.31,
-"end": 0.56
+"start": 0.36,
+"end": 0.96
 },
 {
 "word": "two",
-"start": 0.56,
-"end": 0.75
+"start": 1.52,
+"end": 1.62
 },
 {
 "word": "Frenchmen",
-"start": 0.75,
-"end": 1.12
+"start": 1.62,
+"end": 2.0
 },
 {
 "word": "on",
-"start": 1.12,
-"end": 1.28
+"start": 2.0,
+"end": 2.16
 },
 {
 "word": "bikes",
-"start": 1.28,
-"end": 1.53
+"start": 2.16,
+"end": 2.42
 },
 {
 "word": "watched",
-"start": 1.53,
-"end": 1.84
+"start": 2.42,
+"end": 2.76
 },
 {
 "word": "four",
-"start": 1.84,
-"end": 2.06
+"start": 2.76,
+"end": 3.12
 },
 {
 "word": "American",
-"start": 2.06,
-"end": 2.4
+"start": 3.12,
+"end": 3.48
 },
 {
 "word": "soldiers",
-"start": 2.4,
-"end": 2.74
+"start": 3.48,
+"end": 3.96
 },
 {
 "word": "lift",
-"start": 2.74,
-"end": 2.96
+"start": 3.96,
+"end": 4.32
 },
 {
 "word": "a",
-"start": 2.96,
-"end": 3.09
+"start": 4.32,
+"end": 4.54
 },
 {
-"word": "forty-ton",
-"start": 3.09,
-"end": 3.46
+"word": "40",
+"start": 4.54,
+"end": 4.86
+},
+{
+"word": "-ton",
+"start": 4.86,
+"end": 5.08
 },
 {
 "word": "tank.",
-"start": 3.46,
-"end": 3.71
+"start": 5.08,
+"end": 5.5
 },
 {
 "word": "With",
-"start": 3.92,
-"end": 4.14
-},
-{
-"word": "their",
-"start": 4.14,
-"end": 4.39
-},
-{
-"word": "bare",
-"start": 4.39,
-"end": 4.61
-},
-{
-"word": "hands.",
-"start": 4.61,
-"end": 4.89
-},
-{
-"word": "One",
-"start": 5.17,
-"end": 5.36
-},
-{
-"word": "soldier",
-"start": 5.36,
-"end": 5.67
-},
-{
-"word": "just",
-"start": 5.67,
-"end": 5.89
-},
-{
-"word": "shrugged:",
-"start": 5.89,
+"start": 6.16,
 "end": 6.26
 },
 {
-"word": "Americans",
+"word": "their",
 "start": 6.26,
-"end": 6.63
+"end": 6.44
+},
+{
+"word": "bare",
+"start": 6.44,
+"end": 6.74
+},
+{
+"word": "hands,",
+"start": 6.74,
+"end": 7.28
+},
+{
+"word": "one",
+"start": 7.74,
+"end": 7.88
+},
+{
+"word": "soldier",
+"start": 7.88,
+"end": 8.2
+},
+{
+"word": "just",
+"start": 8.2,
+"end": 8.44
+},
+{
+"word": "shrugged.",
+"start": 8.44,
+"end": 8.78
+},
+{
+"word": "Americans",
+"start": 9.52,
+"end": 9.84
 },
 {
 "word": "are",
-"start": 6.63,
-"end": 6.82
+"start": 9.84,
+"end": 10.14
 },
 {
 "word": "very",
-"start": 6.82,
-"end": 7.04
+"start": 10.14,
+"end": 10.44
 },
 {
 "word": "strong.",
-"start": 7.04,
-"end": 7.35
+"start": 10.44,
+"end": 10.84
 },
 {
 "word": "They",
-"start": 7.665,
-"end": 7.885
+"start": 11.24,
+"end": 11.34
 },
 {
 "word": "weren't.",
-"start": 7.885,
-"end": 8.225
+"start": 11.34,
+"end": 11.72
 },
 {
 "word": "The",
-"start": 8.225,
-"end": 8.415
+"start": 12.06,
+"end": 12.12
 },
 {
 "word": "tank",
-"start": 8.415,
-"end": 8.635
+"start": 12.12,
+"end": 12.28
 },
 {
 "word": "was",
-"start": 8.635,
-"end": 8.825
+"start": 12.28,
+"end": 12.46
 },
 {
 "word": "made",
-"start": 8.825,
-"end": 9.045
+"start": 12.46,
+"end": 12.66
 },
 {
 "word": "of",
-"start": 9.045,
-"end": 9.205
+"start": 12.66,
+"end": 12.92
 },
 {
 "word": "rubber.",
-"start": 9.205,
-"end": 9.515
+"start": 12.92,
+"end": 13.4
 },
 {
 "word": "It",
-"start": 9.795,
-"end": 9.955
+"start": 13.84,
+"end": 13.94
 },
 {
 "word": "belonged",
-"start": 9.955,
-"end": 10.295
+"start": 13.94,
+"end": 14.2
 },
 {
 "word": "to",
-"start": 10.295,
-"end": 10.455
+"start": 14.2,
+"end": 14.42
 },
 {
 "word": "the",
-"start": 10.455,
-"end": 10.645
+"start": 14.42,
+"end": 14.52
 },
 {
 "word": "Ghost",
-"start": 10.645,
-"end": 10.895
+"start": 14.52,
+"end": 14.72
 },
 {
-"word": "Army:",
-"start": 10.895,
-"end": 11.145
+"word": "Army,",
+"start": 14.72,
+"end": 15.02
 },
 {
-"word": "eleven",
-"start": 11.145,
-"end": 11.425
+"word": "1",
+"start": 15.28,
+"end": 15.32
 },
 {
-"word": "hundred",
-"start": 11.425,
-"end": 11.735
+"word": ",100",
+"start": 15.32,
+"end": 15.58
 },
 {
 "word": "artists,",
-"start": 11.735,
-"end": 12.075
-},
-{
-"word": "designers",
-"start": 12.075,
-"end": 12.445
-},
-{
-"word": "and",
-"start": 12.445,
-"end": 12.635
-},
-{
-"word": "sound",
-"start": 12.635,
-"end": 12.885
-},
-{
-"word": "men.",
-"start": 12.885,
-"end": 13.105
-},
-{
-"word": "Their",
-"start": 13.315,
-"end": 13.565
-},
-{
-"word": "job?",
-"start": 13.565,
-"end": 13.785
-},
-{
-"word": "Pretend",
-"start": 13.785,
-"end": 14.095
-},
-{
-"word": "to",
-"start": 14.095,
-"end": 14.255
-},
-{
-"word": "be",
-"start": 14.255,
-"end": 14.415
-},
-{
-"word": "a",
-"start": 14.415,
-"end": 14.545
-},
-{
-"word": "much",
-"start": 14.545,
-"end": 14.765
-},
-{
-"word": "bigger",
-"start": 14.765,
-"end": 15.045
-},
-{
-"word": "army.",
-"start": 15.045,
-"end": 15.295
-},
-{
-"word": "They",
-"start": 15.54,
-"end": 15.76
-},
-{
-"word": "blew",
-"start": 15.76,
-"end": 15.98
-},
-{
-"word": "up",
-"start": 15.98,
+"start": 15.58,
 "end": 16.14
 },
 {
-"word": "rubber",
-"start": 16.14,
-"end": 16.42
-},
-{
-"word": "tanks,",
-"start": 16.42,
-"end": 16.7
-},
-{
-"word": "trucks",
-"start": 16.7,
-"end": 16.98
+"word": "designers,",
+"start": 16.4,
+"end": 16.72
 },
 {
 "word": "and",
-"start": 16.98,
-"end": 17.17
-},
-{
-"word": "cannons",
-"start": 17.17,
-"end": 17.48
-},
-{
-"word": "in",
-"start": 17.48,
-"end": 17.64
-},
-{
-"word": "open",
-"start": 17.64,
-"end": 17.86
-},
-{
-"word": "fields.",
-"start": 17.86,
-"end": 18.17
-},
-{
-"word": "At",
-"start": 18.38,
-"end": 18.54
-},
-{
-"word": "night,",
-"start": 18.54,
-"end": 18.82
-},
-{
-"word": "huge",
-"start": 18.82,
-"end": 19.04
-},
-{
-"word": "speakers",
-"start": 19.04,
-"end": 19.38
-},
-{
-"word": "blasted",
-"start": 19.38,
-"end": 19.69
-},
-{
-"word": "the",
-"start": 19.69,
-"end": 19.88
+"start": 17.0,
+"end": 17.1
 },
 {
 "word": "sound",
-"start": 19.88,
-"end": 20.13
+"start": 17.1,
+"end": 17.34
 },
 {
-"word": "of",
-"start": 20.13,
-"end": 20.29
+"word": "men.",
+"start": 17.34,
+"end": 17.56
 },
 {
-"word": "engines,",
-"start": 20.29,
-"end": 20.63
+"word": "Their",
+"start": 17.86,
+"end": 18.0
 },
 {
-"word": "shouting",
-"start": 20.63,
-"end": 20.97
+"word": "job?",
+"start": 18.0,
+"end": 18.28
 },
 {
-"word": "and",
-"start": 20.97,
-"end": 21.16
-},
-{
-"word": "building",
-"start": 21.16,
-"end": 21.5
-},
-{
-"word": "bridges.",
-"start": 21.5,
-"end": 21.84
-},
-{
-"word": "Radio",
-"start": 22.05,
-"end": 22.3
-},
-{
-"word": "men",
-"start": 22.3,
-"end": 22.49
-},
-{
-"word": "sent",
-"start": 22.49,
-"end": 22.71
-},
-{
-"word": "fake",
-"start": 22.71,
-"end": 22.93
-},
-{
-"word": "orders",
-"start": 22.93,
-"end": 23.21
+"word": "Pretend",
+"start": 18.58,
+"end": 18.92
 },
 {
 "word": "to",
-"start": 23.21,
-"end": 23.37
+"start": 18.92,
+"end": 19.06
 },
 {
-"word": "units",
-"start": 23.37,
-"end": 23.62
+"word": "be",
+"start": 19.06,
+"end": 19.18
 },
 {
-"word": "that",
-"start": 23.62,
-"end": 23.84
+"word": "a",
+"start": 19.18,
+"end": 19.28
 },
 {
-"word": "didn't",
-"start": 23.84,
-"end": 24.12
+"word": "much",
+"start": 19.28,
+"end": 19.56
 },
 {
-"word": "exist.",
-"start": 24.12,
-"end": 24.4
+"word": "bigger",
+"start": 19.56,
+"end": 20.16
 },
 {
-"word": "Actors",
-"start": 24.645,
-"end": 24.925
+"word": "army.",
+"start": 20.16,
+"end": 20.54
 },
 {
-"word": "dressed",
-"start": 24.925,
-"end": 25.235
+"word": "They",
+"start": 20.9,
+"end": 21.0
 },
 {
-"word": "as",
-"start": 25.235,
-"end": 25.395
+"word": "blew",
+"start": 21.0,
+"end": 21.18
 },
 {
-"word": "generals",
-"start": 25.395,
-"end": 25.735
+"word": "up",
+"start": 21.18,
+"end": 21.38
 },
 {
-"word": "talked",
-"start": 25.735,
-"end": 26.015
+"word": "rubber",
+"start": 21.38,
+"end": 21.66
 },
 {
-"word": "loudly",
-"start": 26.015,
-"end": 26.295
+"word": "tanks,",
+"start": 21.66,
+"end": 22.06
 },
 {
-"word": "in",
-"start": 26.295,
-"end": 26.455
-},
-{
-"word": "cafes,",
-"start": 26.455,
-"end": 26.735
-},
-{
-"word": "hoping",
-"start": 26.735,
-"end": 27.015
-},
-{
-"word": "spies",
-"start": 27.015,
-"end": 27.265
-},
-{
-"word": "were",
-"start": 27.265,
-"end": 27.485
-},
-{
-"word": "listening.",
-"start": 27.485,
-"end": 27.885
-},
-{
-"word": "Then",
-"start": 28.2,
-"end": 28.42
-},
-{
-"word": "came",
-"start": 28.42,
-"end": 28.64
-},
-{
-"word": "their",
-"start": 28.64,
-"end": 28.89
-},
-{
-"word": "biggest",
-"start": 28.89,
-"end": 29.2
-},
-{
-"word": "show:",
-"start": 29.2,
-"end": 29.45
-},
-{
-"word": "the",
-"start": 29.45,
-"end": 29.64
-},
-{
-"word": "Rhine,",
-"start": 29.64,
-"end": 29.92
-},
-{
-"word": "March",
-"start": 29.92,
-"end": 30.17
-},
-{
-"word": "1945.",
-"start": 30.17,
-"end": 30.42
-},
-{
-"word": "Ten",
-"start": 30.63,
-"end": 30.82
-},
-{
-"word": "miles",
-"start": 30.82,
-"end": 31.07
-},
-{
-"word": "from",
-"start": 31.07,
-"end": 31.29
-},
-{
-"word": "the",
-"start": 31.29,
-"end": 31.48
-},
-{
-"word": "real",
-"start": 31.48,
-"end": 31.7
-},
-{
-"word": "crossing,",
-"start": 31.7,
-"end": 32.07
-},
-{
-"word": "they",
-"start": 32.07,
-"end": 32.29
-},
-{
-"word": "faked",
-"start": 32.29,
-"end": 32.54
-},
-{
-"word": "two",
-"start": 32.54,
-"end": 32.73
-},
-{
-"word": "entire",
-"start": 32.73,
-"end": 33.01
-},
-{
-"word": "divisions.",
-"start": 33.01,
-"end": 33.41
-},
-{
-"word": "Luckily,",
-"start": 33.655,
-"end": 33.995
-},
-{
-"word": "the",
-"start": 33.995,
-"end": 34.185
-},
-{
-"word": "Germans",
-"start": 34.185,
-"end": 34.495
-},
-{
-"word": "believed",
-"start": 34.495,
-"end": 34.835
-},
-{
-"word": "it,",
-"start": 34.835,
-"end": 35.025
+"word": "trucks,",
+"start": 22.3,
+"end": 22.52
 },
 {
 "word": "and",
-"start": 35.025,
-"end": 35.215
+"start": 22.7,
+"end": 22.78
 },
 {
-"word": "aimed",
-"start": 35.215,
-"end": 35.465
+"word": "cannons",
+"start": 22.78,
+"end": 23.12
 },
 {
-"word": "their",
-"start": 35.465,
-"end": 35.715
+"word": "in",
+"start": 23.12,
+"end": 23.62
 },
 {
-"word": "guns",
-"start": 35.715,
-"end": 35.935
+"word": "open",
+"start": 23.62,
+"end": 23.94
 },
 {
-"word": "at",
-"start": 35.935,
-"end": 36.095
+"word": "fields.",
+"start": 23.94,
+"end": 24.38
 },
 {
-"word": "the",
-"start": 36.095,
-"end": 36.285
+"word": "At",
+"start": 24.8,
+"end": 24.92
 },
 {
-"word": "balloons.",
-"start": 36.285,
-"end": 36.655
+"word": "night,",
+"start": 24.92,
+"end": 25.2
 },
 {
-"word": "Unluckily",
-"start": 36.865,
-"end": 37.235
+"word": "huge",
+"start": 25.5,
+"end": 25.68
 },
 {
-"word": "for",
-"start": 37.235,
-"end": 37.425
+"word": "speakers",
+"start": 25.68,
+"end": 26.14
 },
 {
-"word": "them,",
-"start": 37.425,
-"end": 37.675
-},
-{
-"word": "the",
-"start": 37.675,
-"end": 37.865
-},
-{
-"word": "real",
-"start": 37.865,
-"end": 38.085
-},
-{
-"word": "army",
-"start": 38.085,
-"end": 38.305
-},
-{
-"word": "was",
-"start": 38.305,
-"end": 38.495
-},
-{
-"word": "crossing",
-"start": 38.495,
-"end": 38.835
-},
-{
-"word": "somewhere",
-"start": 38.835,
-"end": 39.205
-},
-{
-"word": "else.",
-"start": 39.205,
-"end": 39.455
-},
-{
-"word": "It's",
-"start": 39.77,
-"end": 39.99
-},
-{
-"word": "a",
-"start": 39.99,
-"end": 40.12
-},
-{
-"word": "magic",
-"start": 40.12,
-"end": 40.37
-},
-{
-"word": "trick:",
-"start": 40.37,
-"end": 40.65
-},
-{
-"word": "look",
-"start": 40.65,
-"end": 40.87
-},
-{
-"word": "at",
-"start": 40.87,
-"end": 41.03
-},
-{
-"word": "this",
-"start": 41.03,
-"end": 41.25
-},
-{
-"word": "hand,",
-"start": 41.25,
-"end": 41.5
-},
-{
-"word": "while",
-"start": 41.5,
-"end": 41.75
+"word": "blasted",
+"start": 26.14,
+"end": 26.56
 },
 {
 "word": "the",
-"start": 41.75,
-"end": 41.94
+"start": 26.56,
+"end": 26.82
 },
 {
-"word": "other",
-"start": 41.94,
-"end": 42.19
+"word": "sound",
+"start": 26.82,
+"end": 27.0
 },
 {
-"word": "hand",
-"start": 42.19,
-"end": 42.41
+"word": "of",
+"start": 27.0,
+"end": 27.12
 },
 {
-"word": "does",
-"start": 42.41,
-"end": 42.63
+"word": "engines,",
+"start": 27.12,
+"end": 27.52
 },
 {
-"word": "the",
-"start": 42.63,
-"end": 42.82
+"word": "shouting",
+"start": 27.64,
+"end": 27.94
 },
 {
-"word": "work.",
-"start": 42.82,
-"end": 43.07
+"word": "and",
+"start": 27.94,
+"end": 28.18
 },
 {
-"word": "The",
-"start": 43.35,
-"end": 43.54
+"word": "building",
+"start": 28.18,
+"end": 28.46
 },
 {
-"word": "Ghost",
-"start": 43.54,
-"end": 43.79
+"word": "bridges.",
+"start": 28.46,
+"end": 28.9
 },
 {
-"word": "Army",
-"start": 43.79,
-"end": 44.01
-},
-{
-"word": "was",
-"start": 44.01,
-"end": 44.2
-},
-{
-"word": "so",
-"start": 44.2,
-"end": 44.36
-},
-{
-"word": "secret,",
-"start": 44.36,
-"end": 44.67
-},
-{
-"word": "nobody",
-"start": 44.67,
-"end": 44.95
-},
-{
-"word": "could",
-"start": 44.95,
-"end": 45.2
-},
-{
-"word": "talk",
-"start": 45.2,
-"end": 45.42
-},
-{
-"word": "about",
-"start": 45.42,
-"end": 45.67
-},
-{
-"word": "it",
-"start": 45.67,
-"end": 45.83
-},
-{
-"word": "until",
-"start": 45.83,
-"end": 46.08
-},
-{
-"word": "1996.",
-"start": 46.08,
-"end": 46.33
-},
-{
-"word": "In",
-"start": 46.575,
-"end": 46.735
-},
-{
-"word": "2024,",
-"start": 46.735,
-"end": 46.985
-},
-{
-"word": "they",
-"start": 46.985,
-"end": 47.205
-},
-{
-"word": "finally",
-"start": 47.205,
-"end": 47.515
-},
-{
-"word": "got",
-"start": 47.515,
-"end": 47.705
-},
-{
-"word": "the",
-"start": 47.705,
-"end": 47.895
-},
-{
-"word": "Congressional",
-"start": 47.895,
-"end": 48.385
-},
-{
-"word": "Gold",
-"start": 48.385,
-"end": 48.605
-},
-{
-"word": "Medal.",
-"start": 48.605,
-"end": 48.885
-},
-{
-"word": "So",
-"start": 49.2,
-"end": 49.36
-},
-{
-"word": "if",
-"start": 49.36,
-"end": 49.52
-},
-{
-"word": "you",
-"start": 49.52,
-"end": 49.71
-},
-{
-"word": "ever",
-"start": 49.71,
-"end": 49.93
-},
-{
-"word": "see",
-"start": 49.93,
-"end": 50.12
-},
-{
-"word": "four",
-"start": 50.12,
-"end": 50.34
+"word": "Radio",
+"start": 28.9,
+"end": 29.5
 },
 {
 "word": "men",
-"start": 50.34,
-"end": 50.53
+"start": 29.5,
+"end": 29.84
 },
 {
-"word": "lifting",
-"start": 50.53,
-"end": 50.84
+"word": "sent",
+"start": 29.84,
+"end": 30.1
 },
 {
-"word": "a",
-"start": 50.84,
-"end": 50.97
+"word": "fake",
+"start": 30.1,
+"end": 30.36
 },
 {
-"word": "tank,",
-"start": 50.97,
-"end": 51.22
+"word": "orders",
+"start": 30.36,
+"end": 30.7
 },
 {
-"word": "check",
-"start": 51.22,
-"end": 51.47
+"word": "to",
+"start": 30.7,
+"end": 31.1
+},
+{
+"word": "units",
+"start": 31.1,
+"end": 31.36
+},
+{
+"word": "that",
+"start": 31.36,
+"end": 31.6
+},
+{
+"word": "didn't",
+"start": 31.6,
+"end": 31.82
+},
+{
+"word": "exist.",
+"start": 31.82,
+"end": 32.28
+},
+{
+"word": "Actors",
+"start": 32.76,
+"end": 33.0
+},
+{
+"word": "dressed",
+"start": 33.0,
+"end": 33.24
+},
+{
+"word": "as",
+"start": 33.24,
+"end": 33.44
+},
+{
+"word": "generals",
+"start": 33.44,
+"end": 33.74
+},
+{
+"word": "talked",
+"start": 33.74,
+"end": 34.06
+},
+{
+"word": "loudly",
+"start": 34.06,
+"end": 34.36
+},
+{
+"word": "in",
+"start": 34.36,
+"end": 35.12
+},
+{
+"word": "cafes,",
+"start": 35.12,
+"end": 35.12
+},
+{
+"word": "hoping",
+"start": 35.32,
+"end": 35.54
+},
+{
+"word": "spies",
+"start": 35.54,
+"end": 35.84
+},
+{
+"word": "were",
+"start": 35.84,
+"end": 36.06
+},
+{
+"word": "listening.",
+"start": 36.06,
+"end": 36.36
+},
+{
+"word": "Then",
+"start": 36.74,
+"end": 36.9
+},
+{
+"word": "came",
+"start": 36.9,
+"end": 37.1
+},
+{
+"word": "their",
+"start": 37.1,
+"end": 37.32
+},
+{
+"word": "biggest",
+"start": 37.32,
+"end": 37.6
+},
+{
+"word": "show,",
+"start": 37.6,
+"end": 38.02
+},
+{
+"word": "The",
+"start": 38.2,
+"end": 38.26
+},
+{
+"word": "Rhine.",
+"start": 38.26,
+"end": 38.56
+},
+{
+"word": "March",
+"start": 38.94,
+"end": 39.1
+},
+{
+"word": "1945,",
+"start": 39.1,
+"end": 40.06
+},
+{
+"word": "10",
+"start": 40.74,
+"end": 40.94
+},
+{
+"word": "miles",
+"start": 40.94,
+"end": 41.3
+},
+{
+"word": "from",
+"start": 41.3,
+"end": 41.6
+},
+{
+"word": "the",
+"start": 41.6,
+"end": 41.78
+},
+{
+"word": "real",
+"start": 41.78,
+"end": 42.04
+},
+{
+"word": "crossing,",
+"start": 42.04,
+"end": 42.56
+},
+{
+"word": "they",
+"start": 42.8,
+"end": 42.9
+},
+{
+"word": "faked",
+"start": 42.9,
+"end": 43.24
+},
+{
+"word": "two",
+"start": 43.24,
+"end": 43.68
+},
+{
+"word": "entire",
+"start": 43.68,
+"end": 44.34
+},
+{
+"word": "divisions.",
+"start": 44.34,
+"end": 44.82
+},
+{
+"word": "Luckily,",
+"start": 45.3,
+"end": 45.56
+},
+{
+"word": "the",
+"start": 45.84,
+"end": 45.92
+},
+{
+"word": "Germans",
+"start": 45.92,
+"end": 46.12
+},
+{
+"word": "believed",
+"start": 46.12,
+"end": 46.54
+},
+{
+"word": "it",
+"start": 46.54,
+"end": 46.82
+},
+{
+"word": "and",
+"start": 46.82,
+"end": 47.08
+},
+{
+"word": "aimed",
+"start": 47.08,
+"end": 47.36
+},
+{
+"word": "their",
+"start": 47.36,
+"end": 47.56
+},
+{
+"word": "guns",
+"start": 47.56,
+"end": 47.8
+},
+{
+"word": "at",
+"start": 47.8,
+"end": 48.02
+},
+{
+"word": "the",
+"start": 48.02,
+"end": 48.14
+},
+{
+"word": "balloons.",
+"start": 48.14,
+"end": 48.44
+},
+{
+"word": "Unluckily",
+"start": 49.3,
+"end": 49.82
 },
 {
 "word": "for",
-"start": 51.47,
-"end": 51.66
+"start": 49.82,
+"end": 50.08
+},
+{
+"word": "them,",
+"start": 50.08,
+"end": 50.24
+},
+{
+"word": "the",
+"start": 50.44,
+"end": 50.52
+},
+{
+"word": "real",
+"start": 50.52,
+"end": 50.72
+},
+{
+"word": "army",
+"start": 50.72,
+"end": 50.92
+},
+{
+"word": "was",
+"start": 50.92,
+"end": 51.1
+},
+{
+"word": "crossing",
+"start": 51.1,
+"end": 51.38
+},
+{
+"word": "somewhere",
+"start": 51.38,
+"end": 51.76
+},
+{
+"word": "else.",
+"start": 51.76,
+"end": 52.04
+},
+{
+"word": "It's",
+"start": 52.42,
+"end": 52.6
 },
 {
 "word": "a",
-"start": 51.66,
-"end": 51.79
+"start": 52.6,
+"end": 52.68
+},
+{
+"word": "magic",
+"start": 52.68,
+"end": 52.94
+},
+{
+"word": "trick.",
+"start": 52.94,
+"end": 53.18
+},
+{
+"word": "Look",
+"start": 53.48,
+"end": 53.58
+},
+{
+"word": "at",
+"start": 53.58,
+"end": 53.68
+},
+{
+"word": "his",
+"start": 53.68,
+"end": 53.84
+},
+{
+"word": "hand.",
+"start": 53.84,
+"end": 54.12
+},
+{
+"word": "While",
+"start": 54.36,
+"end": 54.5
+},
+{
+"word": "the",
+"start": 54.5,
+"end": 54.62
+},
+{
+"word": "other",
+"start": 54.62,
+"end": 54.86
+},
+{
+"word": "hand",
+"start": 54.86,
+"end": 55.08
+},
+{
+"word": "does",
+"start": 55.08,
+"end": 55.26
+},
+{
+"word": "the",
+"start": 55.26,
+"end": 55.4
+},
+{
+"word": "work,",
+"start": 55.4,
+"end": 55.66
+},
+{
+"word": "the",
+"start": 55.98,
+"end": 56.16
+},
+{
+"word": "Ghost",
+"start": 56.16,
+"end": 56.36
+},
+{
+"word": "Army",
+"start": 56.36,
+"end": 56.62
+},
+{
+"word": "was",
+"start": 56.62,
+"end": 56.84
+},
+{
+"word": "so",
+"start": 56.84,
+"end": 57.1
+},
+{
+"word": "secret",
+"start": 57.1,
+"end": 57.48
+},
+{
+"word": "nobody",
+"start": 57.48,
+"end": 57.76
+},
+{
+"word": "could",
+"start": 57.76,
+"end": 58.04
+},
+{
+"word": "talk",
+"start": 58.04,
+"end": 58.26
+},
+{
+"word": "about",
+"start": 58.26,
+"end": 58.5
+},
+{
+"word": "it",
+"start": 58.5,
+"end": 58.72
+},
+{
+"word": "until",
+"start": 58.72,
+"end": 59.14
+},
+{
+"word": "1996.",
+"start": 59.14,
+"end": 59.9
+},
+{
+"word": "In",
+"start": 60.6,
+"end": 60.68
+},
+{
+"word": "2024,",
+"start": 60.68,
+"end": 61.32
+},
+{
+"word": "they",
+"start": 61.78,
+"end": 61.82
+},
+{
+"word": "finally",
+"start": 61.82,
+"end": 62.16
+},
+{
+"word": "got",
+"start": 62.16,
+"end": 62.46
+},
+{
+"word": "the",
+"start": 62.46,
+"end": 62.62
+},
+{
+"word": "Congressional",
+"start": 62.62,
+"end": 62.94
+},
+{
+"word": "Gold",
+"start": 62.94,
+"end": 63.34
+},
+{
+"word": "Medal.",
+"start": 63.34,
+"end": 63.66
+},
+{
+"word": "So",
+"start": 64.14,
+"end": 64.16
+},
+{
+"word": "if",
+"start": 64.16,
+"end": 64.34
+},
+{
+"word": "you",
+"start": 64.34,
+"end": 64.48
+},
+{
+"word": "ever",
+"start": 64.48,
+"end": 64.64
+},
+{
+"word": "see",
+"start": 64.64,
+"end": 64.82
+},
+{
+"word": "four",
+"start": 64.82,
+"end": 65.08
+},
+{
+"word": "men",
+"start": 65.08,
+"end": 65.26
+},
+{
+"word": "lifting",
+"start": 65.26,
+"end": 65.5
+},
+{
+"word": "a",
+"start": 65.5,
+"end": 65.68
+},
+{
+"word": "tank,",
+"start": 65.68,
+"end": 65.92
+},
+{
+"word": "check",
+"start": 66.6,
+"end": 66.72
+},
+{
+"word": "for",
+"start": 66.72,
+"end": 66.96
+},
+{
+"word": "a",
+"start": 66.96,
+"end": 67.04
 },
 {
 "word": "leak.",
-"start": 51.79,
-"end": 52.04
+"start": 67.04,
+"end": 67.18
 }
 ]

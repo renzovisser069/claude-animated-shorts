@@ -53,7 +53,7 @@ const awningTex = () => ctex("ghostAwning", 512, 256, (g) => {
 });
 const signTex = () => ctex("ghostCafe", 512, 128, (g) => {
   g.fillStyle = "#23302a"; g.fillRect(0, 0, 512, 128); g.strokeStyle = "#d9b45a"; g.lineWidth = 8; g.strokeRect(8, 8, 496, 112);
-  g.fillStyle = "#f1e3b8"; g.font = "bold 78px Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("CAFÉ DE LA GARE", 256, 68);
+  g.fillStyle = "#f1e3b8"; g.font = "bold 54px Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("CAFÉ DE LA GARE", 256, 68);
 });
 const radioTex = () => ctex("ghostRadio", 256, 160, (g) => {
   g.fillStyle = "#4b5038"; g.fillRect(0, 0, 256, 160); g.fillStyle = "#23251d"; g.fillRect(14, 14, 120, 70);
@@ -180,11 +180,11 @@ export const build = (R: THREE.Group) => {
   // zone C: speaker truck + radio table (horns face +z)
   place(R, makeTruck(olive, true), SPK[0], SPK[2]);
   const crate = M("crate", "#8a6a45");
-  box(R, RADIO[0] - 0.6, RADIO[0] + 0.6, 0, 0.75, RADIO[2] - 1.0, RADIO[2] - 0.4, crate);
+  box(R, RADIO[0] + 0.55, RADIO[0] + 1.55, 0, 0.75, RADIO[2] - 0.3, RADIO[2] + 0.3, crate);
   const radio = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.38, 0.32), [M("radioS", "#4b5038"), M("radioS", "#4b5038"), M("radioS", "#4b5038"), M("radioS", "#4b5038"), M("radioS", "#4b5038"),
     twoTone(new THREE.MeshLambertMaterial({ map: radioTex() }))]);
-  radio.rotation.y = Math.PI; radio.position.set(RADIO[0] - 0.1, 0.94, RADIO[2] - 0.72); radio.castShadow = true; R.add(radio);
-  cyl(R, 0.012, 0.012, 1.6, DARK(), RADIO[0] + 0.15, 1.6, RADIO[2] - 0.75, 0, 0, 0.08, 5);
+  radio.position.set(RADIO[0] + 1.0, 0.94, RADIO[2]); radio.castShadow = true; R.add(radio);
+  cyl(R, 0.012, 0.012, 1.6, DARK(), RADIO[0] + 1.25, 1.6, RADIO[2] + 0.05, 0, 0, 0.08, 5);
   place(R, makeTruck(olive), SPK[0] + 12, SPK[2] - 2, 0.2);
   // zone D: the café
   const W = CAFE.x1 - CAFE.x0, fac = twoTone(new THREE.MeshLambertMaterial({ map: facadeHD("ghostCafe", W, CAFE.h, { wall: "#e6d6b8", shutter: "#3f6a5a", door: true }) }));
@@ -211,7 +211,7 @@ export const build = (R: THREE.Group) => {
   // zone F: the real crossing, assault boats
   for (const p of BOATS) { const b = makeBoat(); b.position.set(p[0], 0, 106); b.rotation.y = -Math.PI / 2 + 0.12; R.add(b); S.boats.push(b); }
   // trees + tree lines
-  const trees: [number, number, number][] = [[-14, 16, 12], [10, 22, 14], [-28, 8, 11], [24, 6, 12], [36, -18, 11], [96, 20, 13], [90, -2, 10], [40, 44, 12],
+  const trees: [number, number, number][] = [[-14, 16, 12], [10, 22, 14], [-28, 8, 11], [24, 32, 12], [36, -42, 11], [96, 20, 13], [90, -2, 10], [40, 44, 12],
     [-58, -22, 12], [-84, 4, 11], [-50, 24, 10], [-82, 30, 12], [-56, 48, 11], [-46, 78, 12], [46, 76, 13], [60, 92, 11], [-60, 96, 12], [150, 96, 12], [230, 98, 11], [175, 88, 12]];
   trees.forEach(([x, z, h], i) => R.add(tree({ x, z, h, seed: 3 + i, spread: 1 + 0.2 * rnd(i, 2) })));
   for (let i = 0; i < 14; i++) R.add(tree({ x: -60 + i * 10 + rnd(i, 7) * 4, z: 200 + rnd(i, 8) * 10, h: 11 + rnd(i, 9) * 4, seed: 40 + i }));

@@ -1,110 +1,110 @@
 [
  {
   "line": 0,
-  "start": 0.15,
-  "end": 3.71,
+  "start": 0.143,
+  "end": 5.612,
   "emotion": "surprise"
  },
  {
   "line": 1,
-  "start": 3.92,
-  "end": 4.89,
+  "start": 5.812,
+  "end": 7.438,
   "emotion": "surprise"
  },
  {
   "line": 2,
-  "start": 5.17,
-  "end": 7.35,
+  "start": 7.705,
+  "end": 10.908,
   "emotion": "hap"
  },
  {
   "line": 3,
-  "start": 7.665,
-  "end": 9.515,
+  "start": 11.208,
+  "end": 13.585,
   "emotion": "hap"
  },
  {
   "line": 4,
-  "start": 9.795,
-  "end": 13.105,
+  "start": 13.851,
+  "end": 17.657,
   "emotion": "calm"
  },
  {
   "line": 5,
-  "start": 13.315,
-  "end": 15.295,
+  "start": 17.857,
+  "end": 20.666,
   "emotion": "calm"
  },
  {
   "line": 6,
-  "start": 15.54,
-  "end": 18.17,
+  "start": 20.899,
+  "end": 24.622,
   "emotion": "surprise"
  },
  {
   "line": 7,
-  "start": 18.38,
-  "end": 21.84,
+  "start": 24.822,
+  "end": 29.086,
   "emotion": "fear"
  },
  {
   "line": 8,
-  "start": 22.05,
-  "end": 24.4,
+  "start": 29.286,
+  "end": 32.377,
   "emotion": "fear"
  },
  {
   "line": 9,
-  "start": 24.645,
-  "end": 27.885,
+  "start": 32.61,
+  "end": 36.413,
   "emotion": "hap"
  },
  {
   "line": 10,
-  "start": 28.2,
-  "end": 30.42,
+  "start": 36.713,
+  "end": 40.513,
   "emotion": "surprise"
  },
  {
   "line": 11,
-  "start": 30.63,
-  "end": 33.41,
+  "start": 40.713,
+  "end": 45.056,
   "emotion": "surprise"
  },
  {
   "line": 12,
-  "start": 33.655,
-  "end": 36.655,
+  "start": 45.29,
+  "end": 48.69,
   "emotion": "hap"
  },
  {
   "line": 13,
-  "start": 36.865,
-  "end": 39.455,
+  "start": 48.89,
+  "end": 52.175,
   "emotion": "sad"
  },
  {
   "line": 14,
-  "start": 39.77,
-  "end": 43.07,
+  "start": 52.475,
+  "end": 55.781,
   "emotion": "calm"
  },
  {
   "line": 15,
-  "start": 43.35,
-  "end": 46.33,
+  "start": 56.048,
+  "end": 60.321,
   "emotion": "calm"
  },
  {
   "line": 16,
-  "start": 46.575,
-  "end": 48.885,
+  "start": 60.554,
+  "end": 63.73,
   "emotion": "hap"
  },
  {
   "line": 17,
-  "start": 49.2,
-  "end": 52.04,
+  "start": 64.03,
+  "end": 67.312,
   "emotion": "hap"
  }
 ]

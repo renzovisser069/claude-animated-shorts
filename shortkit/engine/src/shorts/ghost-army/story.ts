@@ -13,7 +13,7 @@ export const TANK_A: V3 = [0, 0, 0];
 export const ROAD_Z = -9;
 export const SOLD: V3[] = [[-1.9, 0, -1.5], [1.9, 0, -1.5], [-1.9, 0, 1.5], [1.9, 0, 1.5]];
 export const FR1: V3 = [-4.2, 0, -9.3], FR2: V3 = [-2.5, 0, -8.7];
-export const LIFT = 2.05;
+export const LIFT = 1.05;
 export const INF_T: V3 = [48, 0, 10], INF_TR: V3 = [60, 0, 11], INF_C: V3 = [68, 0, 9];
 export const LEAD_B: V3 = [52, 0, 4];
 export const DEPOT_ROWS = { x0: 44, dx: 10, nx: 5, z0: 22, dz: 9, nz: 3 };
@@ -68,7 +68,7 @@ const PRE: Omit<Shot, "id" | "b">[] = [
   { a: C("lift"), light: day, scene: "A", punch: 1, rig: move([0.4, 0.55, -10.5], [0, 2.1, 0], [0.2, 0.75, -9.2], [0, 2.4, 0], 56, 52), dof: { cInf: 0 },
     subjects: () => [[-1.9, 1.6, -1.5], [1.9, 1.6, -1.5]] },
   // "bare": close, one GI's fists under the steel belly
-  { a: C("bare"), light: day, scene: "A", whipIn: 1, rig: move([-2.8, 1.15, -4.2], [-1.9, 1.9, -1.5], [-2.6, 1.2, -3.7], [-1.9, 1.95, -1.5], 42, 40), dof: { cInf: 10, focus: () => [-1.9, 1.6, -1.5] },
+  { a: C("bare"), light: day, scene: "A", whipIn: 1, rig: move([-3.7, 1.0, -5.6], [-1.9, 1.55, -1.5], [-3.4, 1.05, -5.0], [-1.9, 1.6, -1.5], 46, 44), dof: { cInf: 10, focus: () => [-1.9, 1.6, -1.5] },
     subjects: () => [[-1.9, 1.5, -1.5]] },
   // L2 "One soldier just shrugged": GI grins toward the road
   { a: L(2), light: day, scene: "A", rig: move([-3.4, 1.5, -5.4], [-1.9, 1.55, -1.5], [-3.0, 1.5, -4.7], [-1.9, 1.58, -1.5], 40, 38), dof: { cInf: 10, focus: () => [-1.9, 1.5, -1.5] },
@@ -80,7 +80,7 @@ const PRE: Omit<Shot, "id" | "b">[] = [
   { a: C("rubber"), light: day, scene: "A", punch: 1, rig: move([2.6, 1.35, -5.8], [1.5, 1.25, -1.3], [2.35, 1.3, -5.0], [1.5, 1.25, -1.3], 44, 42), dof: { cInf: 8, focus: () => [1.2, 1.2, -1.3] },
     subjects: () => [[1.9, 1.5, -1.5]] },
   // L4 drone: lift off, fly to the depot of the Ghost Army
-  { a: L(4), light: day, scene: "B-drone", rig: drone([1.5, 2.6, -7], [14, 12, -18], [38, 15, -22], [53, 5.5, -9], [0, 1, 0], [60, 0.5, 14], 46, 44, -0.08), dof: { cInf: 0 } },
+  { a: L(4), light: day, scene: "B-drone", rig: drone([1.5, 2.6, -7], [14, 17, -18], [38, 18, -22], [53, 5.5, -9], [8, 3, 4], [60, 1.5, 14], 46, 44, -0.08), dof: { cInf: 0 } },
   // L5 the lead artist: "Pretend to be a much bigger army"
   { a: L(5), light: day, scene: "B", rig: move([52.6, 1.5, 0.9], [52, 1.5, 4], [52.4, 1.5, 1.6], [52, 1.52, 4], 42, 38), dof: { cInf: 10, focus: () => [52, 1.5, 4] },
     subjects: () => [[52, 1.5, 4]] },
@@ -90,10 +90,10 @@ const PRE: Omit<Shot, "id" | "b">[] = [
   { a: C("cannons"), light: day, scene: "B", punch: 1, rig: move([64.6, 1.3, 3.8], [67.4, 1.0, 8.4], [65.2, 1.35, 4.6], [67.4, 1.0, 8.4], 46, 44), dof: { cInf: 0 }, subjects: () => [[67, 1.4, 7.2]] },
   { a: C("fields"), light: day, scene: "B-drone", rig: drone([60, 2.5, 2], [62, 7, -4], [66, 12, -10], [70, 15, -14], [64, 1, 12], [66, 0, 26], 46, 48), dof: { cInf: 0 } },
   // L7 dusk: the speaker truck, sound rings pouring out
-  { a: L(7), light: gold, scene: "C", rig: move([-75, 1.1, -1.5], [-70, 2.4, -10], [-73.6, 1.5, -2.6], [-70, 2.6, -10], 48, 44), dof: { cInf: 0 } },
-  { a: C("engines"), light: gold, scene: "C", rig: orbit(SPK, 10, 2.4, 205, 160, 2.2, 46), dof: { cInf: 0 } },
+  { a: L(7), light: day, scene: "C", sunAz: 155, sunEl: 13, rig: move([-75, 1.1, -1.5], [-70, 2.4, -10], [-73.6, 1.5, -2.6], [-70, 2.6, -10], 48, 44), dof: { cInf: 0 } },
+  { a: C("engines"), light: day, scene: "C", sunAz: 155, sunEl: 13, rig: orbit(SPK, 10, 2.4, 205, 160, 2.2, 46), dof: { cInf: 0 } },
   // L8 the radio man
-  { a: L(8), light: gold, scene: "C", whipIn: 1, rig: move([-62.5, 1.25, -7.4], [-62, 1.05, -4], [-62.3, 1.2, -6.6], [-62, 1.05, -4], 40, 38), dof: { cInf: 10, focus: () => [-62, 1.1, -4] },
+  { a: L(8), light: day, scene: "C", sunAz: 155, sunEl: 13, whipIn: 1, rig: move([-62.5, 1.25, -7.4], [-62, 1.05, -4], [-62.3, 1.2, -6.6], [-62, 1.05, -4], 40, 38), dof: { cInf: 10, focus: () => [-62, 1.1, -4] },
     subjects: () => [[-62, 1.1, -4]] },
   // L9 the café: wide, the general, the spy
   { a: L(9), light: day, scene: "D", rig: move([-69.4, 1.8, 22.5], [-69.4, 1.8, 38], [-69.4, 1.7, 24], [-69.4, 1.7, 38], 58, 56), dof: { cInf: 0 },
@@ -105,11 +105,12 @@ const PRE: Omit<Shot, "id" | "b">[] = [
   // L10 the Rhine: big drone reveal
   { a: L(10), light: day, scene: "E-drone", rig: drone([-30, 22, 40], [-20, 20, 62], [-8, 16, 74], [0, 12, 78], [0, 0, 120], [0, 0, 150], 50, 48), dof: { cInf: 0 } },
   // L11 low pass over the rubber divisions, then up on "divisions"
-  { a: L(11), light: day, scene: "E", rig: move([-30, 2.4, 80], [-10, 1.2, 96], [-14, 2.6, 81], [6, 1.2, 96], 46, 44), dof: { cInf: 0 } },
+  { a: L(11), light: day, scene: "E", rig: move([-34, 3.4, 74], [-12, 1.0, 98], [-18, 3.6, 75], [4, 1.0, 98], 46, 44), dof: { cInf: 0 } },
+  { a: C("faked"), light: day, scene: "E", rig: move([-6, 3.0, 78], [10, 1.0, 98], [2, 3.4, 77], [16, 1.0, 98], 46, 44), dof: { cInf: 0 } },
   { a: C("divisions"), light: day, scene: "E", punch: 1, rig: move([0, 9, 68], [0, 0, 100], [0, 20, 60], [0, 0, 104], 50, 50), dof: { cInf: 0 } },
   // L12 the German bank: guns swing toward the balloons
-  { a: L(12), light: day, scene: "E", rig: move([-26, 2.0, 172], [-7, 1.4, 182], [-24, 2.0, 173.5], [-5.5, 1.4, 182], 46, 46), dof: { cInf: 0 },
-    subjects: () => [[GERS[0][0], 1.5, GERS[0][2]], [GERS[1][0], 1.5, GERS[1][2]]] },
+  { a: L(12), light: day, scene: "E", rig: move([-19, 1.8, 175.6], [-10, 1.3, 182], [-18, 1.8, 176.6], [-10.5, 1.3, 182], 48, 46), dof: { cInf: 0 },
+    subjects: () => [[GERS[0][0], 1.5, GERS[0][2]]] },
   { a: C("aimed"), light: day, scene: "E", punch: 1, rig: move([5.8, 1.4, 184.6], [1.4, 1.1, 180.4], [5.2, 1.35, 184.0], [1.4, 1.1, 180.4], 46, 44), dof: { cInf: 8, focus: () => [0, 1.0, 179.6] },
     subjects: () => [[GERS[1][0], 1.5, GERS[1][2]]] },
   { a: C("balloons"), light: day, scene: "E", whipIn: 1, rig: move([8.5, 1.6, 95.5], [4, 1.2, DUD[2]], [7.6, 1.5, 96.6], [4, 1.1, DUD[2]], 44, 42), dof: { cInf: 0 } },
@@ -121,6 +122,7 @@ const PRE: Omit<Shot, "id" | "b">[] = [
   { a: C("while"), light: day, scene: "F", whipIn: 1, rig: move([189, 1.4, 122], [201, 0.8, 140], [191, 1.4, 125], [202, 0.8, 145], 44, 42), dof: { cInf: 0 } },
   // L15 top secret: the depot deflates, the stamp slams down
   { a: L(15), light: day, scene: "B", rig: move([55, 3.2, -6], [62, 0.8, 22], [56, 2.7, -2.5], [62, 0.8, 22], 48, 46), dof: { cInf: 0 } },
+  { a: C("secret"), light: day, scene: "B", punch: 1, rig: move([58, 2.2, 4], [62, 0.8, 22], [58.6, 2.0, 6.5], [62, 0.8, 22], 46, 44), dof: { cInf: 0 } },
   // L16 the medal
   { a: L(16), light: day, scene: "B", rig: move([52.8, 1.6, -6.5], [52.8, 1.4, 3], [52.8, 1.55, -5.2], [52.8, 1.42, 3], 58, 56), dof: { cInf: 8, focus: () => [52, 1.4, 3.2] },
     subjects: () => [[MEDAL[0][0], 1.5, 3], [MEDAL[3][0], 1.5, 2.7]] },

@@ -1,12 +1,38 @@
 {
-  "palette": "pastoral",
-  "music": [{ "from": "t:0", "to": "lineend:0", "style": "light" }, { "from": "line:1", "to": "end", "style": "tense" }],
-  "stings": [{ "at": "word:hat", "kind": "ding" }],
+  "palette": "march",
+  "music": [
+    { "from": "t:0", "to": "lineend:1", "style": "tense" },
+    { "from": "line:2", "to": "lineend:6", "style": "light" },
+    { "from": "line:7", "to": "lineend:9", "style": "tense" },
+    { "from": "line:10", "to": "lineend:12", "style": "full" },
+    { "from": "line:13", "to": "lineend:15", "style": "light" },
+    { "from": "line:16", "to": "end", "style": "full" }
+  ],
+  "stings": [
+    { "at": "word:lift", "kind": "timpani" },
+    { "at": "word:divisions", "kind": "cymbal" },
+    { "at": "word:balloons", "kind": "sad_trombone" },
+    { "at": "word:secret", "kind": "stab" },
+    { "at": "word:medal", "kind": "ding" }
+  ],
   "sfx": [
     { "at": "shots:whip", "kind": "whoosh" },
     { "at": "shots:punch", "kind": "thump", "gain": 0.6 },
-    { "at": "word:farmer", "kind": "pop" },
-    { "from": "line:1", "to": "end", "kind": "stampede", "gain": 0.0 }
+    { "at": "word:rubber", "kind": "boing" },
+    { "at": "word:blew", "kind": "scratch", "gain": 0.6 },
+    { "at": "word:trucks", "kind": "pop" },
+    { "at": "word:cannons", "kind": "pop" },
+    { "from": "word:speakers", "to": "lineend:7", "kind": "engine", "gain": 0.7 },
+    { "at": "word:orders", "kind": "clink", "gain": 0.6 },
+    { "from": "word:loudly", "to": "lineend:9", "kind": "laughs", "gain": 0.6 },
+    { "at": "word:aimed", "kind": "gunshot", "gain": 0.7 },
+    { "at": "word:balloons", "kind": "gunshot" },
+    { "at": "word:somewhere", "kind": "splash", "gain": 0.6 },
+    { "at": "word:magic", "kind": "chime" },
+    { "at": "word:medal", "kind": "chime" },
+    { "from": "word:medal", "to": "lineend:16", "kind": "applause", "gain": 0.7 },
+    { "at": "word:leak", "kind": "scratch" },
+    { "at": "word:leak", "kind": "boing", "gain": 0.8 }
   ],
   "ambience": "countryside",
   "levels": { "music_lu": -10, "sfx_lu": -13 }
