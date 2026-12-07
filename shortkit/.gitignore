@@ -1,0 +1,5 @@
+node_modules
+**/build/
+engine/out/
+*.mp4
+*.tmp.*

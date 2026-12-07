@@ -1,0 +1,122 @@
+[
+ {
+  "line": 0,
+  "start": 0.14,
+  "end": 4.128,
+  "emotion": "surprise"
+ },
+ {
+  "line": 1,
+  "start": 4.357,
+  "end": 6.858,
+  "emotion": "hap"
+ },
+ {
+  "line": 2,
+  "start": 7.219,
+  "end": 12.218,
+  "emotion": "calm"
+ },
+ {
+  "line": 3,
+  "start": 12.446,
+  "end": 15.555,
+  "emotion": "fear"
+ },
+ {
+  "line": 4,
+  "start": 15.784,
+  "end": 17.907,
+  "emotion": "hap"
+ },
+ {
+  "line": 5,
+  "start": 18.038,
+  "end": 19.643,
+  "emotion": "surprise"
+ },
+ {
+  "line": 6,
+  "start": 19.905,
+  "end": 22.846,
+  "emotion": "surprise"
+ },
+ {
+  "line": 7,
+  "start": 23.009,
+  "end": 24.957,
+  "emotion": "fear"
+ },
+ {
+  "line": 8,
+  "start": 25.284,
+  "end": 28.228,
+  "emotion": "ang"
+ },
+ {
+  "line": 9,
+  "start": 28.424,
+  "end": 30.656,
+  "emotion": "hap"
+ },
+ {
+  "line": 10,
+  "start": 30.918,
+  "end": 35.162,
+  "emotion": "hap"
+ },
+ {
+  "line": 11,
+  "start": 35.293,
+  "end": 38.809,
+  "emotion": "hap"
+ },
+ {
+  "line": 12,
+  "start": 39.104,
+  "end": 41.872,
+  "emotion": "hap"
+ },
+ {
+  "line": 13,
+  "start": 42.101,
+  "end": 44.404,
+  "emotion": "sad"
+ },
+ {
+  "line": 14,
+  "start": 44.698,
+  "end": 49.838,
+  "emotion": "ang"
+ },
+ {
+  "line": 15,
+  "start": 50.165,
+  "end": 54.064,
+  "emotion": "sad"
+ },
+ {
+  "line": 16,
+  "start": 54.13,
+  "end": 56.824,
+  "emotion": "calm"
+ },
+ {
+  "line": 17,
+  "start": 57.119,
+  "end": 61.642,
+  "emotion": "sad"
+ },
+ {
+  "line": 18,
+  "start": 61.707,
+  "end": 63.584,
+  "emotion": "sad"
+ },
+ {
+  "line": 19,
+  "start": 63.944,
+  "end": 67.47,
+  "emotion": "hap"
+ }
+]

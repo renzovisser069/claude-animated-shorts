@@ -1,0 +1,53 @@
+# LESSONS — every trap we already fell into (read before the first render)
+
+## Rendering
+- **Tiled-canvas glitch**: several tabs in ONE browser share a single-threaded GPU process (SwiftShader) -> no
+  speed-up and ~20 % of frames come out as a small corner of the frame repeated as a grid (blue "flashes").
+  Fix: one browser per worker, concurrency 1 (`render_chunks.mjs`). `detect_bad.py` finds them (tile periods vary:
+  search dy 12-70 / dx 30-95 at 135x240), `spikes.py` finds 1-frame colour flashes. Planned white flashes are flat
+  (std < 1) and skipped.
+- A `delayRender` + requestAnimationFrame "settle" per frame made rendering 10x slower in headless: don't.
+- **Session restarts kill every process** and an unfinished `renderMedia` mp4 has no moov atom (unrecoverable).
+  Always render in 32-frame chunks (`render_chunks.mjs`) — a restart loses at most one chunk. After a restart:
+  `run.sh` + `finish.sh` again.
+- Speed (2K, SwiftShader): toon town ~7 s/frame overall with 4 workers on a busy box, ~2-4 min per 32-frame chunk
+  per worker when the machine is free. 400 dancer cards cost more than scenery.
+- Scale 4/3 must be passed as `4 / 3` (1.3333 gives a 2559.93 px height and ffmpeg refuses).
+- Node resolves `import "@remotion/..."` from the SCRIPT's folder: render scripts live in `engine/scripts/`.
+- Webpack "Caching failed for pack" warnings with parallel bundles are harmless (each worker bundles into its own
+  `out/bundle_<comp>_<k>`). Don't grep "rror:" as a failure signal; grep `^Error|TypeError|Timeout`.
+- `stills.mjs` (renderStill, fresh tab per frame) never glitches: use it for checks and for repairing frames.
+
+## Framing + world
+- Vertical frame: horizontal half-angle ~12 deg at fov 40. Compute it for every character you need in shot.
+- Camera looking +z: screen right is world -x (mirrored). Side-view cards: `mirror` follows the facing vector.
+- Sight-line culling removes houses in front of the lens. Cap rays at min(14 m, 0.7 x look distance) or it removes
+  the subject itself (a lone green door) or whole streets.
+- Never put the camera inside a house's footprint (+0.6 m margin): it culls that house.
+- Whip transitions must only rotate inside their own shot (`f >= a && f < a + 5`); otherwise frames before `a`
+  (used by crossfades and sight lines) swing 6 rad.
+- Golden light inside a town: low sun puts the whole square in house shadow -> lavender mush. Use day light in
+  streets, golden only in the open (hills, fields); set `sunAz` 140-150 so faces get light.
+- Toon look day sun at az 118 front-lights facades (az 75 back-lit them into purple).
+- Crowds orbiting the camera: skip dancers within 3 m of the lens (a hat filling the frame).
+- Real look: grass clumps near a low lens are skipped (0.45 m) — a larger radius leaves a visible bare trail.
+
+## Voice
+- vidIQ voiceover needs ~28 credits / 1000 chars; the user's balance is usually ~1 -> local Chatterbox.
+- Kokoro (local, GitHub-hosted) cannot act emotions; Chatterbox Turbo can (tags), the original model has the
+  exaggeration knob. Hugging Face needs `us.aws.cdn.hf.co` as well (Xet CDN), plus `setuptools<81` for perth.
+- Whisper spelling differences are not errors: neighbours/neighbors, Troffea/Trofea, doctors'/doctor's, 1518/15-18,
+  inserted "ha" from a [laugh] tag. assemble_voice.py normalises these.
+- The emotion classifier only knows ang / hap / neu / sad. Fear and surprise are scored as arousal (ang + hap) plus
+  pitch / loudness swing. `ehcalabres/...` model returns flat 0.13s with transformers 5: use `superb/hubert-large-superb-er`.
+- Emotional takes ran 72 -> 80 s for a 195-word script: squeeze silences, pauses x0.7, tempo 1.05-1.07.
+
+## Sound
+- Loud shouted lines vs whispers spread ~9 dB: the voice rider halves it (+-6 dB max). Use cumulative sums for
+  moving averages (np.convolve with a 19 200-sample window over 3 M samples took > 30 min).
+- `applause()` returns stereo; `babble()` mono.
+
+## Process
+- Approve the script with the user, then just do it; send the voice-over early (cheap to change).
+- Check stills of EVERY shot before the long render. Most bugs were framing, not code.
+- Commit after every step. Never commit mp4s / model weights.

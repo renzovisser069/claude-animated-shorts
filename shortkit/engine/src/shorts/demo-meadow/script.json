@@ -1,0 +1,10 @@
+{
+  "title": "Demo: the meadow (style test for the realistic look)",
+  "comp": "DemoMeadow",
+  "look": "real",
+  "voice_ref": "../../../../pipeline/voice/ref_narrator.wav",
+  "lines": [
+    { "text": "This meadow has one tree, one road, and one very small farmer.", "emotion": "calm", "tagged": "This meadow has one tree, one road... and one very small farmer.", "pause": 0.35, "orig": true },
+    { "text": "And he is about to lose his hat.", "emotion": "surprise", "tagged": "[surprised] And he is about to lose his hat!", "pause": 0.6, "orig": true }
+  ]
+}
