@@ -20,13 +20,26 @@ REF = os.path.normpath(os.path.join(SHORT, SCRIPT.get("voice_ref", os.path.join(
 if not os.path.exists(REF): REF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ref_narrator.wav")
 # script.json lines: {text, emotion (surprise|fear|ang|hap|sad|calm), tagged (Turbo text with [tags]), pause (s after), orig (also try the original engine)}
 LINES = [(l["text"], l["emotion"], l.get("tagged", l["text"]), l.get("pause", 0.35), l.get("orig", True)) for l in SCRIPT["lines"]]
+# peak lines: "seeds" = more Turbo takes, "explore" = minimum takes before the early stop may end the line
+PEAK = [(l.get("seeds"), l.get("explore", 1)) for l in SCRIPT["lines"]]
 SEEDS_T, SEEDS_O = int(os.environ.get("SEEDS_T", 3)), int(os.environ.get("SEEDS_O", 2))
 # early stop: a correct take scoring at least this ends the line (saves ~half the generation time, same pick quality)
 GOOD = {"surprise": 1.35, "fear": 1.35, "ang": 1.2, "hap": 1.25, "sad": 0.75, "calm": -0.05}
 ORIG_EX = {"surprise": (1.8, 0.25), "fear": (1.6, 0.25), "ang": (2.0, 0.2), "hap": (1.8, 0.25), "sad": (0.6, 0.5), "calm": (0.35, 0.5)}
 
 words = lambda s: re.findall(r"[a-z0-9]+", s.lower().replace("’", "").replace("'", ""))
-NUM = {"1518": ["fifteen", "eighteen"], "400": ["four", "hundred"], "34": ["thirty", "four"]}
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+def _say(n):
+    """integer -> spoken words; 4-digit years 1100-2099 as pairs ("fifteen eighteen", "twenty twelve")"""
+    if n < 20: return [_ONES[n]]
+    if n < 100: return [_TENS[n // 10]] + ([_ONES[n % 10]] if n % 10 else [])
+    if 1100 <= n < 2100 and n % 100 and not (2000 <= n < 2010): return _say(n // 100) + (_say(n % 100) if n % 100 >= 10 else ["oh"] + _say(n % 100))
+    if n < 1000: return _say(n // 100) + ["hundred"] + (_say(n % 100) if n % 100 else [])
+    return _say(n // 1000) + ["thousand"] + (_say(n % 1000) if n % 1000 else [])
+class _Num(dict):  # digits Whisper writes ("900") == the words the script says ("nine hundred")
+    def get(self, k, d=None): return _say(int(k)) if k.isdigit() and len(k) < 7 else d
+NUM = _Num()
 # Whisper spelling variants are not errors; interjections come from [laugh] / [gasp] tags
 SAME = {"neighbors": "neighbours", "strasburg": "strasbourg", "trofea": "troffea", "trafea": "troffea", "trofia": "troffea", "troffia": "troffea",
         "guildhalls": "guild halls", "color": "colour", "favorite": "favourite", "gray": "grey"}
@@ -35,6 +48,7 @@ def norm(ws):
     out = []
     for w in ws:
         w = SAME.get(w, w); out += NUM.get(w, w.split())
+    out = ["one" if w == "a" and i + 1 < len(out) and out[i + 1] in ("hundred", "thousand") else w for i, w in enumerate(out)]
     return [w for w in out if w not in INTERJ]
 def wer(ref, hyp):
     r, h = norm(words(ref)), norm(words(hyp))
@@ -84,7 +98,7 @@ def main():
     for li, (ref_txt, target, ttxt, _p, use_orig) in enumerate(LINES):
         if only is not None and li not in only:
             continue
-        cands = [("turbo", s) for s in range(SEEDS_T)] + ([("orig", s) for s in range(SEEDS_O)] if use_orig else [])
+        cands = [("turbo", s) for s in range(PEAK[li][0] or SEEDS_T)] + ([("orig", s) for s in range(SEEDS_O)] if use_orig else [])
         rows = []
         for eng, seed in cands:
             torch.manual_seed(1000 * li + seed + (500 if eng == "orig" else 0))
@@ -112,7 +126,7 @@ def main():
             rows.append({"file": f, "eng": eng, "seed": seed, "wer": round(e, 3), "hyp": hyp, "probs": {k: round(v, 3) for k, v in probs.items()},
                          "pitch_st": round(st, 2), "loud_db": round(loud, 2), "dur": round(dur, 2), "score": round(sc, 3), "secs": round(time.time() - t0)})
             print(f"L{li:02d} {eng}{seed} wer={e:.2f} {target} score={sc:.2f} {rows[-1]['probs']} st={st:.1f} | {hyp}", flush=True)
-            if e <= 0.05 and sc >= GOOD.get(target, 9) and len(rows) >= (2 if target in ("calm", "sad") else 1):
+            if e <= 0.05 and sc >= GOOD.get(target, 9) and len(rows) >= max(PEAK[li][1], 2 if target in ("calm", "sad") else 1):
                 break
         best = max(rows, key=lambda r: r["score"])
         report[str(li)] = {"target": target, "best": best, "takes": rows}

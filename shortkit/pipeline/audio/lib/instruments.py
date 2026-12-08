@@ -289,3 +289,52 @@ def pad(freqs, dur, vel=0.5, r=None, att=0.6, rel=0.9, warm=900.0, detune=7.0, t
     if trem is not None:
         out *= trem(t)[None, :]
     return out * env[None, :] * vel / np.sqrt(len(freqs) * 3)
+
+
+# ---------------- island palette (marimba, log drum, ukulele, shaker, pad, sub) ----------------
+def marimba(f, vel=0.7, r=None, dur=1.1):
+    """rosewood bar: tuned fundamental + 4th (3.93x) + 10th (9.9x) partials, soft mallet thump"""
+    r = r or rng(0); t = tt(dur); k = (440.0 / f) ** 0.5
+    y = modal(dur, [(f, 1.0, 0.42 * k), (f * 3.93, 0.28 * vel, 0.07 * k), (f * 9.9, 0.07 * vel, 0.018)], r)
+    y += lp(r.standard_normal(len(t)), 1800) * np.exp(-t / 0.004) * 0.18 * vel
+    y += np.sin(TAU * f * 0.5 * t) * np.exp(-t / 0.12) * 0.12  # resonator tube body
+    return fades(y * vel, 0.0008, 0.05)
+
+
+def log_drum(f=110.0, vel=0.8, r=None, dur=0.7):
+    """slit / log drum: two wooden tongue modes with a short pitch drop, hollow body"""
+    r = r or rng(0); t = tt(dur)
+    y = modal(dur, [(f, 1.0, 0.22), (f * 2.32, 0.4, 0.09), (f * 3.1, 0.15, 0.04)], r, glide=0.12, glide_tau=0.015)
+    y += bp(r.standard_normal(len(t)), 600, 2500) * np.exp(-t / 0.006) * 0.25
+    return fades(np.tanh(1.4 * y) * vel, 0.0005, 0.04)
+
+
+def ukulele(freqs, vel=0.6, r=None, dur=0.9, strum=0.018, down=True):
+    """strummed nylon chord: plucks staggered by the strum time (down = low to high)"""
+    r = r or rng(0); fs = freqs if down else list(reversed(freqs))
+    y = np.zeros(ns(dur + strum * len(fs) + 0.01))
+    for i, f in enumerate(fs):
+        p = pluck(f, vel * (0.85 + 0.15 * r.random()), r, dur, bright=0.35, pos=0.12)
+        a = ns(i * strum + r.normal(0, 0.002) if i else 0); y[a:a + len(p)] += p[: len(y) - a]
+    return y * 0.55
+
+
+def shaker(vel=0.4, r=None, dur=0.09):
+    r = r or rng(0); t = tt(dur)
+    return bp(r.standard_normal(len(t)), 5000, 11000) * (np.exp(-t / 0.03) * (1 - np.exp(-t / 0.004))) * vel
+
+
+def pad(freqs, dur, vel=0.35, r=None):
+    """warm detuned saw pad, slow attack, low-passed; freqs = chord"""
+    r = r or rng(0); t = tt(dur); y = np.zeros_like(t)
+    for f in freqs:
+        for d in (-0.006, 0.0, 0.007):
+            ph = TAU * f * (1 + d) * t + r.uniform(0, TAU)
+            y += sum(np.sin(k * ph) / k for k in range(1, 9))
+    env = np.minimum(1, t / 0.6) * np.minimum(1, (dur - t) / 0.8).clip(0)
+    return lp(y * env, 1400, 2) * vel / (3 * len(freqs))
+
+
+def sub(f, dur, vel=0.6):
+    t = tt(dur); env = np.minimum(1, t / 0.01) * np.exp(-t / (dur * 0.6))
+    return np.sin(TAU * f * t) * env * vel

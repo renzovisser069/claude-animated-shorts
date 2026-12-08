@@ -1,0 +1,26 @@
+{
+  "title": "How Easter Island's Giant Statues \"Walked\"",
+  "comp": "EasterIsland",
+  "look": "real",
+  "voice_ref": "../../../../pipeline/voice/ref_narrator.wav",
+  "lines": [
+    { "text": "On Easter Island stand more than nine hundred giant stone statues.", "emotion": "surprise", "tagged": "[surprised] On Easter Island stand more than nine hundred... giant stone statues!", "pause": 0.3, "orig": true, "seeds": 5, "explore": 3 },
+    { "text": "The biggest one ever moved weighs eighty tons.", "emotion": "surprise", "tagged": "[surprised] The biggest one ever moved weighs... eighty tons!", "pause": 0.35, "orig": true },
+    { "text": "And the islanders had no wheels, no cranes, and no big animals to pull them.", "emotion": "fear", "tagged": "[fear] And the islanders had no wheels... no cranes... and no big animals to pull them.", "pause": 0.35, "orig": false },
+    { "text": "So how did they get them across the island?", "emotion": "calm", "tagged": "[narration] So how did they get them across the island?", "pause": 0.4, "orig": false },
+    { "text": "Their own legends had a very simple answer.", "emotion": "calm", "tagged": "[whispering] Their own legends had a very simple answer.", "pause": 0.45, "orig": false },
+    { "text": "The statues walked.", "emotion": "surprise", "tagged": "[dramatic] The statues... walked.", "pause": 0.5, "orig": true, "seeds": 5, "explore": 3 },
+    { "text": "For a long time, visitors thought that was just a myth.", "emotion": "hap", "tagged": "[sarcastic] For a long time, visitors thought that was just a myth.", "pause": 0.35, "orig": false },
+    { "text": "Then, in 2012, two scientists built a five-ton copy.", "emotion": "hap", "tagged": "[happy] Then, in 2012, two scientists built a five-ton copy.", "pause": 0.3, "orig": false },
+    { "text": "They tied three ropes to its head.", "emotion": "calm", "tagged": "[narration] They tied three ropes to its head.", "pause": 0.35, "orig": false },
+    { "text": "One team pulled left. The other pulled right. Left, right, left.", "emotion": "fear", "tagged": "One team pulled left. The other pulled right. Left... right... left...", "pause": 0.35, "orig": true },
+    { "text": "And the giant started to waddle forward, like a fridge you walk across the kitchen.", "emotion": "hap", "tagged": "[happy] And the giant started to waddle forward... like a fridge you walk across the kitchen!", "pause": 0.4, "orig": false },
+    { "text": "Eighteen people moved it a hundred meters in forty minutes.", "emotion": "surprise", "tagged": "[surprised] Eighteen people moved it a hundred meters in forty minutes!", "pause": 0.4, "orig": true },
+    { "text": "Luckily, the statues were built for it: curved bases, and heads leaning forward.", "emotion": "hap", "tagged": "[happy] Luckily, the statues were built for it: curved bases, and heads leaning forward.", "pause": 0.3, "orig": false },
+    { "text": "Unluckily, not every walk ended well. Some still lie face-down along the old roads.", "emotion": "sad", "tagged": "[sigh] Unluckily, not every walk ended well. Some still lie face-down along the old roads.", "pause": 0.4, "orig": false },
+    { "text": "Even the roads look made for walking statues.", "emotion": "calm", "tagged": "[narration] Even the roads look made for walking statues.", "pause": 0.3, "orig": false },
+    { "text": "Researchers say a statue could walk about three hundred meters an hour.", "emotion": "surprise", "tagged": "[surprised] Researchers say a statue could walk about three hundred meters an hour!", "pause": 0.35, "orig": true },
+    { "text": "Some experts still call it a stunt.", "emotion": "calm", "tagged": "[sarcastic] Some experts still call it a stunt.", "pause": 0.45, "orig": false },
+    { "text": "But the islanders said it first. The statues walked. They just needed a few friends.", "emotion": "hap", "tagged": "But the islanders said it first. The statues walked. [chuckle] They just needed a few friends.", "pause": 0.6, "orig": false, "seeds": 5, "explore": 3 }
+  ]
+}

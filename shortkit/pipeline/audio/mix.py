@@ -7,6 +7,7 @@
 #
 # sound.json:
 #   "palette": "jig" (fife, lute, tabor; 6/8 medieval) | "march" (glock, tuba, snare; 2/4 comic march) | "pastoral" (lute + glock, soft)
+#              | "island" (marimba, log drums, ukulele, shaker, pad, sub; builds up per section, see build_island)
 #   "music":   [{"from": REF, "to": REF, "style": "frantic"|"full"|"light"|"tense"|"sad"}]   (gaps = no music)
 #   "stings":  [{"at": REF, "kind": "cymbal"|"timpani"|"ding"|"stab"|"sad_trombone"}]
 #   "sfx":     [{"at": REF, "kind": KIND, "gain": 1}] or [{"from": REF, "to": REF, "kind": "crowd"|"feet"|"applause"|"laughs"|"hammering"|"engine"|"stampede"}]
@@ -21,7 +22,7 @@ from scipy import signal
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 from dsp import (SR, TAU, ns, tt, dbg, rng, lp, hp, bp, fades, pan, st, place, widen, make_ir, convolve_st, kfilt,  # noqa: E402
                  integrated, true_peak, read_wav, write_wav, phase, modal, smooth_noise)
-from instruments import m2f, glock, pluck, snare, cymbal, timpani, fife, brass, snare_roll  # noqa: E402
+from instruments import m2f, glock, pluck, snare, cymbal, timpani, fife, brass, snare_roll, marimba, log_drum, ukulele, shaker, pad, sub  # noqa: E402
 from sfx_gen import breeze, bird_chirps, crickets, clink, whoosh, hammer_hit, applause, babble, rattle, splash_big  # noqa: E402
 
 SHORT = os.path.abspath(sys.argv[1]); B = os.path.join(SHORT, "build"); V = os.path.join(B, "voice"); OUT = os.path.join(B, "audio"); os.makedirs(OUT, exist_ok=True)
@@ -90,7 +91,44 @@ PAL = {  # tune (8 bars of eighths / 16ths), roots, metre
     "pastoral": dict(bpm=92, sub=2, tune=[[67, None, 71, 74], [72, None, 71, 69], [67, None, 64, 67], [69, None, None, None], [71, None, 74, 76], [74, 72, 71, 69], [67, 69, 71, 67], [67, None, None, None]],
                      roots=[43, 43, 48, 50, 43, 47, 48, 43]),
 }
+# island: F - C - Dm - Bb (2 bars each), marimba hook on F major pentatonic, syncopated log drums
+ISL = dict(bpm=104, chords=[[53, 57, 60], [48, 52, 55], [50, 53, 57], [46, 50, 53]],
+           hook=[[72, None, 69, 72, None, 74, 72, None], [69, None, 67, None, 65, 67, None, None], [74, None, 72, 74, 77, None, 74, None], [72, 69, None, 67, None, 65, None, None]])
+def build_island(sections):
+    beat = 60 / ISL["bpm"]; e = beat / 2; bar = 4 * beat; B_, r = Band(), rng(11)
+    style_at = lambda t: next((s for a, b, s in sections if a <= t < b), None)
+    t, k, prev = 0.05, 0, None
+    while t < DUR:
+        s = style_at(t + 0.01); ch = ISL["chords"][(k // 2) % 4]; hook = ISL["hook"][k % 4]
+        if s != prev and s in ("full", "frantic") and t > 1: B_.add("perc", cymbal(0.35, r, 2.0), t)  # lift into a big section
+        if s in ("full", "light", "frantic"):
+            vel = {"full": 0.8, "light": 0.5, "frantic": 0.9}[s]
+            for i, m in enumerate(hook):                                              # marimba hook (light: half the notes, an octave down)
+                if m is None or (s == "light" and i % 2): continue
+                B_.add("lead", marimba(m2f(m - (12 if s == "light" else 0)), 0.75 * vel, r), t + i * e + r.normal(0, 0.004))
+            for i in range(8):                                                       # marimba arpeggio of the chord
+                B_.add("pluck", marimba(m2f(ch[i % 3] + (12 if i % 4 == 3 else 0)), 0.35 * vel, r, 0.7), t + i * e + r.normal(0, 0.004))
+            for q in range(8):                                                       # shaker on eighths, accent off-beats
+                B_.add("perc", shaker(0.35 * vel * (1.0 if q % 2 else 0.6), r), t + q * e + r.normal(0, 0.003))
+            B_.add("bass", sub(m2f(ch[0] - 24), 1.5 * beat, 0.8 * vel), t); B_.add("bass", sub(m2f(ch[0] - 24 + 7), beat, 0.6 * vel), t + 2.5 * beat)
+            if s != "light":
+                for b2, down in ((1, True), (1.5, False), (3, True), (3.5, False)):     # island strum: chk ..chk-a
+                    B_.add("strum", ukulele([m2f(m + 12) for m in ch] + [m2f(ch[0] + 24)], 0.5 * vel, r, 0.5, down=down), t + b2 * beat)
+                for pos, f0, v in ((0, 92, 1.0), (1.5, 138, 0.7), (2.5, 92, 0.8), (3.25, 123, 0.6), (3.5, 138, 0.7)):  # log drums
+                    B_.add("drum", log_drum(f0, v * vel, r), t + pos * beat + r.normal(0, 0.003))
+                if s == "frantic":
+                    for q in range(8): B_.add("drum", log_drum(184, 0.35, r, 0.3), t + q * e + e / 2)
+        elif s == "tense":                                                              # heartbeat log drum + low pad
+            if k % 2 == 0: B_.add("pad", pad([m2f(m - 12) for m in ch], 2 * bar, 0.5, r), t)
+            for b2 in (0, 0.35, 2, 2.35): B_.add("drum", log_drum(74, 0.55 if b2 in (0, 2) else 0.35, r), t + b2 * beat)
+            B_.add("pluck", marimba(m2f(ch[2] + 12), 0.25, r, 1.0), t + 3.5 * beat)
+        elif s == "sad":
+            if k % 2 == 0: B_.add("pad", pad([m2f(m) for m in ch], 2 * bar, 0.45, r), t)
+            for i, m in enumerate([ch[2] + 12, ch[1] + 12, ch[0] + 12]): B_.add("lead", marimba(m2f(m), 0.35, r, 1.4), t + i * 1.2 * beat)
+        prev = s; t += bar; k += 1
+    return B_
 def build_music(pal, sections):
+    if pal == "island": return build_island(sections)
     P = PAL[pal]; beat = 60 / P["bpm"]; sub = beat / P["sub"]; bar = 2 * beat; B_, r = Band(), rng(5)
     style_at = lambda t: next((s for a, b, s in sections if a <= t < b), None)
     t, k = 0.05, 0
@@ -125,10 +163,10 @@ STING = {
     "stab": lambda r: sum(brass(m2f(m), 0.5, 0.9, r, "stab") for m in (50, 57, 62)),
     "sad_trombone": lambda r: np.concatenate([brass(m2f(m - 12), d, 0.6, r, "horn", scoop=-40, fall=-1.5 if i == 3 else 0)[: ns(0.36 if i < 3 else 1.3)] for i, (m, d) in enumerate([(58, 0.32), (57, 0.32), (56, 0.32), (55, 1.1)])]),
 }
-LEVEL = {"lead": -3.0, "pluck": -4.0, "bass": -3.5, "perc": -5.5, "drone": -9.0, "stings": -2.0}
+LEVEL = {"lead": -3.0, "pluck": -4.0, "bass": -3.5, "perc": -5.5, "drone": -9.0, "stings": -2.0, "strum": -6.0, "drum": -4.5, "pad": -7.5}
 def mix_music(B_):
     hall = make_ir(1.2, 9, pre=0.014, hf=1.5); dry = np.zeros((2, N)); wet = np.zeros(N)
-    pans = {"lead": 0.25, "pluck": -0.3, "bass": -0.1, "perc": 0.05, "drone": -0.1, "stings": 0.0}
+    pans = {"lead": 0.25, "pluck": -0.3, "bass": -0.1, "perc": 0.35, "drone": -0.1, "stings": 0.0, "strum": -0.4, "drum": 0.1, "pad": 0.0}
     for k2, x in B_.tr.items():
         x = x[:N]
         if not np.any(x): continue
