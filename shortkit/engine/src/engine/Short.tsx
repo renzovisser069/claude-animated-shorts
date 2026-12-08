@@ -41,8 +41,10 @@ export const makeShort = (def: ShortDef): React.FC => {
     const world = useMemo(() => def.makeWorld(), []);
     const [hold] = useState(() => delayRender("assets"));
     const { invalidate } = useThree();
-    // the canvas draws on demand (once per frame change): redraw after late assets, then release the frame
-    useEffect(() => { waitAssets().then(() => { invalidate(); requestAnimationFrame(() => requestAnimationFrame(() => { invalidate(); requestAnimationFrame(() => continueRender(hold)); })); }); }, [hold, invalidate]);
+    const [, setLoaded] = useState(false);
+    // late assets (HDRI, textures, GLBs): re-run this component (world.update assigns the env map etc.), redraw the
+    // on-demand canvas, then release the frame. Without the re-run the first frame of every chunk lost the HDRI sky.
+    useEffect(() => { waitAssets().then(() => { setLoaded(true); requestAnimationFrame(() => { invalidate(); requestAnimationFrame(() => { invalidate(); requestAnimationFrame(() => continueRender(hold)); }); }); }); }, [hold, invalidate]);
     const on = useMemo<PostToggles>(() => ({ ink: def.look === "toon", lens: true, pre: true, bloom: true, grade: true, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) }), []);
     const fx = useMemo(() => ({
       ink: new InkPass(scene, camera as THREE.PerspectiveCamera), lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }), bloom: makeBloom(),
