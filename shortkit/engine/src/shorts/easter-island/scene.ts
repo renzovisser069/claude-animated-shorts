@@ -35,7 +35,7 @@ const roadMesh = () => {
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, height(x, z) + 0.03 - 0.06 * (1 - (x / 2.6) ** 2)); }
   g.computeVertexNormals();
-  const o = new THREE.Mesh(g, pbr("forrest_ground_01", { repeat: [1.3, 42] })); o.receiveShadow = true; return o;
+  const o = new THREE.Mesh(g, pbr("forrest_ground_01", { repeat: [1.3, 42], color: "#f0dcb8" })); o.receiveShadow = true; return o;
 };
 const waveTex = () => ctex("eiWaves", 512, 512, (g, r) => {   // tangent-space normal map of small crossing waves
   const im = g.createImageData(512, 512), d = im.data;
@@ -54,6 +54,7 @@ const S: { walker?: THREE.Group; ropes: THREE.Mesh[]; sea?: THREE.Texture; fridg
 const at = (x: number, z: number) => height(x, z);
 
 export const build = (R: THREE.Group) => {
+  S.ropes = []; // module state belongs to the latest world (a second instance must not double the ropes)
   R.add(terrain(), roadMesh());
   const sea = new THREE.MeshStandardMaterial({ color: "#1f5a73", roughness: 0.14, metalness: 0.0, normalMap: (S.sea = waveTex()) });
   S.sea.wrapS = S.sea.wrapT = THREE.RepeatWrapping; S.sea.repeat.set(160, 160); sea.normalScale.set(0.6, 0.6);
@@ -91,7 +92,7 @@ export const build = (R: THREE.Group) => {
   const lift = (im: THREE.InstancedMesh) => { const m4 = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
     for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m4); m4.decompose(p, q, s); p.y = height(p.x, p.z); im.setMatrixAt(i, m4.compose(p, q, s)); } im.instanceMatrix.needsUpdate = true; return im; };
   R.add(lift(grass({ x0: -45, x1: 45, z0: -95, z1: 100, count: 120000, height: 0.42, dry: 0.4,
-    density: (x, z) => (height(x, z) < SEA_Y + 1 ? 0 : 0.85), avoid: (x, z) => ROAD(x, z) || nearLens(x, z, 0.45) || Math.hypot(x, z - 0) < 1.2 })));
+    density: (x, z) => (height(x, z) < SEA_Y + 1 ? 0 : 0.85), avoid: (x, z) => ROAD(x, z) || nearLens(x, z, 0.45) || Math.hypot(x, z - 0) < 1.2 || Math.hypot(x + 8.4, z + 76) < 7 || Math.hypot(x + 14, z + 84) < 3.5 })));
   R.add(lift(grass({ x0: -160, x1: 160, z0: -200, z1: 118, count: 120000, height: 0.38, seed: 7, dry: 0.5,
     density: (x, z) => (height(x, z) < SEA_Y + 1.5 ? 0 : 0.7), avoid: (x, z) => (Math.abs(x) < 45 && z > -95 && z < 100) })));
 };
@@ -106,7 +107,7 @@ export const props = (_id: number, f: number) => {
   const hx = w.x - Math.sin(w.roll) * 2.85, hy = w.lift + 2.85 * Math.cos(w.roll), hz = w.z + 0.05;
   S.ropes.forEach((r, i) => {
     r.visible = on; if (!on) return;
-    const [ax, az] = TEAMS[i], tx = w.x + ax * 0.55, tz = w.z + az * 0.55, ty = 1.05;
+    const [ax, az] = TEAMS[i % 3], tx = w.x + ax * 0.55, tz = w.z + az * 0.55, ty = 1.05;
     const a = new THREE.Vector3(hx, hy, hz), b = new THREE.Vector3(tx, ty, tz), d = b.clone().sub(a);
     r.position.copy(a).addScaledVector(d, 0.5); r.scale.set(1, d.length(), 1); r.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
   });

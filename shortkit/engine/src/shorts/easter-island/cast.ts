@@ -3,7 +3,7 @@
 import { Stage, CamInfo, beginStage, guy, fxAt, pop, sweat, q, hh } from "../../engine/cards";
 import { Outfit, Expr, Pen, INK } from "../../engine/toon";
 import { fxSpark } from "../../engine/fxplus";
-import { SHOTS, C, L, height, ISL_Q, ELDER, VISIT, SCI, FRIDGE, FALLEN, CRITIC, PARO, walkAt, TEAMS, pullSide, AHU } from "./story";
+import { SHOTS, camAt, C, L, height, ISL_Q, ELDER, VISIT, SCI, FRIDGE, FALLEN, CRITIC, PARO, walkAt, TEAMS, pullSide, AHU } from "./story";
 import type { V3 } from "../../engine/camera";
 
 const SKIN_ISL = ["#b9784a", "#a5683f", "#c98a5a", "#8f5a36"];
@@ -25,9 +25,9 @@ const hud = (p: Pen, text: string, k: number) => {
   g.font = "900 110px Inter, Arial Black, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
   g.lineWidth = 22; g.strokeStyle = INK; g.strokeText(text, 0, 0); g.fillStyle = "#fff4d6"; g.fillText(text, 0, 0); g.restore();
 };
-const hudAt = (out: Stage, cam: CamInfo, key: string, text: string, k: number, d = 2.2) => {
-  const fx = cam.right.z, fz = -cam.right.x;
-  fxAt(out, `${key}${q(k, 10)}`, 1024, 260, (p) => hud(p, text, k), [cam.pos.x + fx * d, cam.pos.y + 0.55, cam.pos.z + fz * d], 1.2, 0.3);
+const hudAt = (out: Stage, id: number, f: number, key: string, text: string, k: number, d = 2.2) => {
+  const c = camAt(id, f), dir = c.look.map((v, i) => v - c.pos[i]), n = Math.hypot(...dir);
+  fxAt(out, `${key}${q(k, 10)}`, 1024, 260, (p) => hud(p, text, k), [c.pos[0] + dir[0] / n * d, c.pos[1] + dir[1] / n * d + 0.42, c.pos[2] + dir[2] / n * d], 1.2, 0.3);
 };
 
 export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => {
@@ -38,7 +38,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   const at = (x: number, z: number) => height(x, z);
 
   // Paro's scale figure
-  if (near(PARO[0], PARO[2], 40)) guy(out, cam, t, 1, ISL(0), "isl0", PARO[0] + 1.4, 0, PARO[2] + 3.4, ...to(PARO[0] + 1.4, PARO[2] + 3.4), { mode: "stand", expr: f >= C("eighty") ? "shock" : "neutral", look: -1 });
+  if (near(PARO[0], PARO[2], 40)) guy(out, cam, t, 1, ISL(0), "isl0", PARO[0] + 1.4, 0, PARO[2] + 3.4, ...to(PARO[0] + 1.4, PARO[2] + 3.4), { mode: "stand", expr: f >= C("80") ? "shock" : "neutral", look: -1 });
   // the quarry: three puzzled islanders round the lying statue, the elder
   if (near(-8, -78, 30)) {
     ISL_Q.forEach((p, i) => {
@@ -69,8 +69,8 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         }
       });
     }
-    if (f >= L(11) && f < L(12)) hudAt(out, cam, "h100", "100 m · 40 min", Math.min(1, (f - C("hundred")) / 8), 2.4);
-    if (f >= L(15) && f < L(16)) hudAt(out, cam, "h300", "≈ 300 m / hour", Math.min(1, (f - L(15) - 6) / 8), 2.4);
+    if (f >= L(11) && f < L(12)) hudAt(out, id, f, "h100", "100 m · 40 min", Math.min(1, (f - C("meters")) / 8), 2.4);
+    if (f >= L(15) && f < L(16)) hudAt(out, id, f, "h300", "≈ 300 m / hour", Math.min(1, (f - L(15) - 6) / 8), 2.4);
     if (f >= C("walked") && f < L(6)) for (let k = 0; k < 4; k++) { const kk = q(((t * 1.5 + k / 4) % 1), 12); fxAt(out, `spk${kk}`, 200, 200, (p) => fxSpark(p, kk), [w.x + (hh(k, 5) - 0.5) * 2.2, 1.5 + hh(k, 6) * 2, w.z + 0.6], 0.3, 0.3); }
   }
   // the fridge walker
