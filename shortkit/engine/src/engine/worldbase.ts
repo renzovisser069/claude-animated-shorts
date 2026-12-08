@@ -12,6 +12,7 @@ import { Pool, Actor, Fx, GEO, GeoName, Stage, CamInfo } from "./cards";
 import { clouds as realClouds, faceClouds, WIND } from "./realistic";
 import type { Cam, ShotBase } from "./camera";
 import { FPS } from "./cues";
+import { hdri } from "./assets";
 
 export type Look = "toon" | "real";
 type C3 = [number, number, number];
@@ -37,6 +38,8 @@ export type WorldSpec<S extends ShotBase> = {
   build: (root: THREE.Group) => void;
   props?: (id: number, f: number, cam: THREE.PerspectiveCamera) => void;
   stage: (id: number, t: number, f: number, cam: CamInfo) => Stage;
+  /** photo look: HDRI sky + image-based light (light / bg = intensities, rot = yaw in radians) */
+  env?: { hdri: string; light?: number; bg?: number; rot?: number };
 };
 
 export class WorldBase<S extends ShotBase> {
@@ -52,6 +55,7 @@ export class WorldBase<S extends ShotBase> {
   private sunCache = new Map<number, THREE.Vector3>();
   private toonClouds: THREE.Mesh[] = []; private toonCloudMaps: Record<"day" | "golden", THREE.Texture[]>;
   private real: Record<"day" | "golden", THREE.Group> | null = null;
+  private env: { tex: THREE.Texture | null } | null = null;
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private v = new THREE.Vector3(); private sph = new THREE.Sphere();
 
   constructor(private spec: WorldSpec<S>) {
@@ -72,10 +76,11 @@ export class WorldBase<S extends ShotBase> {
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
     R.add(this.hemi, this.sun, this.sun.target);
     this.toonCloudMaps = { day: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.day.cloud)), golden: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.golden.cloud)) };
-    if (spec.look === "real") {
+    if (spec.env) this.env = hdri(spec.env.hdri);
+    if (spec.look === "real" && !spec.env) {
       this.real = { day: realClouds(11, false, 1), golden: realClouds(11, true, 1) };
       R.add(this.real.day, this.real.golden);
-    } else for (let i = 0; i < 12; i++) {
+    } else if (!spec.env) for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI * 2 + 0.3, d = 620 + (i % 3) * 60, w = 130 + (i % 4) * 30;
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: this.toonCloudMaps.day[i % 4], color: new THREE.Color(1.1, 1.1, 1.1), transparent: true, depthWrite: false, fog: false }));
       m.position.set(Math.cos(a) * d, 110 + (i % 4) * 34, Math.sin(a) * d); m.scale.set(w, w / 2, 1); m.layers.set(NOINK); this.toonClouds.push(m); R.add(m);
@@ -115,7 +120,9 @@ export class WorldBase<S extends ShotBase> {
     const su = this.skyMat.uniforms; K.sky.c.forEach((h, i) => untone(h, su["c" + i].value));
     const e = K.sky.e.map((deg) => THREE.MathUtils.degToRad(deg)); su.e.value.set(e[1], e[2], e[3], e[4]);
     this.sky.position.copy(cam.position);
-    untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar * 1.4; scene.fog = this.fog; scene.background = null;
+    untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar * 1.4; scene.fog = this.fog; scene.background = null; scene.environment = null;
+    if (this.env?.tex) { const E = this.spec.env!; scene.background = this.env.tex; scene.environment = this.env.tex; scene.backgroundIntensity = E.bg ?? 1; scene.environmentIntensity = E.light ?? 1;
+      scene.backgroundRotation.set(0, E.rot ?? 0, 0); scene.environmentRotation.set(0, E.rot ?? 0, 0); this.sky.visible = false; }
     this.sunDisc.visible = s.light === "golden";
     if (this.sunDisc.visible) { this.sunDisc.position.copy(cam.position).addScaledVector(sunDir, 900); this.sunDisc.scale.setScalar(2 * 900 * Math.tan(THREE.MathUtils.degToRad(1.7))); }
     if (this.real) { this.real.day.visible = s.light === "day"; this.real.golden.visible = s.light === "golden"; faceClouds(this.real[s.light], cam); }

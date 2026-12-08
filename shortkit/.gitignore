@@ -3,3 +3,7 @@ node_modules
 engine/out/
 *.mp4
 *.tmp.*
+engine/public/ph/
+engine/public/blender/
+/assets/
+engine/public/set/

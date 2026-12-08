@@ -23,4 +23,10 @@ CH=${CHROME:-/opt/pw-browsers/chromium-1243/chrome-linux64/chrome}; [ -x "$CH" ]
 fc-list | grep -q "Inter.*ExtraBold" && echo "font ok: Inter ExtraBold" || echo "!! install the Inter font (captions use Inter ExtraBold)"
 curl -s -o /dev/null -w "huggingface: %{http_code}\n" -m 15 https://huggingface.co/ResembleAI/chatterbox-turbo/resolve/main/README.md || true
 echo "   models download on first use (~4 GB). Needed hosts: huggingface.co cdn-lfs.hf.co cdn-lfs-us-1.hf.co cas-bridge.xethub.hf.co cas-server.xethub.hf.co us.aws.cdn.hf.co"
+echo "== 5. photo look: Blender (bpy) + Poly Haven assets (needs api.polyhaven.com + dl.polyhaven.org)"
+[ -x ~/bpyenv/bin/python ] || { python3 -m venv ~/bpyenv && ~/bpyenv/bin/pip install -q bpy==5.3.1; }
+python3 $KIT/pipeline/assets/fetch_polyhaven.py >/dev/null 2>&1 && mkdir -p $KIT/engine/public/ph && cp -r $KIT/assets/ph/hdri $KIT/assets/ph/tex $KIT/engine/public/ph/ && echo "poly haven ok" || echo "poly haven FAILED (hosts allowed?)"
+[ -f $KIT/engine/public/set/sherman.glb ] || ~/bpyenv/bin/python $KIT/pipeline/blender/sherman.py >/dev/null 2>&1
+for m in boulder_01 dead_tree_trunk fern_02 grass_medium_01 dandelion_01; do [ -f $KIT/engine/public/set/$m.glb ] || ~/bpyenv/bin/python $KIT/pipeline/blender/prep_models.py $m >/dev/null 2>&1; done
+ls $KIT/engine/public/set
 echo "== done. Next: docs/WORKFLOW.md"

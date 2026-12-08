@@ -10,7 +10,7 @@ Everything lives in `shortkit/` (also distributed as a zip). **Start every sessi
 2. `shortkit/docs/WORKFLOW.md` — the checklist from idea to delivered mp4 (follow it step by step)
 3. `shortkit/docs/EFFICIENCY.md` — same quality, fewest credits (monitors, images, reading, voice, render)
 Then as needed: `NEW_SHORT.md` (folder anatomy + API cheat sheet), `SCRIPT_GUIDE.md` (beats, emotion tags),
-`STYLE_REAL.md` / `STYLE_TOON.md` (the two looks, measured), `LESSONS.md` (every trap already hit).
+`STYLE_REAL.md` / `STYLE_TOON.md` / `STYLE_PHOTO.md` (the looks; photo = HDRI + PBR + Blender set pieces), `LESSONS.md` (every trap already hit).
 
 ## Cost rule #1 (measured): one fresh session per short
 A long conversation re-reads its whole context every turn (~536 k tokens/turn on the first three shorts, $84.6) and

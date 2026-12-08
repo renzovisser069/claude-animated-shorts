@@ -1,0 +1,102 @@
+[
+{
+"word": "This",
+"start": 0.0,
+"end": 0.32
+},
+{
+"word": "meadow",
+"start": 0.32,
+"end": 0.64
+},
+{
+"word": "has",
+"start": 0.64,
+"end": 0.84
+},
+{
+"word": "one",
+"start": 0.84,
+"end": 1.12
+},
+{
+"word": "tree,",
+"start": 1.12,
+"end": 1.46
+},
+{
+"word": "one",
+"start": 1.64,
+"end": 1.76
+},
+{
+"word": "road,",
+"start": 1.76,
+"end": 2.12
+},
+{
+"word": "and",
+"start": 2.46,
+"end": 2.6
+},
+{
+"word": "one",
+"start": 2.6,
+"end": 2.82
+},
+{
+"word": "very",
+"start": 2.82,
+"end": 3.06
+},
+{
+"word": "small",
+"start": 3.06,
+"end": 3.4
+},
+{
+"word": "farmer.",
+"start": 3.4,
+"end": 3.84
+},
+{
+"word": "And",
+"start": 4.24,
+"end": 4.26
+},
+{
+"word": "he",
+"start": 4.26,
+"end": 4.46
+},
+{
+"word": "is",
+"start": 4.46,
+"end": 4.58
+},
+{
+"word": "about",
+"start": 4.58,
+"end": 4.86
+},
+{
+"word": "to",
+"start": 4.86,
+"end": 5.1
+},
+{
+"word": "lose",
+"start": 5.1,
+"end": 5.34
+},
+{
+"word": "his",
+"start": 5.34,
+"end": 5.64
+},
+{
+"word": "hat!",
+"start": 5.64,
+"end": 5.88
+}
+]

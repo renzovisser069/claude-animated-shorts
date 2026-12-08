@@ -2,9 +2,10 @@
 //   toon: InkPass (world lines) -> lens blur pre + main -> bloom -> NEUTRAL tone map -> grade, MSAA 4
 //   real: lens blur pre + main -> bloom -> NEUTRAL tone map -> grade (no world ink; characters carry drawn outlines)
 // Every pixel-sized parameter is specified at 1080x1920 and scales with the output (stills at 0.5, final at 4/3).
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, getInputProps, useCurrentFrame } from "remotion";
+import { AbsoluteFill, getInputProps, useCurrentFrame, delayRender, continueRender } from "remotion";
+import { waitAssets } from "./assets";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
@@ -38,6 +39,10 @@ export const makeShort = (def: ShortDef): React.FC => {
     const f = useCurrentFrame();
     const { camera, scene } = useThree();
     const world = useMemo(() => def.makeWorld(), []);
+    const [hold] = useState(() => delayRender("assets"));
+    const { invalidate } = useThree();
+    // the canvas draws on demand (once per frame change): redraw after late assets, then release the frame
+    useEffect(() => { waitAssets().then(() => { invalidate(); requestAnimationFrame(() => requestAnimationFrame(() => { invalidate(); requestAnimationFrame(() => continueRender(hold)); })); }); }, [hold, invalidate]);
     const on = useMemo<PostToggles>(() => ({ ink: def.look === "toon", lens: true, pre: true, bloom: true, grade: true, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) }), []);
     const fx = useMemo(() => ({
       ink: new InkPass(scene, camera as THREE.PerspectiveCamera), lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }), bloom: makeBloom(),
