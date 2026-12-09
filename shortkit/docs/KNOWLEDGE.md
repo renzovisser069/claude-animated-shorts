@@ -9,6 +9,10 @@
 - After every short: title (+ alternatives), description, 3-5 hashtags, tags — in English, explained in Dutch.
 - Approves the script, then expects "just do it"; likes a progress line + ETA when they ask, not running commentary.
 - Cares about credits: efficiency without quality loss (docs/EFFICIENCY.md).
+- WANTS LOTS OF LIFE (feedback 2026-12-09): many people on screen, expressions changing on words, crowds that react
+  (cheer, gasp, cry, eye-roll, dance), constant camera movement (~1.3 s shots, punches, whips, handheld drift) and
+  emotional music (epic / mystic / sad / frantic + swells). Use engine/life.ts (act, cheer, tears, sparks, handheld).
+- Likes the photo look (docs/STYLE_PHOTO.md) for outdoor stories.
 
 ## House rules (from the original skill + the user)
 - Story, characters, voice are OUR OWN. Reference videos are style study only: never upload / publish / name them.

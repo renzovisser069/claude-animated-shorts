@@ -41,6 +41,8 @@ itself is English. Save + commit after every step (sessions get restarted; the c
   Force a better take in `<short>/voice_override.json` and assemble again. Send the user the voice-over (mp3) early.
 
 ## 5. Shots (story.ts) — the cue system
+- LIVELY BY DEFAULT (the user's standard): ~45-50 shots per minute of film, a cut or punch on most key words, wrap
+  camAt with `handheld()` (engine/life.ts), use `act()` for every character, add reacting crowds to every location.
 - Every cut, reaction and camera move is tied to a word: `C("word", n)` (n-th occurrence), `L(line)` (line start).
 - Grammar: real look = long drone flights (`drone`), few hard cuts, slow push-ins; toon look = new framing every
   1-2 s, whip pans (`whipIn`), crash zooms (`punch`) on impact words. Every shot moves; no static holds.
