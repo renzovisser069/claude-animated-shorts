@@ -56,6 +56,10 @@
 - Post-processing the voice: use ffmpeg filters (keeps 24 kHz mono). dsp.read_wav returns (channels, samples) + sr;
   writing that back with write_wav's default 48 kHz played the voice at 2x speed in a delivered short.
 
+- User feedback (easter-island v1): "te weinig beweging". v2 standard: ~1.3 s per shot (cut on key words, punches,
+  whips), a light handheld drift on ground shots, act() idle life on every card, crowds that react on words, an
+  emotional music map (epic / mystic / sad / frantic) with swells into the big moments. Use this from the start.
+
 ## Sound
 - Loud shouted lines vs whispers spread ~9 dB: the voice rider halves it (+-6 dB max). Use cumulative sums for
   moving averages (np.convolve with a 19 200-sample window over 3 M samples took > 30 min).
