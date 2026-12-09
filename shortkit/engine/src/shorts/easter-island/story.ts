@@ -66,6 +66,7 @@ export const pullSide = (f: number) => Math.sign(walkAt(f).roll);
 export type Shot = ShotBase;
 const day = "day" as const;
 const W = (f: number): V3 => { const w = walkAt(f); return [w.x, 0, w.z]; };
+const AY = height(28, 98);
 const PRE: Omit<Shot, "id" | "b">[] = [
   // L0 drone over the hills down to the ahu row, sea behind it
   { a: 0, light: day, scene: "drone", rig: drone([-14, 34, 20], [0, 22, 48], [18, 9, 70], [27, 3.0, 80], [28, 2, 98], [28, 3.2, 98], 50, 46, 0.05), dof: { cInf: 0 } },
@@ -121,6 +122,36 @@ const PRE: Omit<Shot, "id" | "b">[] = [
   { a: L(17), light: day, scene: "w", rig: follow(W, [3.5, 1.6, 12], [0, 2.0, 0], 52, 0, [2.5, 1.4, 9]), dof: { cInf: 0 } },
   { a: C("walked", 1), light: day, scene: "w", rig: follow(W, [-5, 2.2, 7], [0, 2.2, 0], 50, 0, [-4, 2.0, 6]), dof: { cInf: 0 } },
   { a: C("friends"), light: day, scene: "w", punch: 1, rig: follow(W, [0, 6, 16], [0, 1.5, 0], 54, 0, [0, 9, 20]), dof: { cInf: 0 } },
+  // ---- extra coverage: cuts on words, punches, whips (sorted by start below) ----
+  { a: C("giant"), light: day, scene: "c", punch: 1, rig: move([28, 2.2, 85.5], [28, AY + 4.2, 98], [28, 2.6, 87.5], [28, AY + 4.4, 98], 50, 44), dof: { cInf: 0 } },
+  { a: C("statues"), light: day, scene: "c", whipIn: 1, rig: move([26, 1.5, 84.5], [27, 1.5, 90.8], [26.5, 1.5, 85.4], [27.2, 1.5, 90.8], 48, 46), dof: { cInf: 0 } },
+  { a: C("moved"), light: day, scene: "q", rig: move([-19.6, 1.5, 61], [-23, 1.4, 56], [-20.3, 1.5, 60.1], [-23, 1.45, 56], 46, 42), dof: { cInf: 8, focus: () => [-23, 1.4, 56] } },
+  { a: C("cranes"), light: day, scene: "q", whipIn: 1, rig: move([-5.2, 1.35, -72.4], [-6.4, 1.3, -75.2], [-5.5, 1.35, -73.0], [-6.4, 1.3, -75.2], 42, 40), dof: { cInf: 8, focus: () => [-6.4, 1.3, -75.2] } },
+  { a: C("simple"), light: day, scene: "q", punch: 1, rig: move([-13.8, 1.05, -82.2], [-14, 1.0, -84], [-13.85, 1.05, -82.7], [-14, 1.0, -84], 40, 36), dof: { cInf: 10, focus: () => [-14, 1.0, -84] } },
+  { a: C("myth"), light: day, scene: "c", punch: 1, rig: move([24.0, 1.55, 86.2], [24.2, 1.55, 88.6], [24.05, 1.55, 86.7], [24.2, 1.55, 88.6], 42, 38), dof: { cInf: 10, focus: () => [24.2, 1.5, 88.6] } },
+  { a: C("copy"), light: day, scene: "w", rig: orbit([0, 0, 0], 6.8, 2.0, 150, 215, 1.8, 50), dof: { cInf: 0 } },
+  { a: C("head"), light: day, scene: "w", punch: 1, rig: move([1.7, 2.1, 3.4], [0, 3.0, 0], [1.3, 2.5, 2.6], [0, 3.05, 0], 42, 38), dof: { cInf: 0 } },
+  { a: C("left"), light: day, scene: "w", punch: 1, rig: follow(W, [-1.2, 1.7, 9.8], [-5.5, 1.2, 4], 46), dof: { cInf: 0 } },
+  { a: C("left", 1), light: day, scene: "w", whipIn: 1, rig: follow(W, [-2.2, 1.4, 8.4], [-5, 1.3, 3.5], 44), dof: { cInf: 0 } },
+  { a: C("left", 2), light: day, scene: "w", punch: 1, rig: follow(W, [0, 2.6, 7.4], [0, 2, 0], 48, 0, [0, 2.2, 6.2]), dof: { cInf: 0 } },
+  { a: C("waddle"), light: day, scene: "w", punch: 1, rig: follow(W, [0.9, 0.7, 4.8], [0, 1.4, 0], 52, 0, [0.7, 0.8, 4.2]), dof: { cInf: 0 } },
+  { a: C("kitchen"), light: day, scene: "f", punch: 1, rig: move([21.4, 1.4, -18.4], [21.25, 1.3, -21.4], [21.35, 1.4, -18.8], [21.25, 1.3, -21.2], 44, 40), dof: { cInf: 8, focus: () => [21.25, 1.3, -21.3] } },
+  { a: C("minutes"), light: day, scene: "w", whipIn: 1, rig: follow(W, [-3, 1.8, 8.4], [-4.2, 1.3, 3.2], 46), dof: { cInf: 0 } },
+  { a: C("curved"), light: day, scene: "w", rig: follow(W, [1.3, 0.35, 2.2], [0, 0.25, 0], 50, 0, [1.0, 0.3, 1.8]), dof: { cInf: 0 } },
+  { a: C("roads"), light: day, scene: "r", punch: 1, rig: move([1.7, 1.4, 60.0], [1.6, 1.3, 62.8], [1.65, 1.4, 60.5], [1.6, 1.3, 62.8], 42, 38), dof: { cInf: 8, focus: () => [1.6, 1.3, 62.8] } },
+  { a: C("hour"), light: day, scene: "w", whipIn: 1, rig: follow(W, [6, 3, -4], [0, 1.5, 2], 50, 0, [7, 4, 4]), dof: { cInf: 0 } },
+  { a: C("stunt"), light: day, scene: "w", punch: 1, rig: move([11.15, 1.6, 28.1], [11, 1.6, 30], [11.12, 1.6, 28.5], [11, 1.6, 30], 40, 36), dof: { cInf: 10, focus: () => [11, 1.6, 30] } },
+  { a: C("first"), light: day, scene: "w", rig: follow(W, [3, 1.5, 9.2], [4.5, 1.3, 3], 44), dof: { cInf: 0 } },
 ];
+PRE.sort((x, y) => (x.a as number) - (y.a as number));
 export const SHOTS = finishShots(PRE, TOTAL) as Shot[];
-export const { camAt, dofAt, layersAt } = makeCamera(SHOTS);
+const CAM = makeCamera(SHOTS);
+export const { dofAt, layersAt } = CAM;
+/** + a light handheld drift on every ground shot (drone shots stay smooth) */
+export const camAt = (id: number, f: number) => {
+  const c = CAM.camAt(id, f), s = SHOTS[id - 1];
+  if (s.scene.includes("drone")) return c;
+  const k = 0.035;
+  return { ...c, pos: [c.pos[0] + k * Math.sin(f * 0.21 + id), c.pos[1] + 0.7 * k * Math.sin(f * 0.17 + 2 * id), c.pos[2] + k * Math.sin(f * 0.13 + 3 * id)] as V3,
+    look: [c.look[0] + 0.05 * Math.sin(f * 0.11 + 1.7 * id), c.look[1] + 0.035 * Math.sin(f * 0.15 + id), c.look[2]] as V3 };
+};

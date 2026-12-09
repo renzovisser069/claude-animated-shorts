@@ -1,42 +1,205 @@
 {
-  "palette": "island",
-  "music": [
-    { "from": "t:0", "to": "lineend:1", "style": "full" },
-    { "from": "line:2", "to": "lineend:4", "style": "tense" },
-    { "from": "line:6", "to": "lineend:8", "style": "light" },
-    { "from": "line:9", "to": "lineend:12", "style": "full" },
-    { "from": "line:13", "to": "lineend:13", "style": "sad" },
-    { "from": "line:14", "to": "lineend:14", "style": "light" },
-    { "from": "line:15", "to": "lineend:15", "style": "frantic" },
-    { "from": "line:16", "to": "lineend:16", "style": "tense" },
-    { "from": "line:17", "to": "end", "style": "full" }
-  ],
-  "stings": [
-    { "at": "word:80", "kind": "timpani" },
-    { "at": "word:walked", "kind": "cymbal" },
-    { "at": "word:copy", "kind": "ding" },
-    { "at": "word:unluckily", "kind": "sad_trombone" },
-    { "at": "word:stunt", "kind": "stab" }
-  ],
-  "sfx": [
-    { "at": "shots:whip", "kind": "whoosh" },
-    { "at": "shots:punch", "kind": "thump", "gain": 0.6 },
-    { "at": "word:wheels", "kind": "pop" },
-    { "at": "word:cranes", "kind": "pop" },
-    { "at": "word:animals", "kind": "pop" },
-    { "at": "word:ropes", "kind": "scratch", "gain": 0.5 },
-    { "at": "word:left", "kind": "thump", "gain": 0.8 },
-    { "at": "word:right", "kind": "thump", "gain": 0.8 },
-    { "at": "word:left:1", "kind": "thump", "gain": 0.8 },
-    { "at": "word:right:1", "kind": "thump", "gain": 0.8 },
-    { "at": "word:left:2", "kind": "thump", "gain": 0.8 },
-    { "from": "line:10", "to": "lineend:12", "kind": "feet", "gain": 0.5 },
-    { "at": "word:fridge", "kind": "boing", "gain": 0.7 },
-    { "at": "word:meters", "kind": "chime" },
-    { "from": "line:15", "to": "lineend:15", "kind": "crowd", "gain": 0.5 },
-    { "at": "word:friends", "kind": "chime" },
-    { "from": "word:friends", "to": "end", "kind": "applause", "gain": 0.6 }
-  ],
-  "ambience": "countryside",
-  "levels": { "music_lu": -10, "sfx_lu": -13 }
+ "palette": "island",
+ "music": [
+  {
+   "from": "t:0",
+   "to": "lineend:0",
+   "style": "full"
+  },
+  {
+   "from": "line:1",
+   "to": "lineend:1",
+   "style": "epic"
+  },
+  {
+   "from": "line:2",
+   "to": "lineend:3",
+   "style": "tense"
+  },
+  {
+   "from": "line:4",
+   "to": "lineend:4",
+   "style": "mystic"
+  },
+  {
+   "from": "word:walked",
+   "to": "lineend:5",
+   "style": "epic"
+  },
+  {
+   "from": "line:6",
+   "to": "lineend:8",
+   "style": "light"
+  },
+  {
+   "from": "line:9",
+   "to": "lineend:11",
+   "style": "epic"
+  },
+  {
+   "from": "line:12",
+   "to": "lineend:12",
+   "style": "full"
+  },
+  {
+   "from": "line:13",
+   "to": "lineend:13",
+   "style": "sad"
+  },
+  {
+   "from": "line:14",
+   "to": "lineend:14",
+   "style": "mystic"
+  },
+  {
+   "from": "line:15",
+   "to": "lineend:15",
+   "style": "frantic"
+  },
+  {
+   "from": "line:16",
+   "to": "lineend:16",
+   "style": "tense"
+  },
+  {
+   "from": "line:17",
+   "to": "end",
+   "style": "epic"
+  }
+ ],
+ "stings": [
+  {
+   "at": "word:80",
+   "kind": "swell"
+  },
+  {
+   "at": "word:80",
+   "kind": "timpani"
+  },
+  {
+   "at": "word:walked",
+   "kind": "swell"
+  },
+  {
+   "at": "word:walked",
+   "kind": "cymbal"
+  },
+  {
+   "at": "line:9",
+   "kind": "swell"
+  },
+  {
+   "at": "word:copy",
+   "kind": "ding"
+  },
+  {
+   "at": "line:13",
+   "kind": "sad_trombone"
+  },
+  {
+   "at": "line:15",
+   "kind": "swell"
+  },
+  {
+   "at": "word:stunt",
+   "kind": "stab"
+  },
+  {
+   "at": "word:friends",
+   "kind": "swell"
+  },
+  {
+   "at": "word:friends",
+   "kind": "cymbal"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "shots:whip",
+   "kind": "whoosh"
+  },
+  {
+   "at": "shots:punch",
+   "kind": "thump",
+   "gain": 0.6
+  },
+  {
+   "at": "word:wheels",
+   "kind": "pop"
+  },
+  {
+   "at": "word:cranes",
+   "kind": "pop"
+  },
+  {
+   "at": "word:animals",
+   "kind": "pop"
+  },
+  {
+   "at": "word:ropes",
+   "kind": "scratch",
+   "gain": 0.5
+  },
+  {
+   "at": "word:left",
+   "kind": "thump",
+   "gain": 0.8
+  },
+  {
+   "at": "word:right",
+   "kind": "thump",
+   "gain": 0.8
+  },
+  {
+   "at": "word:left:1",
+   "kind": "thump",
+   "gain": 0.8
+  },
+  {
+   "at": "word:right:1",
+   "kind": "thump",
+   "gain": 0.8
+  },
+  {
+   "at": "word:left:2",
+   "kind": "thump",
+   "gain": 0.8
+  },
+  {
+   "from": "line:10",
+   "to": "lineend:12",
+   "kind": "feet",
+   "gain": 0.5
+  },
+  {
+   "at": "word:fridge",
+   "kind": "boing",
+   "gain": 0.7
+  },
+  {
+   "at": "word:meters",
+   "kind": "chime"
+  },
+  {
+   "from": "line:15",
+   "to": "lineend:15",
+   "kind": "crowd",
+   "gain": 0.5
+  },
+  {
+   "at": "word:friends",
+   "kind": "chime"
+  },
+  {
+   "from": "word:friends",
+   "to": "end",
+   "kind": "applause",
+   "gain": 0.6
+  }
+ ],
+ "ambience": "countryside",
+ "levels": {
+  "music_lu": -10,
+  "sfx_lu": -13
+ }
 }

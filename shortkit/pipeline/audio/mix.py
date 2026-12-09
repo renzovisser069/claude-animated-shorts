@@ -8,8 +8,8 @@
 # sound.json:
 #   "palette": "jig" (fife, lute, tabor; 6/8 medieval) | "march" (glock, tuba, snare; 2/4 comic march) | "pastoral" (lute + glock, soft)
 #              | "island" (marimba, log drums, ukulele, shaker, pad, sub; builds up per section, see build_island)
-#   "music":   [{"from": REF, "to": REF, "style": "frantic"|"full"|"light"|"tense"|"sad"}]   (gaps = no music)
-#   "stings":  [{"at": REF, "kind": "cymbal"|"timpani"|"ding"|"stab"|"sad_trombone"}]
+#   "music":   [{"from": REF, "to": REF, "style": "frantic"|"full"|"light"|"tense"|"sad" (+ island: "epic"|"mystic")}]   (gaps = no music)
+#   "stings":  [{"at": REF, "kind": "cymbal"|"timpani"|"ding"|"stab"|"sad_trombone"|"swell" (ends on REF)}]
 #   "sfx":     [{"at": REF, "kind": KIND, "gain": 1}] or [{"from": REF, "to": REF, "kind": "crowd"|"feet"|"applause"|"laughs"|"hammering"|"engine"|"stampede"}]
 #              KIND = pop|whoosh|thump|scratch|chime|clink|hammer|gunshot|splash|boing
 #              REF  = "line:N" (line start) | "lineend:N" | "word:WORD[:n]" (n-th occurrence) | "t:SECONDS" | "end" | "shots:whip" | "shots:punch" (every such shot)
@@ -100,7 +100,23 @@ def build_island(sections):
     t, k, prev = 0.05, 0, None
     while t < DUR:
         s = style_at(t + 0.01); ch = ISL["chords"][(k // 2) % 4]; hook = ISL["hook"][k % 4]
-        if s != prev and s in ("full", "frantic") and t > 1: B_.add("perc", cymbal(0.35, r, 2.0), t)  # lift into a big section
+        if s != prev and s in ("full", "frantic", "epic") and t > 1: B_.add("perc", cymbal(0.35, r, 2.0), t)  # lift into a big section
+        if s == "mystic":                                                              # wonder: soft pad + high marimba bells
+            if k % 2 == 0: B_.add("pad", pad([m2f(m + 12) for m in ch], 2 * bar, 0.4, r), t)
+            for i, m in enumerate([ch[2] + 24, ch[1] + 24, ch[0] + 24, ch[1] + 24]): B_.add("lead", marimba(m2f(m), 0.3, r, 1.6), t + i * beat + 0.5 * beat * (i % 2))
+            B_.add("bass", sub(m2f(ch[0] - 24), 3.5 * beat, 0.35), t)
+        if s == "epic":                                                                # the big moments: everything + pad + octaves + double drums
+            B_.add("pad", pad([m2f(m) for m in ch] + [m2f(ch[0] + 12)], bar, 0.55, r), t)
+            for i, m in enumerate(hook):
+                if m is None: continue
+                B_.add("lead", marimba(m2f(m), 0.85, r), t + i * e); B_.add("lead", marimba(m2f(m + 12), 0.45, r), t + i * e + 0.01)
+            for i in range(8): B_.add("pluck", marimba(m2f(ch[i % 3] - 12 + (12 if i % 2 else 0)), 0.45, r, 0.6), t + i * e)
+            for b2, down in ((1, True), (1.5, False), (2.5, True), (3, True), (3.5, False)):
+                B_.add("strum", ukulele([m2f(m + 12) for m in ch] + [m2f(ch[0] + 24)], 0.6, r, 0.5, down=down), t + b2 * beat)
+            for q in range(8): B_.add("drum", log_drum(92 if q % 4 == 0 else 138 if q % 2 else 110, 1.0 if q % 4 == 0 else 0.6, r), t + q * e + r.normal(0, 0.003))
+            for q in range(16): B_.add("perc", shaker(0.4 * (1.0 if q % 2 else 0.6), r), t + q * e / 2)
+            B_.add("bass", sub(m2f(ch[0] - 24), 2 * beat, 1.0), t); B_.add("bass", sub(m2f(ch[0] - 24), 2 * beat, 0.8), t + 2 * beat)
+            if k % 2 == 0: B_.add("perc", cymbal(0.3, r, 2.5), t)
         if s in ("full", "light", "frantic"):
             vel = {"full": 0.8, "light": 0.5, "frantic": 0.9}[s]
             for i, m in enumerate(hook):                                              # marimba hook (light: half the notes, an octave down)
@@ -158,7 +174,13 @@ def build_music(pal, sections):
             for i, m in enumerate([62, 65, 69, 67]): B_.add("pluck", pluck(m2f(m), 0.4, r, 1.4), t + i * beat / 2)
         t += bar; k += 1
     return B_
+def swell(r, dur=1.6):
+    """reversed cymbal + rising noise sweep, peaks at its end (placed so the end lands on the cue)"""
+    c = cymbal(0.9, r, dur)[: ns(dur)][::-1]; t = tt(len(c) / SR)
+    sweep = bp(r.standard_normal(len(t)), 800, 6000) * (t / t[-1]) ** 2.5 * 0.35
+    return (c + sweep) * np.linspace(0.2, 1, len(t)) ** 1.5
 STING = {
+    "swell": swell,
     "cymbal": lambda r: cymbal(0.8, r, 2.4), "timpani": lambda r: timpani(m2f(38), 0.95, r), "ding": lambda r: glock(m2f(86), 0.8, r, 2.0),
     "stab": lambda r: sum(brass(m2f(m), 0.5, 0.9, r, "stab") for m in (50, 57, 62)),
     "sad_trombone": lambda r: np.concatenate([brass(m2f(m - 12), d, 0.6, r, "horn", scoop=-40, fall=-1.5 if i == 3 else 0)[: ns(0.36 if i < 3 else 1.3)] for i, (m, d) in enumerate([(58, 0.32), (57, 0.32), (56, 0.32), (55, 1.1)])]),
@@ -229,7 +251,8 @@ def main():
     B_ = build_music(SOUND.get("palette", "jig"), secs); r = rng(77)
     for s in SOUND.get("stings", []):
         ts = when(s["at"]); ts = ts if isinstance(ts, list) else [ts]
-        for tm in ts: B_.add("stings", STING[s["kind"]](r), tm)
+        for tm in ts:
+            x = STING[s["kind"]](r); B_.add("stings", x, tm - (len(x) / SR if s["kind"] == "swell" else 0))
     music = mix_music(B_); act = np.abs(music).max(0) > 1e-4
     if act.any(): music *= dbg(Lv + lv.get("music_lu", -10.0) - integrated(music[:, act]))
     music *= duck()
