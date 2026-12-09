@@ -47,6 +47,12 @@
 - A camera-fixed fx card: forward = (right.z, -right.x) — the other sign puts it behind the lens.
 - finish.sh's compact encode came out 137 MB for 68 s real-look grass: re-encode crf 23, maxrate 10.5M -> 87 MB.
 
+- Photo look: an asset arriving after the first draw needs a React re-render (world.update) + invalidate before
+  continueRender, or every chunk's first frame misses the HDRI (flash every 32 frames). Stills hid it (all first frames).
+- Module-level scene state (ropes, walker) is rebuilt per world instance: reset it in build() or arrays double.
+- Whisper writes digits ("900", "80"); the script says words. make_voice normalises both; cue on digits or nearby words.
+- Never run two finish.sh at once (now flock-guarded; final is written to final.tmp.mp4 then moved): two writers corrupted it.
+
 ## Sound
 - Loud shouted lines vs whispers spread ~9 dB: the voice rider halves it (+-6 dB max). Use cumulative sums for
   moving averages (np.convolve with a 19 200-sample window over 3 M samples took > 30 min).
