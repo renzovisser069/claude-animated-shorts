@@ -53,6 +53,9 @@
 - Whisper writes digits ("900", "80"); the script says words. make_voice normalises both; cue on digits or nearby words.
 - Never run two finish.sh at once (now flock-guarded; final is written to final.tmp.mp4 then moved): two writers corrupted it.
 
+- Post-processing the voice: use ffmpeg filters (keeps 24 kHz mono). dsp.read_wav returns (channels, samples) + sr;
+  writing that back with write_wav's default 48 kHz played the voice at 2x speed in a delivered short.
+
 ## Sound
 - Loud shouted lines vs whispers spread ~9 dB: the voice rider halves it (+-6 dB max). Use cumulative sums for
   moving averages (np.convolve with a 19 200-sample window over 3 M samples took > 30 min).
