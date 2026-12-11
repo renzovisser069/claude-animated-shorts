@@ -42,6 +42,7 @@
 | The City That Couldn't Stop Dancing (1518) | toon medieval | 68 s | emotional Chatterbox voice, 43 shots, 400 dancers, karaoke captions |
 | Why 4 Soldiers Could Lift a 40-Ton Tank (Ghost Army) | real | 68 s | vidIQ-picked idea; Sherman/truck/gun/bike/boat models, café, Rhine; 35 shots |
 | How Easter Island's Giant Statues "Walked" | photo | 63 s | first photo look: HDRI, PBR, Blender moai, island terrain + sea, rope teams, island music |
+| Napoleon Didn't Shoot the Sphinx's Nose Off | photo | 46 s | first short with the retention rules: hook in frame 0, loop ending |
 | demo-meadow | real | 7 s | the kit's template; framecheck / early-stop voice / shared bundle tested |
 
 ## Timings measured
