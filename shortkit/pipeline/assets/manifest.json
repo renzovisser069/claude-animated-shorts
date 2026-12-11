@@ -3,7 +3,8 @@
     "farm_field_puresky",
     "meadow_2",
     "belfast_open_field",
-    "kloofendal_48d_partly_cloudy_puresky"
+    "kloofendal_48d_partly_cloudy_puresky",
+    "kloofendal_43d_clear_puresky"
   ],
   "textures": [
     "aerial_grass_rock",
@@ -20,7 +21,12 @@
     "dark_rock",
     "cliff_side",
     "coast_sand_rocks_02",
-    "rock_pitted_mossy"
+    "rock_pitted_mossy",
+    "aerial_sand",
+    "old_sandstone_02",
+    "large_sandstone_blocks_01",
+    "sandstone_cracks",
+    "coast_sand_01"
   ],
   "models": [
     "island_tree_01",

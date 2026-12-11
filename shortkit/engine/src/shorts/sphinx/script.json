@@ -1,0 +1,23 @@
+{
+  "title": "Napoleon Didn't Shoot the Sphinx's Nose Off",
+  "comp": "Sphinx",
+  "look": "real",
+  "voice_ref": "../../../../pipeline/voice/ref_narrator.wav",
+  "lines": [
+    { "text": "Napoleon didn't shoot the Sphinx's nose off.", "emotion": "surprise", "tagged": "[dramatic] Napoleon didn't shoot the Sphinx's nose off!", "pause": 0.25, "orig": true, "seeds": 5, "explore": 3 },
+    { "text": "And the real culprit is way stranger.", "emotion": "fear", "tagged": "[whispering] And the real culprit is way... stranger.", "pause": 0.3, "orig": false },
+    { "text": "Everyone loves the story: 1798, French soldiers, cannon practice. Boom.", "emotion": "hap", "tagged": "[sarcastic] Everyone loves the story: 1798, French soldiers, cannon practice... BOOM!", "pause": 0.3, "orig": true },
+    { "text": "One problem.", "emotion": "calm", "tagged": "[narration] One problem.", "pause": 0.25, "orig": false },
+    { "text": "A Danish explorer drew the Sphinx in 1737.", "emotion": "surprise", "tagged": "[surprised] A Danish explorer drew the Sphinx in 1737.", "pause": 0.2, "orig": false },
+    { "text": "Sixty years before Napoleon. And the nose? Already gone.", "emotion": "surprise", "tagged": "[surprised] Sixty years before Napoleon. And the nose? Already GONE!", "pause": 0.3, "orig": true },
+    { "text": "Plus, his big battle was ten miles away.", "emotion": "hap", "tagged": "[happy] Plus, his big battle was ten miles away.", "pause": 0.35, "orig": false },
+    { "text": "So who did it?", "emotion": "fear", "tagged": "[whispering] So... who did it?", "pause": 0.3, "orig": false },
+    { "text": "A medieval historian, al-Maqrizi, wrote it down.", "emotion": "calm", "tagged": "[narration] A medieval historian, al-Maqrizi, wrote it down.", "pause": 0.2, "orig": false },
+    { "text": "In 1378, farmers were making offerings to the Sphinx for good harvests.", "emotion": "calm", "tagged": "[narration] In 1378, farmers were making offerings to the Sphinx... for good harvests.", "pause": 0.25, "orig": false },
+    { "text": "That made one man, Saim al-Dahr, furious.", "emotion": "ang", "tagged": "[angry] That made one man, Saim al-Dahr... FURIOUS!", "pause": 0.25, "orig": true, "seeds": 5, "explore": 2 },
+    { "text": "So he climbed up, with a chisel.", "emotion": "surprise", "tagged": "[surprised] So he climbed up... with a chisel!", "pause": 0.3, "orig": true },
+    { "text": "Experts still point to chisel marks, not cannonball dents.", "emotion": "calm", "tagged": "[narration] Experts still point to chisel marks... not cannonball dents.", "pause": 0.3, "orig": false },
+    { "text": "Unluckily for Napoleon, he's been blamed for two hundred years.", "emotion": "sad", "tagged": "[sigh] Unluckily for Napoleon, he's been blamed for two hundred years.", "pause": 0.3, "orig": false },
+    { "text": "So next time someone says Napoleon shot it off.", "emotion": "hap", "tagged": "[chuckle] So next time someone says Napoleon shot it off...", "pause": 0.05, "orig": false, "seeds": 5, "explore": 2 }
+  ]
+}

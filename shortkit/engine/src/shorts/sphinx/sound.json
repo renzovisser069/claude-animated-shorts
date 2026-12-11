@@ -1,0 +1,44 @@
+{
+  "palette": "island",
+  "music": [
+    { "from": "t:0", "to": "lineend:0", "style": "epic" },
+    { "from": "line:1", "to": "lineend:1", "style": "tense" },
+    { "from": "line:2", "to": "lineend:2", "style": "full" },
+    { "from": "line:4", "to": "lineend:5", "style": "mystic" },
+    { "from": "line:6", "to": "lineend:6", "style": "light" },
+    { "from": "line:7", "to": "lineend:8", "style": "tense" },
+    { "from": "line:9", "to": "lineend:9", "style": "mystic" },
+    { "from": "line:10", "to": "lineend:11", "style": "frantic" },
+    { "from": "line:12", "to": "lineend:12", "style": "full" },
+    { "from": "line:13", "to": "lineend:13", "style": "sad" },
+    { "from": "line:14", "to": "end", "style": "epic" }
+  ],
+  "stings": [
+    { "at": "t:0.02", "kind": "timpani" },
+    { "at": "word:boom", "kind": "swell" },
+    { "at": "word:boom", "kind": "cymbal" },
+    { "at": "word:gone", "kind": "swell" },
+    { "at": "word:gone", "kind": "stab" },
+    { "at": "line:7", "kind": "swell" },
+    { "at": "word:furious", "kind": "stab" },
+    { "at": "word:chisel", "kind": "cymbal" },
+    { "at": "line:13", "kind": "sad_trombone" },
+    { "at": "end", "kind": "swell" }
+  ],
+  "sfx": [
+    { "at": "t:0.0", "kind": "gunshot" },
+    { "at": "shots:whip", "kind": "whoosh" },
+    { "at": "shots:punch", "kind": "thump", "gain": 0.6 },
+    { "at": "word:boom", "kind": "gunshot" },
+    { "at": "line:3", "kind": "scratch" },
+    { "at": "word:drew", "kind": "scratch", "gain": 0.5 },
+    { "at": "word:wrote", "kind": "scratch", "gain": 0.5 },
+    { "from": "line:9", "to": "lineend:9", "kind": "crowd", "gain": 0.4 },
+    { "at": "word:furious", "kind": "pop" },
+    { "from": "word:chisel", "to": "lineend:11", "kind": "hammering", "gain": 0.8 },
+    { "at": "word:marks", "kind": "chime" },
+    { "at": "word:blamed", "kind": "boing", "gain": 0.5 }
+  ],
+  "ambience": "none",
+  "levels": { "music_lu": -10, "sfx_lu": -13 }
+}
