@@ -13,6 +13,8 @@
   (cheer, gasp, cry, eye-roll, dance), constant camera movement (~1.3 s shots, punches, whips, handheld drift) and
   emotional music (epic / mystic / sad / frantic + swells). Use engine/life.ts (act, cheer, tears, sparks, handheld).
 - Likes the photo look (docs/STYLE_PHOTO.md) for outdoor stories.
+- Goal: more virality. Analytics of easter-island: 3.1x views, but 37 % swiped away and ~1/3 lost in the first
+  10 s -> follow SCRIPT_GUIDE 'Retention rules' (hook in frame 0, 35-45 s, loop ending).
 
 ## House rules (from the original skill + the user)
 - Story, characters, voice are OUR OWN. Reference videos are style study only: never upload / publish / name them.

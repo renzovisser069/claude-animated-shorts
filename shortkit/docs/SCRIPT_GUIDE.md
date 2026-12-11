@@ -9,6 +9,19 @@
 - 180-240 words -> 55-70 s. Narrator ~3.4-3.7 words/s; emotional takes run slower (allow ~10 % extra or tempo 1.05).
 - Short lines (6-16 words). One idea per line: each line is one or two shots.
 
+## Retention rules (from the channel's own analytics, easter-island 2026-12-11)
+Measured: 1.5K views (3.1x the channel norm), 63.4 % stayed vs 36.6 % swiped, average 35 s of 63 s (55.8 %). The
+curve fell from ~100 % to ~66 % in the FIRST 10 SECONDS, stayed flat to ~50 s, then sank to ~30 % at the end.
+So the hook and the length cost the most viewers:
+1. **Frame 0 = the payoff in motion** (the statue already walking / the tank already in the air). No establishing
+   drone, no "On X there are Y" setting line first. Big on-screen hook text for the first ~2 s (3-6 words).
+2. **Line 1 <= 8 words, the absurd claim as a question or contradiction** ("These 80-ton statues walked. Here's how.").
+   Setting / numbers come after the hook, never before.
+3. **35-45 s, 110-140 words.** Cut every line that is not setup, escalation or payoff.
+4. **An open loop by second 3** ("...and the way they proved it is ridiculous") paid off near the end.
+5. **A re-hook every ~8-10 s** (new visual surprise or a "but" turn) so the flat middle stays flat.
+6. **Loop ending:** the last line runs straight into the first line (rewatches count), no outro, no slow fade.
+
 ## Beat formula (bridge / emu / plague)
 1. **Hook** — the absurd fact in one line ("In 1518, an entire city started dancing, and couldn't stop.")
 2. **Kicker** — a second absurd beat ("The doctors' cure? More dancing.")
