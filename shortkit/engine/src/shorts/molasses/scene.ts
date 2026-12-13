@@ -140,8 +140,8 @@ export const props = (id: number, f: number) => {
   });
   // the El span folds into a V
   if (S.elHolder) { const a = S.elHolder.getObjectByName("el_a"), b = S.elHolder.getObjectByName("el_b"), k = elSag(st);
-    if (a) { if (!a.userData.r) a.userData.r = a.rotation.x; a.rotation.x = (a.userData.r as number) - k; }
-    if (b) { if (!b.userData.r) b.userData.r = b.rotation.x; b.rotation.x = (b.userData.r as number) + k; } }
+    if (a) { if (a.userData.r === undefined) a.userData.r = a.rotation.x; a.rotation.x = (a.userData.r as number) - k; }
+    if (b) { if (b.userData.r === undefined) b.userData.r = b.rotation.x; b.rotation.x = (b.userData.r as number) + k; } }
   // the painter's ladder only in the flashback
   const lad = S.tank?.parent?.getObjectByName("ladder"); if (lad) lad.visible = st === "before";
   // molasses
