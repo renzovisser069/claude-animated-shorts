@@ -22,6 +22,9 @@ const tex = (url: string, srgb: boolean, rx: number, ry: number) => {
   return t;
 };
 
+/** a tracked texture (waitAssets waits for it) */
+export const loadTex = (url: string, srgb: boolean) => tex(url, srgb, 1, 1);
+
 export type PbrOpts = { repeat?: [number, number]; color?: THREE.ColorRepresentation; rough?: number; metal?: number; normal?: number; ao?: boolean };
 /** MeshStandardMaterial from ph/tex/<name>/{diff,nor,rough,ao}.jpg; repeat = tiles across the mesh UVs */
 export const pbr = (name: string, o: PbrOpts = {}) => {

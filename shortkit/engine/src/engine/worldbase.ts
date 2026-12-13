@@ -39,7 +39,7 @@ export type WorldSpec<S extends ShotBase> = {
   props?: (id: number, f: number, cam: THREE.PerspectiveCamera) => void;
   stage: (id: number, t: number, f: number, cam: CamInfo) => Stage;
   /** photo look: HDRI sky + image-based light (light / bg = intensities, rot = yaw in radians) */
-  env?: { hdri: string; light?: number; bg?: number; rot?: number };
+  env?: { hdri: string; light?: number; bg?: number; rot?: number; haze?: { color: THREE.ColorRepresentation; density: number } };
 };
 
 export class WorldBase<S extends ShotBase> {
@@ -50,7 +50,7 @@ export class WorldBase<S extends ShotBase> {
   private hemi = new THREE.HemisphereLight("#cfe6ff", "#6c5c8c", 1.1);
   private sun = new THREE.DirectionalLight("#fff0d6", 2.6);
   private skyMat: THREE.ShaderMaterial; private sky: THREE.Mesh;
-  private fog = new THREE.Fog("#bccbec", 25, 420);
+  private fog = new THREE.Fog("#bccbec", 25, 420); private haze = new THREE.FogExp2("#c8ccd0", 0.004);
   private sunDisc: THREE.Sprite;
   private sunCache = new Map<number, THREE.Vector3>();
   private toonClouds: THREE.Mesh[] = []; private toonCloudMaps: Record<"day" | "golden", THREE.Texture[]>;
@@ -122,7 +122,9 @@ export class WorldBase<S extends ShotBase> {
     this.sky.position.copy(cam.position);
     untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar * 1.4; scene.fog = this.fog; scene.background = null; scene.environment = null;
     if (this.env?.tex) { const E = this.spec.env!; scene.background = this.env.tex; scene.environment = this.env.tex; scene.backgroundIntensity = E.bg ?? 1; scene.environmentIntensity = E.light ?? 1;
-      scene.backgroundRotation.set(0, E.rot ?? 0, 0); scene.environmentRotation.set(0, E.rot ?? 0, 0); this.sky.visible = false; }
+      scene.backgroundRotation.set(0, E.rot ?? 0, 0); scene.environmentRotation.set(0, E.rot ?? 0, 0); this.sky.visible = false;
+      // atmospheric haze matched to the HDRI horizon (exp2: thin near the lens, thick on the far streets / hills)
+      if (E.haze) { this.haze.color.set(E.haze.color); this.haze.density = E.haze.density; scene.fog = this.haze; } }
     this.sunDisc.visible = s.light === "golden";
     if (this.sunDisc.visible) { this.sunDisc.position.copy(cam.position).addScaledVector(sunDir, 900); this.sunDisc.scale.setScalar(2 * 900 * Math.tan(THREE.MathUtils.degToRad(1.7))); }
     if (this.real) { this.real.day.visible = s.light === "day"; this.real.golden.visible = s.light === "golden"; faceClouds(this.real[s.light], cam); }

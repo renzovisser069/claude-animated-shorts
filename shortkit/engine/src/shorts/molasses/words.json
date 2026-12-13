@@ -1,0 +1,482 @@
+[
+ {
+  "word": "This",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "word": "wave",
+  "start": 0.32,
+  "end": 0.7
+ },
+ {
+  "word": "killed",
+  "start": 0.7,
+  "end": 1.26
+ },
+ {
+  "word": "21",
+  "start": 1.26,
+  "end": 1.88
+ },
+ {
+  "word": "people.",
+  "start": 1.88,
+  "end": 2.32
+ },
+ {
+  "word": "It",
+  "start": 2.56,
+  "end": 2.56
+ },
+ {
+  "word": "wasn't",
+  "start": 2.56,
+  "end": 2.88
+ },
+ {
+  "word": "water.",
+  "start": 2.88,
+  "end": 3.2
+ },
+ {
+  "word": "It",
+  "start": 3.54,
+  "end": 3.64
+ },
+ {
+  "word": "was",
+  "start": 3.64,
+  "end": 3.78
+ },
+ {
+  "word": "molasses.",
+  "start": 3.78,
+  "end": 4.38
+ },
+ {
+  "word": "Boston.",
+  "start": 4.84,
+  "end": 5.06
+ },
+ {
+  "word": "1919.",
+  "start": 6.02,
+  "end": 6.06
+ },
+ {
+  "word": "A",
+  "start": 6.82,
+  "end": 6.84
+ },
+ {
+  "word": "giant",
+  "start": 6.84,
+  "end": 7.14
+ },
+ {
+  "word": "tank",
+  "start": 7.14,
+  "end": 7.5
+ },
+ {
+  "word": "burst.",
+  "start": 7.5,
+  "end": 7.96
+ },
+ {
+  "word": "Two",
+  "start": 8.48,
+  "end": 8.52
+ },
+ {
+  "word": "million",
+  "start": 8.52,
+  "end": 9.0
+ },
+ {
+  "word": "gallons",
+  "start": 9.0,
+  "end": 9.68
+ },
+ {
+  "word": "faster",
+  "start": 9.68,
+  "end": 10.34
+ },
+ {
+  "word": "than",
+  "start": 10.34,
+  "end": 10.96
+ },
+ {
+  "word": "you",
+  "start": 10.96,
+  "end": 11.14
+ },
+ {
+  "word": "can",
+  "start": 11.14,
+  "end": 11.36
+ },
+ {
+  "word": "run!",
+  "start": 11.36,
+  "end": 11.8
+ },
+ {
+  "word": "A",
+  "start": 12.1,
+  "end": 12.24
+ },
+ {
+  "word": "wall",
+  "start": 12.24,
+  "end": 12.46
+ },
+ {
+  "word": "of",
+  "start": 12.46,
+  "end": 12.66
+ },
+ {
+  "word": "syrup",
+  "start": 12.66,
+  "end": 12.96
+ },
+ {
+  "word": "25",
+  "start": 12.96,
+  "end": 13.84
+ },
+ {
+  "word": "feet",
+  "start": 13.84,
+  "end": 14.1
+ },
+ {
+  "word": "high.",
+  "start": 14.1,
+  "end": 14.48
+ },
+ {
+  "word": "It",
+  "start": 14.68,
+  "end": 14.74
+ },
+ {
+  "word": "snapped",
+  "start": 14.74,
+  "end": 15.08
+ },
+ {
+  "word": "the",
+  "start": 15.08,
+  "end": 15.38
+ },
+ {
+  "word": "steel",
+  "start": 15.38,
+  "end": 15.76
+ },
+ {
+  "word": "of",
+  "start": 15.76,
+  "end": 15.92
+ },
+ {
+  "word": "the",
+  "start": 15.92,
+  "end": 16.02
+ },
+ {
+  "word": "railway",
+  "start": 16.02,
+  "end": 16.42
+ },
+ {
+  "word": "above!",
+  "start": 16.42,
+  "end": 17.0
+ },
+ {
+  "word": "And",
+  "start": 17.52,
+  "end": 17.64
+ },
+ {
+  "word": "the",
+  "start": 17.64,
+  "end": 17.78
+ },
+ {
+  "word": "worst",
+  "start": 17.78,
+  "end": 17.94
+ },
+ {
+  "word": "part,",
+  "start": 17.94,
+  "end": 18.34
+ },
+ {
+  "word": "that",
+  "start": 18.52,
+  "end": 18.72
+ },
+ {
+  "word": "tank",
+  "start": 18.72,
+  "end": 19.12
+ },
+ {
+  "word": "always",
+  "start": 19.12,
+  "end": 19.72
+ },
+ {
+  "word": "leaked.",
+  "start": 19.72,
+  "end": 20.12
+ },
+ {
+  "word": "So",
+  "start": 20.38,
+  "end": 20.46
+ },
+ {
+  "word": "the",
+  "start": 20.46,
+  "end": 20.62
+ },
+ {
+  "word": "owners",
+  "start": 20.62,
+  "end": 20.94
+ },
+ {
+  "word": "painted",
+  "start": 20.94,
+  "end": 21.34
+ },
+ {
+  "word": "it",
+  "start": 21.34,
+  "end": 21.54
+ },
+ {
+  "word": "brown",
+  "start": 21.54,
+  "end": 21.8
+ },
+ {
+  "word": "to",
+  "start": 21.8,
+  "end": 22.2
+ },
+ {
+  "word": "hide",
+  "start": 22.2,
+  "end": 22.44
+ },
+ {
+  "word": "the",
+  "start": 22.44,
+  "end": 22.6
+ },
+ {
+  "word": "leaks.",
+  "start": 22.6,
+  "end": 22.9
+ },
+ {
+  "word": "Neighbors",
+  "start": 23.88,
+  "end": 24.16
+ },
+ {
+  "word": "even",
+  "start": 24.16,
+  "end": 24.4
+ },
+ {
+  "word": "took",
+  "start": 24.4,
+  "end": 24.62
+ },
+ {
+  "word": "the",
+  "start": 24.62,
+  "end": 24.78
+ },
+ {
+  "word": "drips",
+  "start": 24.78,
+  "end": 25.04
+ },
+ {
+  "word": "home",
+  "start": 25.04,
+  "end": 25.24
+ },
+ {
+  "word": "as",
+  "start": 25.24,
+  "end": 25.38
+ },
+ {
+  "word": "free",
+  "start": 25.38,
+  "end": 25.58
+ },
+ {
+  "word": "syrup.",
+  "start": 25.58,
+  "end": 25.98
+ },
+ {
+  "word": "Then",
+  "start": 26.2,
+  "end": 26.36
+ },
+ {
+  "word": "the",
+  "start": 26.36,
+  "end": 26.54
+ },
+ {
+  "word": "cold",
+  "start": 26.54,
+  "end": 26.88
+ },
+ {
+  "word": "set",
+  "start": 26.88,
+  "end": 27.36
+ },
+ {
+  "word": "it",
+  "start": 27.36,
+  "end": 27.5
+ },
+ {
+  "word": "like",
+  "start": 27.5,
+  "end": 27.7
+ },
+ {
+  "word": "glue.",
+  "start": 27.7,
+  "end": 28.0
+ },
+ {
+  "word": "It",
+  "start": 28.74,
+  "end": 28.74
+ },
+ {
+  "word": "took",
+  "start": 28.74,
+  "end": 28.9
+ },
+ {
+  "word": "four",
+  "start": 28.9,
+  "end": 29.2
+ },
+ {
+  "word": "days",
+  "start": 29.2,
+  "end": 29.46
+ },
+ {
+  "word": "just",
+  "start": 29.46,
+  "end": 29.72
+ },
+ {
+  "word": "to",
+  "start": 29.72,
+  "end": 29.86
+ },
+ {
+  "word": "find",
+  "start": 29.86,
+  "end": 30.1
+ },
+ {
+  "word": "everyone.",
+  "start": 30.1,
+  "end": 30.56
+ },
+ {
+  "word": "And",
+  "start": 31.14,
+  "end": 31.26
+ },
+ {
+  "word": "the",
+  "start": 31.26,
+  "end": 31.36
+ },
+ {
+  "word": "harbor",
+  "start": 31.36,
+  "end": 31.6
+ },
+ {
+  "word": "stayed",
+  "start": 31.6,
+  "end": 31.94
+ },
+ {
+  "word": "brown",
+  "start": 31.94,
+  "end": 32.26
+ },
+ {
+  "word": "until",
+  "start": 32.26,
+  "end": 32.54
+ },
+ {
+  "word": "summer.",
+  "start": 32.54,
+  "end": 32.88
+ },
+ {
+  "word": "So",
+  "start": 33.18,
+  "end": 33.26
+ },
+ {
+  "word": "if",
+  "start": 33.26,
+  "end": 33.38
+ },
+ {
+  "word": "Boston",
+  "start": 33.38,
+  "end": 33.68
+ },
+ {
+  "word": "ever",
+  "start": 33.68,
+  "end": 33.92
+ },
+ {
+  "word": "smells",
+  "start": 33.92,
+  "end": 34.16
+ },
+ {
+  "word": "sweet,",
+  "start": 34.16,
+  "end": 34.56
+ },
+ {
+  "word": "remember...",
+  "start": 34.86,
+  "end": 35.34
+ }
+]

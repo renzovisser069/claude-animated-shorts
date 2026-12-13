@@ -1,0 +1,80 @@
+[
+ {
+  "line": 0,
+  "start": 0.15,
+  "end": 2.377,
+  "emotion": "fear"
+ },
+ {
+  "line": 1,
+  "start": 2.461,
+  "end": 4.617,
+  "emotion": "surprise"
+ },
+ {
+  "line": 2,
+  "start": 4.701,
+  "end": 8.192,
+  "emotion": "surprise"
+ },
+ {
+  "line": 3,
+  "start": 8.262,
+  "end": 12.057,
+  "emotion": "fear"
+ },
+ {
+  "line": 4,
+  "start": 12.127,
+  "end": 14.541,
+  "emotion": "surprise"
+ },
+ {
+  "line": 5,
+  "start": 14.611,
+  "end": 17.434,
+  "emotion": "ang"
+ },
+ {
+  "line": 6,
+  "start": 17.539,
+  "end": 20.247,
+  "emotion": "fear"
+ },
+ {
+  "line": 7,
+  "start": 20.317,
+  "end": 23.14,
+  "emotion": "hap"
+ },
+ {
+  "line": 8,
+  "start": 23.21,
+  "end": 26.1,
+  "emotion": "hap"
+ },
+ {
+  "line": 9,
+  "start": 26.205,
+  "end": 28.151,
+  "emotion": "fear"
+ },
+ {
+  "line": 10,
+  "start": 28.221,
+  "end": 30.68,
+  "emotion": "sad"
+ },
+ {
+  "line": 11,
+  "start": 30.764,
+  "end": 32.995,
+  "emotion": "sad"
+ },
+ {
+  "line": 12,
+  "start": 33.079,
+  "end": 35.337,
+  "emotion": "calm"
+ }
+]

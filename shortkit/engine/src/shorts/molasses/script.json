@@ -1,0 +1,21 @@
+{
+  "title": "This Wave Killed 21 People. It Was Molasses.",
+  "comp": "Molasses",
+  "look": "real",
+  "voice_ref": "../../../../pipeline/voice/ref_narrator.wav",
+  "lines": [
+    { "text": "This wave killed twenty-one people.", "emotion": "fear", "tagged": "[dramatic] This wave... killed twenty-one people.", "pause": 0.12, "orig": true, "seeds": 5, "explore": 3 },
+    { "text": "It wasn't water. It was molasses.", "emotion": "surprise", "tagged": "[surprised] It wasn't water. It was molasses!", "pause": 0.12, "orig": true },
+    { "text": "Boston, 1919. A giant tank burst.", "emotion": "surprise", "tagged": "[dramatic] Boston, 1919. A giant tank... burst!", "pause": 0.1, "orig": true },
+    { "text": "Two million gallons, faster than you can run.", "emotion": "fear", "tagged": "[fear] Two million gallons, faster than you can run!", "pause": 0.1, "orig": true },
+    { "text": "A wall of syrup, twenty-five feet high.", "emotion": "surprise", "tagged": "[surprised] A wall of syrup, twenty-five feet high!", "pause": 0.1, "orig": true },
+    { "text": "It snapped the steel of the railway above.", "emotion": "ang", "tagged": "[dramatic] It snapped the steel of the railway above!", "pause": 0.15, "orig": true },
+    { "text": "And the worst part? That tank always leaked.", "emotion": "fear", "tagged": "[whispering] And the worst part? That tank... always leaked.", "pause": 0.1, "orig": false },
+    { "text": "So the owners painted it brown, to hide the leaks.", "emotion": "hap", "tagged": "[sarcastic] So the owners painted it brown... to hide the leaks.", "pause": 0.1, "orig": false },
+    { "text": "Neighbors even took the drips home as free syrup.", "emotion": "hap", "tagged": "[chuckle] Neighbors even took the drips home as free syrup!", "pause": 0.15, "orig": false },
+    { "text": "Then the cold set it like glue.", "emotion": "fear", "tagged": "[fear] Then the cold... set it like glue.", "pause": 0.1, "orig": false },
+    { "text": "It took four days just to find everyone.", "emotion": "sad", "tagged": "[sigh] It took four days just to find everyone.", "pause": 0.12, "orig": false },
+    { "text": "And the harbor stayed brown until summer.", "emotion": "sad", "tagged": "[sniff] And the harbor stayed brown until summer.", "pause": 0.12, "orig": false },
+    { "text": "So if Boston ever smells sweet, remember:", "emotion": "calm", "tagged": "[whispering] So if Boston ever smells sweet, remember...", "pause": 0.05, "orig": false, "seeds": 5, "explore": 2 }
+  ]
+}

@@ -12,7 +12,8 @@ import { EffectComposer } from "@react-three/postprocessing";
 import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
 import { InkPass, noInkFallback } from "./ink";
 import { LensBlur } from "./lensblur";
-import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
+import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor, GradeParams } from "./grade";
+import { N8AOPostPass } from "n8ao";
 import type { V3, ShotBase } from "./camera";
 import type { Look } from "./worldbase";
 
@@ -23,9 +24,13 @@ export type ShortDef = {
   shots: ShotBase[];
   layersAt: (f: number) => { id: number; alpha: number }[];
   dofAt: (id: number, f: number) => { cInf: number; focus?: (f: number) => V3 };
+  /** photo look upgrade: screen-space ambient occlusion (N8AO) in world metres; off when omitted */
+  ao?: { radius: number; intensity: number; falloff?: number };
+  /** per-scene colour grade: return a preset for this shot (e.g. GRADE_LOOKS.cold), else the light's default */
+  gradeAt?: (id: number, f: number) => GradeParams | undefined;
   makeWorld: () => { root: THREE.Group; update: (id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) => THREE.Vector3 };
 };
-type PostToggles = { ink: boolean; lens: boolean; pre: boolean; bloom: boolean; grade: boolean };
+type PostToggles = { ao: boolean; ink: boolean; lens: boolean; pre: boolean; bloom: boolean; grade: boolean };
 const makeBloom = () => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
   const mip = b.mipmapBlurPass, setSize = mip.setSize.bind(mip);
@@ -45,14 +50,18 @@ export const makeShort = (def: ShortDef): React.FC => {
     // late assets (HDRI, textures, GLBs): re-run this component (world.update assigns the env map etc.), redraw the
     // on-demand canvas, then release the frame. Without the re-run the first frame of every chunk lost the HDRI sky.
     useEffect(() => { waitAssets().then(() => { setLoaded(true); requestAnimationFrame(() => { invalidate(); requestAnimationFrame(() => { invalidate(); requestAnimationFrame(() => continueRender(hold)); }); }); }); }, [hold, invalidate]);
-    const on = useMemo<PostToggles>(() => ({ ink: def.look === "toon", lens: true, pre: true, bloom: true, grade: true, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) }), []);
+    const on = useMemo<PostToggles>(() => ({ ao: !!def.ao, ink: def.look === "toon", lens: true, pre: true, bloom: true, grade: true, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) }), []);
     const fx = useMemo(() => ({
+      ao: (() => { if (!def.ao) return null; const p = new N8AOPostPass(scene, camera, 1080, 1920); const c = p.configuration;
+        c.aoRadius = def.ao.radius; c.intensity = def.ao.intensity; c.distanceFalloff = def.ao.falloff ?? 1; c.halfRes = true; c.depthAwareUpsampling = true;
+        c.aoSamples = 16; c.denoiseSamples = 8; c.denoiseRadius = 12; c.gammaCorrection = false; c.transparencyAware = false; return p; })(),
       ink: new InkPass(scene, camera as THREE.PerspectiveCamera), lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }), bloom: makeBloom(),
       tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }), grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
     }), [camera, scene]);
     useEffect(() => () => fx.ink.dispose(), [fx]);
     const post = useMemo(() => {
       const list: React.ReactElement[] = [];
+      if (on.ao && fx.ao) list.push(<primitive key="ao" object={fx.ao} dispose={null} />);
       if (on.ink) list.push(<primitive key="ink" object={fx.ink} dispose={null} />);
       if (on.lens && on.pre) list.push(<primitive key="pre" object={fx.lens.pre} dispose={null} />);
       if (on.lens) list.push(<primitive key="lens" object={fx.lens.main} dispose={null} />);
@@ -68,7 +77,8 @@ export const makeShort = (def: ShortDef): React.FC => {
     cam.getWorldDirection(fwd);
     if (d.focus) fpt.set(...d.focus(f)); else fpt.copy(target);
     fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd)); fx.lens.cInf = d.cInf;
-    gradeFor(fx.grade, def.shots[id - 1].light);
+    const gp = def.gradeAt?.(id, f);
+    if (gp) { fx.grade.set(gp); (fx.grade as unknown as { _light?: string })._light = "custom"; fx.grade.amount = 1; } else gradeFor(fx.grade, def.shots[id - 1].light);
     return (<><primitive object={world.root} dispose={null} />{post}</>);
   };
   const dpr = () => (getInputProps() as { post?: { dpr?: number } }).post?.dpr;

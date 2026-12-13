@@ -26,7 +26,14 @@
     "old_sandstone_02",
     "large_sandstone_blocks_01",
     "sandstone_cracks",
-    "coast_sand_01"
+    "coast_sand_01",
+    "cobblestone_floor_04",
+    "snow_02",
+    "brown_mud",
+    "red_brick_03",
+    "weathered_planks",
+    "brown_mud_02",
+    "dirty_concrete"
   ],
   "models": [
     "island_tree_01",
@@ -38,7 +45,13 @@
     "dandelion_01",
     "coast_rocks_01",
     "coast_rocks_02",
-    "coast_land_rocks_02"
+    "coast_land_rocks_02",
+    "wooden_barrels_01",
+    "wooden_crate_01",
+    "wooden_bucket_01",
+    "street_lamp_01",
+    "modular_wooden_pier",
+    "sand_rocks_small_01"
   ],
   "res": {
     "hdri": "4k",
