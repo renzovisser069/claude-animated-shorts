@@ -27,6 +27,8 @@ echo "== 5. photo look: Blender (bpy) + Poly Haven assets (needs api.polyhaven.c
 [ -x ~/bpyenv/bin/python ] || { python3 -m venv ~/bpyenv && ~/bpyenv/bin/pip install -q bpy==5.3.1; }
 python3 $KIT/pipeline/assets/fetch_polyhaven.py >/dev/null 2>&1 && mkdir -p $KIT/engine/public/ph && cp -r $KIT/assets/ph/hdri $KIT/assets/ph/tex $KIT/engine/public/ph/ && echo "poly haven ok" || echo "poly haven FAILED (hosts allowed?)"
 [ -f $KIT/engine/public/set/sherman.glb ] || ~/bpyenv/bin/python $KIT/pipeline/blender/sherman.py >/dev/null 2>&1
-for m in boulder_01 dead_tree_trunk fern_02 grass_medium_01 dandelion_01; do [ -f $KIT/engine/public/set/$m.glb ] || ~/bpyenv/bin/python $KIT/pipeline/blender/prep_models.py $m >/dev/null 2>&1; done
+for m in boulder_01 dead_tree_trunk fern_02 grass_medium_01 dandelion_01 wooden_barrels_01 wooden_crate_01 wooden_bucket_01 street_lamp_01 modular_wooden_pier sand_rocks_small_01; do [ -f $KIT/engine/public/set/$m.glb ] || ~/bpyenv/bin/python $KIT/pipeline/blender/prep_models.py $m >/dev/null 2>&1; done
+[ -f $KIT/engine/public/set/tank.glb ] || ~/bpyenv/bin/python $KIT/pipeline/blender/tank.py >/dev/null 2>&1
+[ -f $KIT/engine/public/set/el_span.glb ] || ~/bpyenv/bin/python $KIT/pipeline/blender/boston.py >/dev/null 2>&1
 ls $KIT/engine/public/set
 echo "== done. Next: docs/WORKFLOW.md"

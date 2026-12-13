@@ -60,6 +60,14 @@
   whips), a light handheld drift on ground shots, act() idle life on every card, crowds that react on words, an
   emotional music map (epic / mystic / sad / frantic) with swells into the big moments. Use this from the start.
 
+- Molasses (photo upgrade): 4 render workers OOM-killed Chromium's GPU process ("Context Lost/Restored": frames after
+  a restore can lose textures). Heavy scenes (~30 k-vertex liquid grid + 220 k-tri tank + AO): 3 workers. Kill stuck
+  workers with `pkill -9 -f render_chunks` (SIGTERM left them running) and remove `build/.finish.lock`.
+- Glossy near-black liquids read as the SKY (blue / lavender) at grazing angles: use a mid-brown body, env ~0.45,
+  and in flat "after" shots drop clearcoat + env and push the material colour warm. Golden light + a blue-tinted grade
+  made the flood purple: use day light + the `gloom` grade for aftermath shots.
+- Cameras placed in a street lined by buildings: check the building footprints (a camera inside a block = a brick wall).
+
 ## Sound
 - Loud shouted lines vs whispers spread ~9 dB: the voice rider halves it (+-6 dB max). Use cumulative sums for
   moving averages (np.convolve with a 19 200-sample window over 3 M samples took > 30 min).

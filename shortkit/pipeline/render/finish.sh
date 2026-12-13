@@ -8,7 +8,7 @@ COMP=$(python3 -c "import json; print(json.load(open('$SHORT/script.json'))['com
 $KIT/pipeline/render/dump_shots.sh $SHORT >/dev/null
 TOTAL=$(python3 -c "import json; print(json.load(open('$SHORT/build/shots.json'))[-1]['b'])"); NCH=$(( (TOTAL + 31) / 32 ))
 while [ "$(ls $OUT/c_*.mp4 2>/dev/null | grep -vc tmp)" -lt "$NCH" ]; do
-  [ "$(pgrep -fc "render_chunks.mjs $COMP")" -lt 1 ] && $KIT/pipeline/render/run.sh $SHORT
+  [ "$(pgrep -fc "render_chunks.mjs $COMP")" -lt 1 ] && $KIT/pipeline/render/run.sh $SHORT ${NW:-4}
   sleep 60
 done
 ls $OUT/c_*.mp4 | grep -v tmp | sort | sed "s|^|file '|; s|$|'|" > $OUT/list.txt

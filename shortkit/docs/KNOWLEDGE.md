@@ -17,6 +17,8 @@
   10 s -> follow SCRIPT_GUIDE 'Retention rules' (hook in frame 0, 35-45 s, loop ending).
 - Sphinx (rules applied): stayed 63 -> 72 %, but APV 52 % and the 2-8 s drop remains (recap after the hook).
   Next: rules 7-10 (no recap, cold open on the climax, 25-35 s, tight pauses).
+- Molasses (2026-12-13): rules 7-10 applied (no recap, 96 words, 36 s, pauses <= 0.15 s, tempo 1.0). Check its
+  analytics before the next short: did the 2-8 s drop shrink?
 
 ## House rules (from the original skill + the user)
 - Story, characters, voice are OUR OWN. Reference videos are style study only: never upload / publish / name them.
@@ -45,6 +47,7 @@
 | Why 4 Soldiers Could Lift a 40-Ton Tank (Ghost Army) | real | 68 s | vidIQ-picked idea; Sherman/truck/gun/bike/boat models, café, Rhine; 35 shots |
 | How Easter Island's Giant Statues "Walked" | photo | 63 s | first photo look: HDRI, PBR, Blender moai, island terrain + sea, rope teams, island music |
 | Napoleon Didn't Shoot the Sphinx's Nose Off | photo | 46 s | first short with the retention rules: hook in frame 0, loop ending |
+| This Wave Killed 21 People (Great Molasses Flood 1919) | photo+ | 36 s | retention rules 1-10 from the start; first visual-upgrade short: splat terrain, LiquidSurface wave, 3D particles, N8AO, haze, per-scene grade, Blender tank/warehouses/El |
 | demo-meadow | real | 7 s | the kit's template; framecheck / early-stop voice / shared bundle tested |
 
 ## Timings measured
