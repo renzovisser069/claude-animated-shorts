@@ -22,6 +22,18 @@ So the hook and the length cost the most viewers:
 5. **A re-hook every ~8-10 s** (new visual surprise or a "but" turn) so the flat middle stays flat.
 6. **Loop ending:** the last line runs straight into the first line (rewatches count), no outro, no slow fade.
 
+### Update after the sphinx short (2026-12-13)
+Measured: 1.3K views (3.2x norm), stayed 72.3 % (was 63.4 %: the frame-0 hook worked), but average 24 s of 47 s
+(51.8 %) and the curve still falls from ~100 % to ~66 % between second 2 and 8. The start of the curve sits above
+100 % (rewatches: the loop works). Lesson: viewers left during the RECAP ("Everyone loves the story: 1798, French
+soldiers...") right after the hook. They already had the claim; retelling it is dead air. New rules:
+7. **No recap after the hook.** Second 2-8 must deliver the first NEW surprise (the first piece of proof / the
+   culprit's face), never a retelling of the myth or setting.
+8. **Cold open on the climax:** frame 0 shows the most dramatic moment of the story (the man with the chisel ON the
+   face), the hook text asks the question it answers ("WHO did this?").
+9. **25-35 s, 80-100 words**: shorter shorts reach a higher average % viewed (target > 80 %), which drives reach.
+10. **Pauses <= 0.15 s** between lines (natural voice tempo 1.0, the user dislikes sped-up voices) - cut words, not speed.
+
 ## Beat formula (bridge / emu / plague)
 1. **Hook** — the absurd fact in one line ("In 1518, an entire city started dancing, and couldn't stop.")
 2. **Kicker** — a second absurd beat ("The doctors' cure? More dancing.")

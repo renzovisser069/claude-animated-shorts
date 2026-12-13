@@ -15,6 +15,8 @@
 - Likes the photo look (docs/STYLE_PHOTO.md) for outdoor stories.
 - Goal: more virality. Analytics of easter-island: 3.1x views, but 37 % swiped away and ~1/3 lost in the first
   10 s -> follow SCRIPT_GUIDE 'Retention rules' (hook in frame 0, 35-45 s, loop ending).
+- Sphinx (rules applied): stayed 63 -> 72 %, but APV 52 % and the 2-8 s drop remains (recap after the hook).
+  Next: rules 7-10 (no recap, cold open on the climax, 25-35 s, tight pauses).
 
 ## House rules (from the original skill + the user)
 - Story, characters, voice are OUR OWN. Reference videos are style study only: never upload / publish / name them.
