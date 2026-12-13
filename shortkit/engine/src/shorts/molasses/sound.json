@@ -1,0 +1,44 @@
+{
+  "palette": "island",
+  "music": [
+    { "from": "t:0", "to": "lineend:1", "style": "epic" },
+    { "from": "line:2", "to": "word:burst", "style": "mystic" },
+    { "from": "word:burst", "to": "lineend:5", "style": "frantic" },
+    { "from": "line:6", "to": "lineend:6", "style": "tense" },
+    { "from": "line:7", "to": "lineend:8", "style": "light" },
+    { "from": "line:9", "to": "lineend:9", "style": "tense" },
+    { "from": "line:10", "to": "lineend:11", "style": "sad" },
+    { "from": "line:12", "to": "end", "style": "mystic" }
+  ],
+  "stings": [
+    { "at": "t:0.02", "kind": "timpani" },
+    { "at": "word:molasses", "kind": "stab" },
+    { "at": "word:burst", "kind": "swell" },
+    { "at": "word:burst", "kind": "cymbal" },
+    { "at": "word:high", "kind": "timpani" },
+    { "at": "word:snapped", "kind": "cymbal" },
+    { "at": "line:6", "kind": "swell" },
+    { "at": "word:glue", "kind": "stab" },
+    { "at": "line:10", "kind": "sad_trombone" },
+    { "at": "end", "kind": "swell" }
+  ],
+  "sfx": [
+    { "from": "t:0", "to": "lineend:1", "kind": "roar", "gain": 0.9 },
+    { "from": "t:0", "to": "lineend:1", "kind": "stampede", "gain": 0.35 },
+    { "at": "shots:whip", "kind": "whoosh" },
+    { "at": "shots:punch", "kind": "thump", "gain": 0.6 },
+    { "at": "word:molasses", "kind": "splash", "gain": 0.8 },
+    { "at": "word:burst", "kind": "rivets", "gain": 0.9 },
+    { "at": "word:burst", "kind": "steel", "gain": 0.7 },
+    { "from": "word:burst", "to": "lineend:5", "kind": "roar", "gain": 1.0 },
+    { "from": "word:faster", "to": "lineend:3", "kind": "stampede", "gain": 0.45 },
+    { "at": "word:snapped", "kind": "steel", "gain": 1.0 },
+    { "at": "word:snapped", "kind": "crack", "gain": 0.6 },
+    { "from": "line:6", "to": "lineend:8", "kind": "drips", "gain": 0.6 },
+    { "from": "line:8", "to": "lineend:8", "kind": "laughs", "gain": 0.3 },
+    { "from": "line:11", "to": "lineend:11", "kind": "water", "gain": 0.5 },
+    { "from": "word:remember", "to": "end", "kind": "roar", "gain": 0.7 }
+  ],
+  "ambience": "town",
+  "levels": { "music_lu": -10, "sfx_lu": -13 }
+}

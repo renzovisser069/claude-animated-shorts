@@ -8,8 +8,8 @@ import * as THREE from "three";
 import { ctex } from "./paint";
 
 export type LiquidFn = (x: number, z: number) => { y: number; curl: number; on: boolean };
-export type LiquidLook = { body: THREE.ColorRepresentation; crest: THREE.ColorRepresentation; rough?: number; clearcoat?: number; ripple?: number };
-export const MOLASSES: LiquidLook = { body: "#2a1206", crest: "#8a4512", rough: 0.22, clearcoat: 1, ripple: 0.35 };
+export type LiquidLook = { body: THREE.ColorRepresentation; crest: THREE.ColorRepresentation; rough?: number; clearcoat?: number; ripple?: number; env?: number };
+export const MOLASSES: LiquidLook = { body: "#3a1a08", crest: "#8a420e", rough: 0.32, clearcoat: 0.35, ripple: 0.3, env: 0.45 };
 export const MUDDY_WATER: LiquidLook = { body: "#4a3a22", crest: "#c8b89a", rough: 0.1, clearcoat: 0.6, ripple: 0.6 };
 
 let RIP: THREE.Texture | null = null;
@@ -36,7 +36,7 @@ export class LiquidSurface {
     const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, this.base[i * 3] / 6, this.base[i * 3 + 2] / 6);   // world-scaled ripples
     this.tex = rippleTex().clone(); this.tex.wrapS = this.tex.wrapT = THREE.RepeatWrapping; this.tex.needsUpdate = true;
     const m = new THREE.MeshPhysicalMaterial({ color: "#ffffff", vertexColors: true, roughness: look.rough ?? 0.2, metalness: 0, clearcoat: look.clearcoat ?? 1, clearcoatRoughness: 0.06,
-      normalMap: this.tex, envMapIntensity: 1.2 });
+      normalMap: this.tex, envMapIntensity: look.env ?? 0.9 });
     m.normalScale.set(look.ripple ?? 0.4, look.ripple ?? 0.4);
     this.body = new THREE.Color(look.body); this.crest = new THREE.Color(look.crest);
     this.mesh = new THREE.Mesh(g, m); this.mesh.castShadow = true; this.mesh.receiveShadow = true; this.mesh.frustumCulled = false; root.add(this.mesh);
@@ -51,7 +51,7 @@ export class LiquidSurface {
       if (!w.on) { p.setXYZ(i, x, -0.8, z); c.setXYZ(i, this.body.r, this.body.g, this.body.b); continue; }
       any = true; const [dx, dz] = w.curl ? this.flow(x, z) : [0, 0];
       p.setXYZ(i, x + dx * w.curl, w.y, z + dz * w.curl);
-      const k = Math.min(1, w.curl * 0.9 + Math.max(0, w.y - 1) * 0.04);
+      const k = Math.min(0.85, w.curl * 0.35);
       tmp.copy(this.body).lerp(this.crest, k); c.setXYZ(i, tmp.r, tmp.g, tmp.b);
     }
     this.mesh.visible = any; if (!any) return;

@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib
 from dsp import (SR, TAU, ns, tt, dbg, rng, lp, hp, bp, fades, pan, st, place, widen, make_ir, convolve_st, kfilt,  # noqa: E402
                  integrated, true_peak, read_wav, write_wav, phase, modal, smooth_noise)
 from instruments import m2f, glock, pluck, snare, cymbal, timpani, fife, brass, snare_roll, marimba, log_drum, ukulele, shaker, pad, sub  # noqa: E402
-from sfx_gen import breeze, bird_chirps, crickets, clink, whoosh, hammer_hit, applause, babble, rattle, splash_big  # noqa: E402
+from sfx_gen import breeze, bird_chirps, crickets, clink, whoosh, hammer_hit, applause, babble, rattle, splash_big, bolt_snap, timber_tear, creak, water_bed  # noqa: E402
 
 SHORT = os.path.abspath(sys.argv[1]); B = os.path.join(SHORT, "build"); V = os.path.join(B, "voice"); OUT = os.path.join(B, "audio"); os.makedirs(OUT, exist_ok=True)
 SOUND = json.load(open(os.path.join(SHORT, "sound.json")))
@@ -219,8 +219,37 @@ ONE = {
     "chime": lambda r: st(glock(m2f(86), 0.5, r, 2.0) * 0.6), "clink": lambda r: pan(clink(r, 2800, 0.1, 1.0) * 0.4, 0.2),
     "hammer": lambda r: pan(hammer_hit(r, 1.0) * 0.8, 0.15), "gunshot": lambda r: st(gun(r)), "boing": lambda r: st(boing(r) * 0.6),
     "splash": lambda r: widen(splash_big(r) * 0.7, r),
+    "steel": lambda r: steel(r), "rivets": lambda r: rivets(r), "crack": lambda r: widen(timber_tear(r) * 0.8, r),
 }
+# disaster kit (molasses short): a liquid roar, a steel snap, rivets popping like gunfire, slow drips
+def roar(d, r):
+    n = ns(d); x = lp(np.cumsum(r.normal(0, 1, n)) * 0.002, 900, 2); x = x - lp(x, 25, 2)
+    rum = np.sin(phase(np.full(n, 42.0) + 6 * np.sin(TAU * 0.7 * np.arange(n) / SR))) * 0.5
+    env = np.minimum(1, np.arange(n) / (0.25 * SR)) * np.minimum(1, (n - np.arange(n)) / (0.5 * SR))
+    y = (x / (np.abs(x).max() + 1e-9) + rum * 0.6) * env
+    return widen(y * 0.9, r)
+def steel(r):
+    t = tt(2.2); y = np.zeros_like(t)
+    for f0, a, tau in ((233, 1.0, 0.9), (377, 0.7, 0.7), (611, 0.5, 0.5), (987, 0.35, 0.35), (1597, 0.25, 0.2)):
+        y += a * np.sin(phase(np.full(len(t), f0 * (1 + 0.01 * r.normal())))) * np.exp(-t / tau)
+    y = y / np.abs(y).max() * 0.6 + np.pad(bolt_snap(r), (0, max(0, len(t) - len(bolt_snap(r)))))[: len(t)] * 0.8
+    return st(y)
+def rivets(r):
+    out = np.zeros(ns(1.2))
+    for k in range(14):
+        x = bolt_snap(r) * (0.5 + 0.5 * r.random()); i = int((k * 0.07 + r.normal(0, 0.012)) * SR); i = max(0, i)
+        out[i:i + len(x)] += x[: len(out) - i]
+    return widen(out * 0.6, r)
+def drips(d, r):
+    out = np.zeros(ns(d)); tm = 0.2
+    while tm < d - 0.2:
+        x = clink(r, 900 + 400 * r.random(), 0.08, 0.6) * 0.5; i = int(tm * SR); out[i:i + len(x)] += x[: len(out) - i]; tm += 0.35 + 0.5 * r.random()
+    return st(lp(out, 2500) * 0.8)
 def span_sfx(kind, d, r):
+    if kind == "roar": return roar(d, r)
+    if kind == "drips": return drips(d, r)
+    if kind == "water":
+        w = water_bed(d, r); return (w[:, : ns(d)] if w.ndim == 2 else widen(w[: ns(d)], r)) * 0.7
     if kind == "crowd": return widen(feet(d, r, 60), r) * 0.9 + widen(babble(d, r, 170, 1.0, rate=4.5, active=0.6)[: ns(d)], r) * 0.35
     if kind == "feet": return pan(feet(d, r, 5, 0.8) * 0.9, -0.1)
     if kind == "stampede": return widen(feet(d, r, 80), r)

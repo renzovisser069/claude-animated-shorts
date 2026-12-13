@@ -32,3 +32,16 @@ Same flat cartoon cast (cards, outlines, expressions) in a much more realistic w
 - Remotion's ThreeCanvas draws on demand: after late assets call invalidate() before continueRender.
 - Decimating leaf-card foliage (island_tree_01, fir_tree_01: 9 M verts) destroys it; use tree() or a light tree model.
 - Bundle copies `engine/public` per render: keep raw downloads out of it (80-180 MB is fine, 600 MB was not).
+
+## Visual upgrade 2026-12-13 (molasses short) — reusable engine code
+| Piece | Where | What it does |
+|---|---|---|
+| Splat terrain | `engine/terrain.ts` `splatMaterial` + `splatGround` | ONE ground material blending 3 PBR sets (cobbles / mud / snow...) by a per-vertex `splat` mask (`mask(x, z, slope, y)`), world-XZ uvs, anti-tiling (2 rotated lookups mixed by low-freq noise), noise breakup + height-blend at the borders, normals blended in tangent space. Scale = metres per tile (cobblestone_floor_04 ~1.7). |
+| Prop scatter | `terrain.ts` `scatter` | deterministic Poly Haven GLB placement with a keep-out rule (keep them out of close shots). |
+| Liquids | `engine/liquid.ts` `LiquidSurface` | grid following a pure height fn `{y, curl, on}` per frame: dry vertices sink (the front face forms itself), `curl` leans the crest over its front (breaking wave), vertex colours lighten the crest, clearcoat + ripple normal map. Looks: `MOLASSES`, `MUDDY_WATER`. Keep body colours mid-brown and env ~0.45: a near-black glossy body just mirrors the blue sky. |
+| Particles | `engine/particles.ts` `Particles` | deterministic 3D bursts (`drop` glossy fake-sphere quads, `dust` soft puffs, `chip` tumbling lit boxes), linear drag + gravity, moving emitters (a function of the frame). Any frame renders alone. |
+| AO | `ShortDef.ao: { radius, intensity }` (Short.tsx) | N8AO post pass (half-res, depth-aware upsampling) before lens blur. Molasses: radius 1.6 m, intensity 2.2. |
+| Haze | `env.haze: { color, density }` (worldbase) | FogExp2 matched to the HDRI horizon (`#c3ccd6`, 0.0055 for a street). |
+| Per-scene grade | `ShortDef.gradeAt(id, f)` + `GRADE_LOOKS` (grade.ts) | cold / warm / dusk / sepia / punch per shot (flashback = sepia, aftermath = dusk). |
+| Organic Blender | `pipeline/blender/organic.py` | pbr/flat/img_mat, bevelled `box`, `soften` (bevel+subsurf), `weather` (noise displacement), `set_origin` (pivots for animation), `export`, and `preview()` = a quick Cycles still (~15 s at 420x560, 24 samples) to check a model. |
+| Set pieces | `tank.py` (pillowed riveted plates, procedural paint + drip streaks, 12 burstable panels), `boston.py` (brick warehouses with real window holes, arched lintels, sagging awnings, cornice + dentils, bowed walls; El span in two pivoted halves) | |

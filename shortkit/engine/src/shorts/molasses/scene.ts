@@ -8,7 +8,7 @@ import { splatMaterial, splatGround, scatter } from "../../engine/terrain";
 import { LiquidSurface, MOLASSES } from "../../engine/liquid";
 import { Particles, Burst } from "../../engine/particles";
 import { ctex } from "../../engine/paint";
-import { TANK, TR, TH, EL_Z, STREET_W, HARBOR_Z, waveAt, flowDir, frontAt, panelOpen, elSag, stateOf, EL_SNAP_TAU, TOTAL } from "./story";
+import { TANK, TR, TH, EL_Z, STREET_W, HARBOR_Z, waveAt, flowDir, frontAt, panelOpen, elSag, stateOf, EL_SNAP_TAU, TOTAL, SHOTS } from "./story";
 import type { V3 } from "../../engine/camera";
 
 const sm = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -42,7 +42,7 @@ const boat = (len: number, col: string) => {
 export const build = (R: THREE.Group) => {
   // ---- ground: one splat material, cobbles in the streets, mud on walks + yard, old snow in the corners ----
   const ground = splatMaterial([
-    { name: "cobblestone_floor_04", scale: 3.2, color: "#d8d0c8", normal: 1.2 },
+    { name: "cobblestone_floor_04", scale: 1.7, color: "#d8d0c8", normal: 1.2 },
     { name: "brown_mud", scale: 4.5, color: "#b8a894" },
     { name: "snow_02", scale: 5, color: "#f2f4f8", rough: 0.8 },
   ], { breakup: 0.4, edge: 0.22 });
@@ -89,9 +89,9 @@ export const build = (R: THREE.Group) => {
   const wood = pbr("weathered_planks", { color: "#9a8a72" }), lad = new THREE.Group();
   for (const sx of [-0.28, 0.28]) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.07, 6.2, 0.07), wood); r.position.set(sx, 3.1, 0); r.castShadow = true; lad.add(r); }
   for (let k = 0; k < 18; k++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.56, 6), wood); r.rotation.z = Math.PI / 2; r.position.set(0, 0.3 + k * 0.33, 0); lad.add(r); }
-  lad.position.set(-1.4, 0, -20.2); lad.rotation.x = -0.22; lad.name = "ladder"; R.add(lad);
+  lad.position.set(-1.4, 0, -18.9); lad.rotation.x = -0.22; lad.name = "ladder"; R.add(lad);
   // ---- the molasses ----
-  S.yard = new LiquidSurface(R, [-62, 62, HARBOR_Z + 1, -1.6], 0.65, flowDir, MOLASSES);
+  S.yard = new LiquidSurface(R, [-62, 62, HARBOR_Z + 1, -1.6], 0.5, flowDir, MOLASSES);
   S.street = new LiquidSurface(R, [-(STREET_W + 2.5), STREET_W + 2.5, -2.2, 112], 0.33, flowDir, MOLASSES);
   S.P = new Particles(R);
   S.drips = true;
@@ -116,7 +116,8 @@ const bursts = (st: number | "before" | "after", f: number): Burst[] => {
   }
   // crest spray along the front in the side street (a moving emitter riding the front)
   const zFront = (ff: number) => -2 + frontAt((ff - fTau0) / 30) - (Math.hypot(0, 32) - TR);
-  B.push({ at: fTau0 + 18, dur: 200, o: (ff) => [Math.sin(ff * 1.7) * 4, 5.5, zFront(ff) + 0.5], n: 900, dir: [0, 0.8, 0.6], cone: 0.6, speed: [2, 6], spread: 3, life: 1.1, size: [0.06, 0.2], kind: "drop", color: "#2e1408", seed: 4 });
+  const crest = (ff: number) => 7.6 * (0.5 + 0.5 * Math.exp(-frontAt((ff - fTau0) / 30) / 28));
+  B.push({ at: fTau0 + 18, dur: 200, o: (ff) => [Math.sin(ff * 1.7) * 5, crest(ff) * 0.85, zFront(ff) + 0.3], n: 700, dir: [0, 0.5, 1], cone: 0.5, speed: [2.5, 6], spread: 2, life: 0.9, size: [0.05, 0.14], kind: "drop", color: "#3a1a08", seed: 4 });
   // the El snaps: steel chips + dust + sparks of syrup up the columns
   const fe = fTau0 + EL_SNAP_TAU * 30;
   B.push({ at: fe, o: [0, 7.2, EL_Z], n: 160, dir: [0, 0.6, 0.4], cone: 1.0, speed: [3, 10], life: 1.6, size: [0.08, 0.16], kind: "chip", color: "#2f3a30", seed: 6 });
@@ -145,7 +146,8 @@ export const props = (id: number, f: number) => {
   const lad = S.tank?.parent?.getObjectByName("ladder"); if (lad) lad.visible = st === "before";
   // molasses
   const fn = st === "before" ? null : (x: number, z: number) => waveAt(x, z, st);
-  S.yard?.update(fn, t); S.street?.update(fn, t);
+  for (const L of [S.yard, S.street]) if (L) { const m = L.mesh.material as THREE.MeshPhysicalMaterial; m.envMapIntensity = st === "after" ? 0.12 : 0.45; m.clearcoat = st === "after" ? 0.15 : 0.35; m.roughness = st === "after" ? 0.45 : 0.32; if (st === "after") m.color.setRGB(1.7, 1.05, 0.62); else m.color.setRGB(1.1, 0.95, 0.85); }
+  S.yard?.update(SHOTS[id - 1].scene === "harbor" ? null : fn, t); S.street?.update(fn, t);
   // harbour water: grey-blue before, brown after (and the waves move)
   if (S.water && S.waterTex) { S.water.color.set(st === "after" ? "#4a2a12" : "#3d5866"); S.waterTex.offset.set(t * 0.004, t * 0.006); }
   S.P?.update(f, bursts(st, f));

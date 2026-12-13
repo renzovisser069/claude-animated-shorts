@@ -181,10 +181,11 @@ export function gradeFor(fx: GradeEffect, light: "day" | "golden") {
 /** Per-scene looks (photo upgrade 2026-12-13): pick one per shot with ShortDef.gradeAt.
  *  cold = winter street (teal shadows, slightly desaturated), warm = sunlit nostalgia, dusk = blue hour sadness,
  *  sepia = memory / archive. All gentle S-curves on top of the NEUTRAL tone map. */
-export const GRADE_LOOKS: Record<"cold" | "warm" | "dusk" | "sepia" | "punch", GradeParams> = {
+export const GRADE_LOOKS: Record<"cold" | "warm" | "dusk" | "sepia" | "punch" | "gloom", GradeParams> = {
   cold: { ky: [0, 0.095, 0.27, 0.58, 0.83, 0.945, 1], sat: [0.9, 0.95, 0.95], tintS: [0.035, -0.02], tintM: [0.012, -0.006], tintH: [-0.006, 0.006], vig: [0.18, 0.42] },
   warm: { ky: [0, 0.1, 0.285, 0.61, 0.845, 0.95, 1], sat: [1.0, 1.1, 1.05], tintS: [0.01, 0.006], tintM: [-0.014, 0.012], tintH: [-0.02, 0.014], vig: [0.16, 0.42] },
   dusk: { ky: [0, 0.08, 0.23, 0.52, 0.78, 0.92, 1], sat: [0.85, 0.9, 0.9], tintS: [0.05, -0.012], tintM: [0.025, -0.004], tintH: [-0.01, 0.012], vig: [0.28, 0.38] },
-  sepia: { ky: [0.02, 0.12, 0.29, 0.58, 0.82, 0.93, 0.98], sat: [0.45, 0.5, 0.5], tintS: [-0.02, 0.02], tintM: [-0.035, 0.03], tintH: [-0.02, 0.015], vig: [0.3, 0.38] },
+  sepia: { ky: [0.0, 0.1, 0.27, 0.57, 0.82, 0.93, 0.98], sat: [0.62, 0.68, 0.65], tintS: [-0.02, 0.02], tintM: [-0.035, 0.03], tintH: [-0.02, 0.015], vig: [0.3, 0.38] },
+  gloom: { ky: [0, 0.075, 0.22, 0.5, 0.76, 0.9, 0.97], sat: [0.8, 0.85, 0.8], tintS: [0.008, 0.004], tintM: [-0.006, 0.006], tintH: [-0.01, 0.006], vig: [0.32, 0.36] },
   punch: { ky: [0, 0.075, 0.25, 0.6, 0.86, 0.96, 1], sat: [1.05, 1.18, 1.1], tintS: [0.02, -0.004], tintM: [0, 0], tintH: [-0.012, 0.008], vig: [0.22, 0.4] },
 };

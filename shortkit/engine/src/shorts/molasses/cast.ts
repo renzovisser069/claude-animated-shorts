@@ -99,16 +99,16 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   // ---------------- after: stuck in the cold syrup, rescuers ----------------
   if (st === "after" && s.scene !== "harbor") {
     STUCK.forEach((p, i) => { if (!near(p[0], p[2], 40)) return;
-      act(out, cam, t, 60 + i, TOWN(i + 3), `st${i}`, p[0], -0.75, p[2], ...to(p[0], p[2]), { mode: "stand", expr: (["pained", "cry", "exhausted", "terrified"] as Expr[])[i], prop: i === 0 ? "fists" : null, headTilt: 12 * Math.sin(t * 3 + i) },
+      act(out, cam, t, 60 + i, TOWN(i + 3), `st${i}`, p[0], -0.35, p[2], ...to(p[0], p[2]), { mode: "stand", expr: (["pained", "cry", "exhausted", "terrified"] as Expr[])[i], prop: i === 0 ? "fists" : null, headTilt: 12 * Math.sin(t * 3 + i) },
         { lean: 0.12 * Math.sin(t * 5 + i), shadow: false }, 1.2);
-      if (i === 0 && f >= C("glue")) sweat(out, t, i, p[0], -0.6, p[2], cam);
-      if (i === 1) tears(out, t, p[0], -0.75, p[2], 61);
+      if (i === 0 && f >= C("glue")) sweat(out, t, i, p[0], -0.35, p[2], cam);
+      if (i === 1) tears(out, t, p[0], -0.35, p[2], 61);
     });
     RESCUERS.forEach((p, i) => { if (!near(p[0], p[2], 40)) return;
-      const k = (f / 30) * 0.4; act(out, cam, t, 70 + i, i % 2 ? NURSE : SAILOR, `res${i}`, p[0] + Math.sin(k + i) * 0.4, -0.55, p[2] + k * 0.6, ...to(p[0], p[2]),
+      const k = ((f - L(9)) / 30) * 0.4; act(out, cam, t, 70 + i, i % 2 ? NURSE : SAILOR, `res${i}`, p[0] + Math.sin(k + i) * 0.4, -0.3, p[2] + k * 0.6, ...to(p[0], p[2]),
         { mode: "march", expr: (["exhausted", "pained", "cry", "exhausted", "nervous"] as Expr[])[i], ...{ phase: q((t * 0.7 + i * 0.3) % 1, 24) }, prop: i === 0 ? "point" : null, look: i % 2 ? 1 : -1 },
         { shadow: false, lean: 0.06 }, 0.6);
-      if (i === 2 && f >= C("everyone") - 20) tears(out, t, p[0], -0.55, p[2], 72);
+      if (i === 2 && f >= C("everyone") - 20) tears(out, t, p[0], -0.3, p[2], 72);
     });
   }
   // ---------------- the harbour ----------------
