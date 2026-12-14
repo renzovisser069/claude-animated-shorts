@@ -62,6 +62,7 @@
   fresh session per short (docs/EFFICIENCY.md #1). Log each new short's cost here: | short | turns | $ |.
 - | easter-island | 80 msgs | $10.3 | (long session: context ~400 k per turn — a fresh session would have been cheaper)
 - | ghost-army | 66 msgs | $9.0 | (render ~45 min with 4 workers, 2043 frames)
+- | molasses | 124+ msgs | $15.2+ | (ledger covers the post-compaction transcript only; heavy photo-upgrade build + Blender assets; render ~70 min with 2 workers, 1068 frames)
 
 ## Tools evaluated
 - ruflo (github.com/renzovisser069/ruflo, fork of ruvnet/ruflo, MIT): agent meta-harness. Adopted: the cost

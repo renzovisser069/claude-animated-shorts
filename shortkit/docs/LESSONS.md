@@ -67,6 +67,11 @@
   and in flat "after" shots drop clearcoat + env and push the material colour warm. Golden light + a blue-tinted grade
   made the flood purple: use day light + the `gloom` grade for aftermath shots.
 - Cameras placed in a street lined by buildings: check the building footprints (a camera inside a block = a brick wall).
+- Per-object state cached in userData must be tested with `=== undefined`, never `if (!x)`: an initial rotation of 0
+  is falsy, so it was re-captured every frame and the El sag ACCUMULATED within a chunk (flashes at chunk starts).
+  finish.sh's flash list catches this: a flash that is not a cut sits on a chunk boundary (multiple of 32).
+- Even 3 workers OOM'd on molasses; 2 workers is safe (~2.4 min per 32-frame chunk). finish.sh restarts with
+  `${NW:-4}` workers: export NW=2 before starting it on heavy scenes.
 
 ## Sound
 - Loud shouted lines vs whispers spread ~9 dB: the voice rider halves it (+-6 dB max). Use cumulative sums for
